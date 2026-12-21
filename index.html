@@ -294,37 +294,242 @@
 #bookah-wien .searchline button{padding-inline:10px}
 #bookah-wien .hero .searchline .field .ic{display:none}
 }
+
+/* ---- Konten, Feed, Storys, Nachrichten (v3) ---- */
+#bookah-wien{container-type:normal}
+#bookah-stage{container-type:inline-size}
+#bookah-wien .top .acts{display:flex;align-items:center;gap:8px}
+#bookah-wien .top .me{min-height:44px;padding:4px 12px 4px 4px;border-radius:40px;border:1px solid #54444d;gap:8px}
+#bookah-wien .top .me:hover{background:#2c2029}
+#bookah-wien .avatar{--s:56px;border-radius:50%;overflow:hidden;flex:none;width:var(--s);height:var(--s);position:relative;background:#2a1b24;display:block}
+#bookah-wien .avatar>.petal,#bookah-wien .avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:304% auto;background-position:var(--x) var(--y);border-radius:0;aspect-ratio:auto}
+#bookah-wien .avatar>.petal:before{content:none}#bookah-wien .conceal .avatar>.petal:before,#bookah-wien .avatar.letter>.petal:before{content:attr(data-letter);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic calc(var(--s)*.5)/1 var(--serif);color:var(--rose)}
+#bookah-wien .avatar.letter>.petal{background-image:linear-gradient(130deg,#4b293a,#1e1721)}
+#bookah-wien .ring{padding:5px;border-radius:50%;background:conic-gradient(from 200deg,var(--rose),#ff8a5c,#c13584,var(--rose));display:inline-flex;flex:none}
+#bookah-wien .ring.seen{background:#4a3b44}
+#bookah-wien .ring>.avatar{box-shadow:0 0 0 2.5px var(--night)}
+#bookah-wien .stories{display:flex;gap:16px;overflow-x:auto;padding:22px 2px 6px;scrollbar-width:none;margin-bottom:4px}
+#bookah-wien .stories::-webkit-scrollbar{display:none}
+#bookah-wien .story{flex-direction:column;gap:6px;font-size:13px;width:78px;flex:none;padding:0;font-weight:450;color:var(--ash)}
+#bookah-wien .story span.n{max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#bookah-wien .story .plus{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#28101a;display:grid;place-items:center;border:3px solid var(--night);font-weight:800;font-size:16px;line-height:1}
+#bookah-wien .live{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#c4f7d2;font-weight:550}
+#bookah-wien .live:before{content:'';width:8px;height:8px;border-radius:50%;background:#5fe08a;box-shadow:0 0 0 3px #5fe08a33;flex:none}
+#bookah-wien .badges{position:absolute;top:12px;left:12px;z-index:1;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;right:60px}
+#bookah-wien .pill{white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:20px;background:#130912cc;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+#bookah-wien .pill.on:before{content:'';width:7px;height:7px;border-radius:50%;background:#5fe08a}
+#bookah-wien .pill.new{background:var(--rose);color:#341329}
+#bookah-wien .profile .open img.cover,#bookah-wien img.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bookah-wien .profile .open:hover img.cover{transform:scale(1.04)}
+#bookah-wien img.cover{transition:transform .35s ease}
+#bookah-wien .phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center}
+#bookah-wien .phead .avatar{--s:clamp(86px,14vw,150px)}
+#bookah-wien .phead .ringbtn{padding:0;border-radius:50%;min-height:0}
+#bookah-wien .stats{display:flex;gap:clamp(16px,3vw,34px);flex-wrap:wrap}
+#bookah-wien .stats div{font-size:14px;color:var(--ash)}
+#bookah-wien .stats b{display:block;font-size:20px;color:var(--chalk);font-weight:600}
+#bookah-wien .tabs{display:flex;border-top:1px solid var(--stroke);margin-top:26px}
+#bookah-wien .tabs button{flex:1;border-top:2px solid transparent;color:var(--ash);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:-1px;border-radius:0}
+#bookah-wien .tabs button[aria-selected=true]{border-color:var(--rose);color:var(--chalk)}
+#bookah-wien .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+#bookah-wien .tile{aspect-ratio:1;position:relative;overflow:hidden;padding:0;border-radius:6px;display:block;width:100%;background:#21151e}
+#bookah-wien .tile .del{position:absolute;top:6px;right:6px;z-index:2;min-height:36px;min-width:36px;border-radius:50%;background:#130912c7;color:#fff}
+#bookah-wien .tile .likes{position:absolute;right:8px;bottom:6px;z-index:2;font-size:13px;display:flex;align-items:center;gap:4px;color:#fff;text-shadow:0 1px 3px #000}
+#bookah-wien .tile .likes .ic{width:14px;height:14px}
+#bookah-wien .art{position:absolute;inset:0;overflow:hidden;display:block}
+#bookah-wien .art>.petal{position:absolute;inset:0;background-size:304% auto;background-position:var(--x) var(--y)}
+#bookah-wien .art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bookah-wien .artText{position:absolute;left:0;right:0;bottom:0;padding:30% 9% 8%;font:400 clamp(13px,2.3cqw,21px)/1.22 var(--serif);background:linear-gradient(0deg,#0d090de6,#0d090d80 55%,transparent);text-align:left;color:#fff;overflow-wrap:anywhere}
+#bookah-wien .post .artText,#bookah-wien .postbox .artText{font-size:clamp(20px,4.4cqw,30px)}
+#bookah-wien .conceal .art>img{display:none}
+#bookah-wien .conceal .art>.petal{background-image:linear-gradient(130deg,#4b293a,#1e1721)}
+#bookah-wien .feed{max-width:580px;margin:auto;display:grid;gap:30px}
+#bookah-wien .post{border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:var(--panel)}
+#bookah-wien .post .who{display:flex;align-items:center;gap:10px;padding:10px 14px;justify-content:flex-start;width:100%;text-align:left;font-weight:600}
+#bookah-wien .post .who .avatar{--s:38px}
+#bookah-wien .post .who small{display:block;font-weight:400;color:var(--ash);font-size:13px}
+#bookah-wien .post .media{aspect-ratio:1;position:relative;display:block;width:100%;padding:0;border-radius:0}
+#bookah-wien .bar{display:flex;align-items:center;gap:2px;padding:4px 8px}
+#bookah-wien .bar button{min-width:44px}
+#bookah-wien .bar .ic{width:24px;height:24px}
+#bookah-wien .liked{color:var(--rose)}
+#bookah-wien .liked svg{fill:currentColor}
+#bookah-wien .cap{padding:0 16px 16px;overflow-wrap:anywhere;white-space:pre-wrap}
+#bookah-wien .cap b{font-weight:600}
+#bookah-wien .chat{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);border:1px solid var(--stroke);border-radius:16px;overflow:hidden;height:min(74vh,720px);min-height:430px;background:var(--panel);margin-top:18px}
+#bookah-wien .threads{border-right:1px solid var(--stroke);overflow:auto}
+#bookah-wien .thread{display:flex;gap:12px;width:100%;padding:12px 16px;justify-content:flex-start;text-align:left;border-bottom:1px solid #2a2028;border-radius:0;font-weight:400}
+#bookah-wien .thread .avatar{--s:46px}
+#bookah-wien .thread .t{min-width:0;flex:1}
+#bookah-wien .thread .t b{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+#bookah-wien .thread .t small{display:block;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#bookah-wien .thread .t time{font-weight:400;color:var(--ash);font-size:12px;white-space:nowrap}
+#bookah-wien .thread[aria-current=true]{background:#2c2029}
+#bookah-wien .thread.unread small{color:var(--chalk);font-weight:600}
+#bookah-wien .thread.unread .t b:after{content:'';width:9px;height:9px;border-radius:50%;background:var(--rose);flex:none;align-self:center}
+#bookah-wien .conv{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bookah-wien .convHead{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--stroke)}
+#bookah-wien .convHead .avatar{--s:40px}
+#bookah-wien .convHead .who{display:flex;gap:12px;align-items:center;justify-content:flex-start;text-align:left;flex:1;min-width:0}
+#bookah-wien .msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:0}
+#bookah-wien .bubble{max-width:78%;padding:9px 14px;border-radius:18px 18px 18px 5px;background:#2e212b;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+#bookah-wien .bubble.me{align-self:flex-end;background:var(--rose);color:#28101a;border-radius:18px 18px 5px 18px}
+#bookah-wien .bubble time{display:block;font-size:11px;opacity:.72;margin-top:2px}
+#bookah-wien .sys{align-self:center;font-size:13px;color:var(--ash);text-align:center;max-width:46ch}
+#bookah-wien .sendbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--stroke);align-items:center}
+#bookah-wien .sendbar input{flex:1;min-height:46px;background:#130f14;border:1px solid #624558;border-radius:24px;padding:10px 18px;font-size:16px}
+#bookah-wien .sendbar .primary{min-width:46px}
+#bookah-wien .emptyConv{margin:auto;text-align:center;color:var(--ash);padding:30px;max-width:40ch}
+#bookah-wien .layer{position:fixed;inset:0;z-index:50;background:#070407f2;display:grid;place-items:center;container-type:inline-size;padding:0}
+#bookah-wien .layer[hidden]{display:none}
+#bookah-wien .storybox{position:relative;height:min(100vh,820px);aspect-ratio:9/16;max-width:100vw;border-radius:14px;overflow:hidden;background:#21151e}
+#bookah-wien .storybox .art>.petal{background-size:auto 210%}
+#bookah-wien .progress{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+#bookah-wien .progress span{flex:1;height:3px;background:#ffffff4d;border-radius:3px;overflow:hidden}
+#bookah-wien .progress i{display:block;height:100%;background:#fff;width:0}
+#bookah-wien .progress .done i{width:100%}
+#bookah-wien .progress .run i{animation:bkfill 5.5s linear forwards}
+@keyframes bkfill{to{width:100%}}
+#bookah-wien .storyTop{position:absolute;top:22px;left:12px;right:6px;display:flex;align-items:center;gap:10px;z-index:3;text-shadow:0 1px 4px #000}
+#bookah-wien .storyTop .avatar{--s:36px}
+#bookah-wien .storyTop .who{gap:10px;padding:0;justify-content:flex-start;flex:1;min-width:0;color:#fff}
+#bookah-wien .storyTop small{color:#ffffffc0;font-weight:400}
+#bookah-wien .tapL,#bookah-wien .tapR{position:absolute;top:70px;bottom:90px;width:42%;z-index:2;min-height:0;padding:0;border-radius:0}
+#bookah-wien .tapL{left:0}
+#bookah-wien .tapR{right:0}
+#bookah-wien .storyText{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 84px;font:400 26px/1.22 var(--serif);background:linear-gradient(0deg,#000c,transparent);z-index:1;overflow-wrap:anywhere}
+#bookah-wien .storyFoot{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;display:flex;gap:8px}
+#bookah-wien .storyFoot .ghost{flex:1;background:#0006;color:#fff;border-color:#ffffff80}
+#bookah-wien .storyBtn{color:#fff;min-width:44px}
+#bookah-wien .postbox{position:relative;width:min(94vw,1000px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--panel);border-radius:14px;overflow:hidden;max-height:92vh}
+#bookah-wien .postbox .media{position:relative;aspect-ratio:1;max-height:92vh}
+#bookah-wien .postbox .side{display:flex;flex-direction:column;min-height:0;overflow:auto}
+#bookah-wien .postbox .side .cap{padding:16px;flex:1}
+#bookah-wien .closeX{position:absolute;top:8px;right:8px;z-index:4;min-width:44px;border-radius:50%;background:#130912b0;color:#fff}
+@container(max-width:700px){#bookah-wien .postbox{grid-template-columns:1fr;overflow:auto;width:100vw;max-height:100vh;border-radius:0}#bookah-wien .storybox{border-radius:0;height:100vh;width:100vw;aspect-ratio:auto}}
+#bookah-wien .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;font-size:15px}
+#bookah-wien .kv dt{color:var(--ash)}
+#bookah-wien .kv dd{margin:0}
+#bookah-wien .kv .today{color:var(--rose);font-weight:600}
+#bookah-wien .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#bookah-wien .auth{max-width:560px;margin:auto}
+#bookah-wien .check-line{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ash)}
+#bookah-wien .check-line input{width:18px;height:18px;margin-top:2px;flex:none;appearance:auto}
+#bookah-wien .err{color:#ffb1a8;font-size:14px}
+#bookah-wien .err:empty{display:none}
+#bookah-wien .hours{display:grid;gap:8px}
+#bookah-wien .hours .day{display:grid;grid-template-columns:70px 1fr 1fr;gap:8px;align-items:center}
+#bookah-wien .hours label.d{display:flex;align-items:center;gap:8px;font-size:15px}
+#bookah-wien .hours input[type=checkbox]{appearance:auto;width:18px;height:18px}
+#bookah-wien .hours input[type=time],#bookah-wien .rates input{min-height:42px;background:#130f14;border:1px solid #624558;border-radius:10px;padding:8px 10px;width:100%;color-scheme:dark}
+#bookah-wien .hours input:disabled{opacity:.4}
+#bookah-wien .rates{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+#bookah-wien .rates label{display:grid;gap:6px;font-size:14px;color:var(--ash)}
+#bookah-wien .upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#bookah-wien .upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+#bookah-wien .upload .avatar{--s:84px}
+#bookah-wien .fileBtn{padding:10px 18px;border-radius:50px;border:1px solid #54444d;cursor:pointer;font-size:14px;font-weight:550;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+#bookah-wien .fileBtn:hover{background:#2c2029}
+#bookah-wien .fileBtn:focus-within{outline:2px solid var(--rose);outline-offset:3px}
+#bookah-wien .composeArt{aspect-ratio:1;position:relative;border-radius:14px;overflow:hidden;max-width:420px;width:100%;background:#21151e}
+#bookah-wien .composeArt.story{aspect-ratio:9/16;max-width:300px}
+#bookah-wien .composeArt.story .art>.petal{background-size:auto 210%}
+#bookah-wien .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#bookah-wien .kpi{border:1px solid var(--stroke);border-radius:14px;padding:14px;background:var(--panel)}
+#bookah-wien .kpi b{display:block;font:400 32px/1.1 var(--serif)}
+#bookah-wien .kpi span{font-size:13px;color:var(--ash)}
+#bookah-wien .toggle{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#bookah-wien .switch{width:56px;min-width:56px;height:32px;min-height:32px;border-radius:20px;background:#3a2c35;position:relative;padding:0;border:1px solid #624558}
+#bookah-wien .switch:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#d6c6cf;transition:transform .16s ease}
+#bookah-wien .switch[aria-checked=true]{background:#2f7a4a;border-color:#5fe08a}
+#bookah-wien .switch[aria-checked=true]:after{transform:translateX(24px);background:#fff}
+#bookah-wien .people{display:grid;gap:8px}
+#bookah-wien .personRow{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:6px 0;width:100%;font-weight:500}
+#bookah-wien .personRow .avatar{--s:44px}
+#bookah-wien .nav-count{display:inline-grid;place-items:center;min-width:20px;height:20px;font-size:12px;border-radius:20px;background:var(--rose);color:#341329;padding:0 6px;font-weight:700}
+#bookah-wien .demo{display:grid;gap:8px}
+@container(max-width:780px){#bookah-wien .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:680px){
+#bookah-wien .chat{grid-template-columns:1fr;height:calc(100vh - 190px)}
+#bookah-wien .chat.open .threads{display:none}
+#bookah-wien .chat:not(.open) .conv{display:none}
+#bookah-wien .grid{gap:3px}
+#bookah-wien .tile{border-radius:2px}
+#bookah-wien .roles{grid-template-columns:1fr}
+#bookah-wien .top .me .nm{display:none}
+#bookah-wien .top .me{padding:4px}
+#bookah-wien .phead{grid-template-columns:auto minmax(0,1fr);align-items:start}
+#bookah-wien .hours .day{grid-template-columns:62px 1fr 1fr}
+}
+@container(min-width:681px){#bookah-wien .backList{display:none}}
+#bookah-wien .art>.petal{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+#bookah-wien .conceal .art>.petal:before{content:attr(data-letter);position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font:italic 59px/1 var(--serif);color:var(--rose)}
+@container(max-width:495px){#bookah-wien .pill{font-size:11px;padding:3px 7px}#bookah-wien .badges{top:8px;left:8px;right:52px}}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
-<script>(function bookah(offline){
+<script>(function bookah(){
 'use strict';
 const root=document.getElementById('bookah-wien'),stage=root.querySelector('#bookah-stage'),find=id=>root.querySelector('#'+id);
-const people=[
-['Valentina',32,'1010 Innere Stadt','Deutsch, Englisch','Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',true,0],
-['Amara',34,'1070 Neubau','Englisch, Französisch','Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',true,1],
-['Louisa',31,'1060 Mariahilf','Deutsch, Italienisch','Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',false,2],
-['Iris',35,'1030 Landstraße','Deutsch, Rumänisch','Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',true,3],
-['Elena',36,'1010 Innere Stadt','Deutsch, Ungarisch','Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',true,4],
-['Mara',30,'1020 Leopoldstadt','Englisch, Deutsch','Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',false,5]
-];
+const layer=document.createElement('div');layer.className='layer';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');root.appendChild(layer);
+const H=3600e3,D=24*H,MIN=60e3,T0=Date.now();
+const KEY='bookah.wien.v3';
 
-const districts='Innere Stadt|Leopoldstadt|Landstraße|Wieden|Margareten|Mariahilf|Neubau|Josefstadt|Alsergrund|Favoriten|Simmering|Meidling|Hietzing|Penzing|Rudolfsheim-Fünfhaus|Ottakring|Hernals|Währing|Döbling|Brigittenau|Floridsdorf|Donaustadt|Liesing'.split('|').map((area,i)=>[1010+10*i,area].join(' '));
+/* ---------- Stammdaten ---------- */
+const districts='Innere Stadt|Leopoldstadt|Landstraße|Wieden|Margareten|Mariahilf|Neubau|Josefstadt|Alsergrund|Favoriten|Simmering|Meidling|Hietzing|Penzing|Rudolfsheim-Fünfhaus|Ottakring|Hernals|Währing|Döbling|Brigittenau|Floridsdorf|Donaustadt|Liesing'.split('|').map((area,i)=>(1010+10*i)+' '+area);
 const motifs=['Rose','Orchidee','Dahlie','Iris','Pfingstrose','Calla'];
-const interests=[['Jazz','Kaffeehaus','Gespräche'],['Galerien','Theater','Kunst'],['Kino','Kulinarik','Spaziergänge'],['Architektur','Kunst','Galerien'],['Klassik','Kaffeehaus','Oper'],['Theater','Spaziergänge','Musik']];
 const languages=['Deutsch','Englisch','Französisch','Italienisch','Rumänisch','Russisch','Spanisch','Ukrainisch','Ungarisch'];
-const words=[...new Set(interests.flat())].sort((a,b)=>a.localeCompare(b,'de'));
-const base=()=>({name:'Alina',age:33,area:districts[0],language:'Deutsch',bio:'Ich mag Kunst, Musik und lange Abende in Wien.',motif:0,tags:['Kunst','Musik'],verified:true});
-const blank=()=>({q:'',district:'',lang:'',tag:'',only:false,sort:''});
-const money=cents=>(cents/100).toFixed(2).replace('.',',')+' €';
+const words=['Architektur','Galerien','Gespräche','Jazz','Kaffeehaus','Kino','Klassik','Kulinarik','Kunst','Musik','Oper','Spaziergänge','Theater'];
+const services=['Dinner-Begleitung','Kulturabend','Hotelbesuch','Empfang','Hausbesuch','Übernachtung','Reisebegleitung','Wochenende','Massage','Paare willkommen'];
+const slots=['30 Min','1 Std','2 Std','Abend','Nacht'];
+const meetings=['Empfang','Hausbesuch','Empfang und Hausbesuch'];
+const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const reasons=['Identitätsmissbrauch','Unklare Volljährigkeit','Verdacht auf Zwang','Unberechtigte Bildnutzung','Belästigung in Nachrichten','Andere Rechtsverletzung'];
+const evening=(from,to,off)=>days.map((_,i)=>off.includes(i)?null:[from,to]);
+
+const seed=[
+ {id:0,name:'Valentina',age:32,area:districts[0],langs:['Deutsch','Englisch'],bio:'Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',verified:true,motif:0,tags:['Jazz','Kaffeehaus','Gespräche'],available:true,meeting:'Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Hotelbesuch','Übernachtung'],rates:{'1 Std':250,'2 Std':450,'Abend':800,'Nacht':1500},hours:evening('18:00','02:00',[0]),fans:214,age0:400},
+ {id:1,name:'Amara',age:34,area:districts[6],langs:['Englisch','Französisch'],bio:'Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',verified:true,motif:1,tags:['Galerien','Theater','Kunst'],available:false,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Empfang','Hausbesuch','Reisebegleitung'],rates:{'1 Std':220,'2 Std':400,'Abend':700},hours:evening('14:00','22:00',[5,6]),fans:156,age0:200},
+ {id:2,name:'Louisa',age:31,area:districts[5],langs:['Deutsch','Italienisch'],bio:'Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',verified:false,motif:2,tags:['Kino','Kulinarik','Spaziergänge'],available:true,meeting:'Empfang',services:['Empfang','Massage','Dinner-Begleitung'],rates:{'30 Min':120,'1 Std':200,'2 Std':360},hours:evening('12:00','20:00',[6]),fans:88,age0:9},
+ {id:3,name:'Iris',age:35,area:districts[2],langs:['Deutsch','Rumänisch'],bio:'Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',verified:true,motif:3,tags:['Architektur','Kunst','Galerien'],available:false,meeting:'Hausbesuch',services:['Hotelbesuch','Kulturabend','Wochenende','Reisebegleitung'],rates:{'1 Std':260,'Abend':850,'Nacht':1600},hours:evening('19:00','01:00',[0,1]),fans:301,age0:600},
+ {id:4,name:'Elena',age:36,area:districts[0],langs:['Deutsch','Ungarisch'],bio:'Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',verified:true,motif:4,tags:['Klassik','Kaffeehaus','Oper'],available:true,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Dinner-Begleitung','Empfang','Hotelbesuch'],rates:{'1 Std':280,'2 Std':500,'Abend':900},hours:evening('17:00','23:00',[2]),fans:267,age0:120},
+ {id:5,name:'Mara',age:30,area:districts[1],langs:['Englisch','Deutsch'],bio:'Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',verified:false,motif:5,tags:['Theater','Spaziergänge','Musik'],available:false,meeting:'Empfang',services:['Empfang','Massage','Paare willkommen'],rates:{'30 Min':110,'1 Std':190},hours:evening('11:00','19:00',[5,6]),fans:64,age0:4}
+].map(p=>({...p,created:T0-p.age0*D,visible:true,photo:null}));
+const seedPosts=[
+ [0,0,'Neue Woche, neue Abende. Ab heute wieder in der Innenstadt.',3],[0,3,'Lieblingsplatz nach dem Konzert.',30],[0,4,'Danke für die schönen Gespräche diese Woche.',80],
+ [1,1,'Vernissage heute Abend im Siebten.',6],[1,5,'Schreib mir für den Theaterabend am Samstag.',52],
+ [2,2,'Neu auf Bookah. Ich freue mich auf euch!',10],[2,0,'Naschmarkt am Morgen, Kino am Abend.',40],
+ [3,3,'Neue Termine für das Wochenende sind frei.',15],[3,1,'Licht über dem Belvedere.',70],[3,5,'Reisebegleitung im Jänner möglich.',120],
+ [4,4,'Heute Abend Staatsoper, danach Kaffeehaus.',5],[4,2,'Ein ruhiger Sonntag.',60],
+ [5,5,'Spaziergang am Kanal, wer kommt mit?',20]
+].map(([pid,motif,text,h],i)=>({id:'s'+i,pid,motif,img:null,text,ts:T0-h*H,likes0:12+((i*37)%90)}));
+const seedStories=[[0,4,'Heute ab 20 Uhr frei',2],[2,2,'Jetzt verfügbar im Sechsten',1],[4,0,'Nach der Oper noch Zeit für einen Kaffee',5],[3,3,'Neue Fotos bald online',9]]
+ .map(([pid,motif,text,h],i)=>({id:'z'+i,pid,motif,img:null,text,ts:T0-h*H}));
+const replies=['Danke für deine Nachricht! Ich melde mich später bei dir.','Hallo, schön von dir zu hören. Welcher Tag würde dir passen?','Danke! Schreib mir gern, was du dir vorstellst, dann sage ich dir, ob es passt.'];
+
+/* ---------- Speicher ---------- */
+const blankDb=()=>({v:3,users:[],providers:[],posts:[],stories:[],threads:[],session:null,quiet:false,views:{},seen:[],next:100});
+let db=blankDb(),warning='';
+function load(){
+ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===3&&Array.isArray(o.users))db={...blankDb(),...o}}catch{}
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db));warning=''}
+ catch{warning='Der Browserspeicher ist voll oder gesperrt. Lösche ältere Fotos oder Beiträge, sonst gehen Änderungen beim Neuladen verloren.'}
+}
+const uid=p=>p+(db.next++);
+
+/* ---------- Hilfen ---------- */
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>(c/100).toFixed(2).replace('.',',')+' €';
 const bill=v=>{const gross=v?4830:6900,net=Math.round(gross*100/120);return {gross,net,tax:gross-net,discount:6900-gross}};
 const month=v=>money(bill(v).gross);
 const tariff=v=>v?'Verifiziert':'Regulär';
-let page='home',last='home',chosen=0,filters=false,quiet=false,reported='',criteria=blank(),saved=new Set(),draft=base(),own=null,visible=false,started=false,keep=false,views=0,warning='',beforeInfo='home';
-const ownId=people.length;
-const key='bookah.wien.preview.v2';
-const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const today=()=>(new Date().getDay()+6)%7;
+function ago(ts){const d=Date.now()-ts;if(d<MIN)return 'gerade eben';if(d<H)return 'vor '+Math.floor(d/MIN)+' Min.';if(d<D)return 'vor '+Math.floor(d/H)+' Std.';if(d<7*D){const n=Math.floor(d/D);return 'vor '+n+(n===1?' Tag':' Tagen')}return new Date(ts).toLocaleDateString('de-AT',{day:'numeric',month:'short'})}
+const clock=ts=>new Date(ts).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});
+const qty=n=>n+(n===1?' Profil':' Profile');
 
 function icon(n){
- if(!offline && typeof lucide!=='undefined')return '<span class="ic" aria-hidden="true"><i data-lucide="'+n+'"></i></span>';
  const lines={
  'heart':'M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z',
  'map-pin':'M12 22S4 14.5 4 9a8 8 0 1 1 16 0c0 5.5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
@@ -336,317 +541,676 @@ function icon(n){
  'flag':'M5 22V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0',
  'x':'M6 6l12 12M6 18 18 6','plus':'M5 12h14M12 5v14','chevron-left':'M15 5l-7 7 7 7','chevron-right':'M9 5l7 7-7 7',
  'user':'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21q0-7 8-7t8 7',
- 'check':'M4 12l5 5L20 6','download':'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
- 'printer':'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Z',
- 'compass':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 8l-3 5-5 3 3-5Z'
+ 'check':'M4 12l5 5L20 6','printer':'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Z',
+ 'compass':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 8l-3 5-5 3 3-5Z',
+ 'message':'M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12Z',
+ 'send':'M22 2 11 13M22 2l-7 20-4-9-9-4Z',
+ 'grid':'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+ 'info':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 16v-5M12 8h.01',
+ 'image':'M3 5h18v14H3ZM3 16l5-5 4 4 3-3 6 6M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
+ 'trash':'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+ 'log-out':'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
+ 'home':'M3 11 12 3l9 8v10h-6v-6H9v6H3Z',
+ 'bookmark':'M6 3h12v18l-6-4-6 4Z',
+ 'clock':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
+ 'ban':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM5 5l14 14',
+ 'settings':'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19 12l2-1-1-3-2 .3-1.4-1.4L17 5l-3-1-1 2h-2L10 4 7 5l.4 2L6 8.3 4 8 3 11l2 1v0l-2 1 1 3 2-.3L7.4 17 7 19l3 1 1-2h2l1 2 3-1-.4-2 1.4-1.3 2 .3 1-3Z'
  };
  return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+(lines[n]||lines.check)+'"/></svg></span>';
 }
 function btn(act,label,cl='',symbol='',attrs=''){return '<button type="button" class="cursor-interaction '+cl+'" data-act="'+act+'" '+attrs+'>'+(symbol?icon(symbol):'')+label+'</button>'}
-const verified='<span class="check" aria-label="Profil verifiziert">'+icon('badge-check')+'</span>';
+const chip=(act,label,on,symbol)=>btn(act,label,'chip',symbol,'aria-pressed="'+on+'"');
+const verifiedMark='<span class="check" aria-label="Profil verifiziert">'+icon('badge-check')+'</span>';
 const style=i=>'style="--x:'+['0.5%','50%','99.5%'][i%3]+';--y:'+(i>=3?'99.5%':'0.5%')+'"';
-function flower(i,n,cls='portrait'){return '<span aria-hidden="true" class="petal '+cls+'" '+style(i)+' data-letter="'+safe([...n][0]||'')+'"></span>'}
-
-function chip(act,label,on,symbol){return btn(act,label,'chip',symbol,'aria-pressed="'+on+'"')}
+const flower=(i,n,cls='portrait')=>'<span aria-hidden="true" class="petal '+cls+'" '+style(i)+' data-letter="'+safe([...(n||'')][0]||'')+'"></span>';
 function select(id,title,list,val,all){return '<label class="smallField">'+title+'<select id="'+id+'">'+(all?'<option value="">'+all+'</option>':'')+list.map(l=>'<option '+(l===val?'selected':'')+'>'+safe(l)+'</option>').join('')+'</select></label>'}
-function back(act,label){return '<div class="step">'+btn(act,label,'chip','chevron-left')+'</div>'}
-function nav(act,label,symbol){const current=page==='detail'||page==='report'?last:page==='compare'?'saved':page;return btn(act,label,'',symbol,current===act?'aria-current="page"':'')}
-function top(){return '<header class="top">'+btn('home','bookah<b>.</b>','word','','aria-label="Bookah Startseite"')+'<nav aria-label="Seiten">'+nav('home','Entdecken','compass')+nav('saved','Merkliste'+(saved.size?' <span class="count">'+saved.size+'</span>':''),'heart')+nav('pricing','Preise')+'</nav>'+btn(own?'manage':'edit',own?'Mein Profil':started?'Mein Entwurf':'Profil erstellen','primary',own||started?'user':'plus')+'</header>'}
-function footer(){return '<footer><span>bookah. &nbsp; Wien · 18+ · Private Vorschau</span><div class="row">'+btn('protect','Sicherheit')+btn('privacy','Datenschutz')+(offline?'':btn('offline','Offline-Version','link','download'))+'</div></footer>'}
-function person(i){return i===ownId?own:people[i]&&{name:people[i][0],age:people[i][1],area:people[i][2],language:people[i][3],bio:people[i][4],verified:people[i][5],motif:people[i][6],tags:interests[i]}}
-function cleanProfile(o){
- if(!o||typeof o.name!=='string'||!o.name.trim()||o.name.length>24||typeof o.bio!=='string'||!o.bio.trim()||o.bio.length>240||!Number.isInteger(o.age)||o.age<18||o.age>110||!districts.includes(o.area)||!languages.includes(o.language)||!Number.isInteger(o.motif)||!motifs[o.motif]||!Array.isArray(o.tags)||o.tags.length>3||!o.tags.every(t=>words.includes(t)))return null;
- return {name:o.name.trim(),age:o.age,area:o.area,language:o.language,bio:o.bio.trim(),motif:o.motif,tags:[...new Set(o.tags)],verified:o.verified===true};
-}
-function loadLocal(){
- if(!offline)return;
- try{
- const obj=JSON.parse(window.localStorage.getItem(key));if(!obj||obj.version!==2)return;
- keep=true;quiet=obj.quiet===true;own=cleanProfile(obj.own);visible=!!(own&&obj.visible===true);draft=own?{...own}:base();
- if(Array.isArray(obj.saved))saved=new Set(obj.saved.filter(i=>Number.isInteger(i)&&i>=0&&(i<ownId||(i===ownId&&visible))));
- }catch{}
-}
-function persist(remove=false){
- if(!offline||(!keep&&!remove))return;
- try{if(remove)window.localStorage.removeItem(key);else window.localStorage.setItem(key,JSON.stringify({version:2,own,visible,quiet,saved:[...saved]}));warning=''}
- catch{keep=false;warning='Der Browser blockiert den lokalen Speicher. Änderungen gelten nur bis zum Neuladen. Bereits gespeicherte Daten kannst du in den Browsereinstellungen löschen.'}
+const back=(act,label)=>'<div class="step">'+btn(act,label,'chip','chevron-left')+'</div>';
+
+/* ---------- Daten-Zugriff ---------- */
+const me=()=>db.users.find(u=>u.id===db.session)||null;
+const role=()=>me()?.role||'guest';
+const mine=()=>{const u=me();return u&&u.role==='provider'?db.providers.find(p=>p.owner===u.id)||null:null};
+const person=id=>seed.find(p=>p.id===id)||db.providers.find(p=>p.id===id)||null;
+const listed=()=>[...db.providers.filter(p=>p.visible).sort((a,b)=>b.created-a.created),...seed];
+const isNew=p=>Date.now()-p.created<14*D;
+const allPosts=()=>[...db.posts,...seedPosts].filter(x=>person(x.pid)&&(person(x.pid).visible||x.pid===mine()?.id)).sort((a,b)=>b.ts-a.ts);
+const postsOf=id=>allPosts().filter(x=>x.pid===id);
+const storiesOf=id=>[...seedStories,...db.stories].filter(s=>s.pid===id&&Date.now()-s.ts<D).sort((a,b)=>a.ts-b.ts);
+const likeCount=x=>(x.likes0||0)+db.users.filter(u=>(u.liked||[]).includes(x.id)).length;
+const fans=p=>(p.fans||0)+db.users.filter(u=>(u.follows||[]).includes(p.id)).length;
+const savers=p=>db.users.filter(u=>(u.favs||[]).includes(p.id)).length;
+const following=id=>(me()?.follows||[]).includes(id);
+const isFav=id=>(me()?.favs||[]).includes(id);
+const hasLiked=id=>(me()?.liked||[]).includes(id);
+const seenAll=id=>storiesOf(id).every(s=>db.seen.includes(s.id));
+function todayHours(p){const h=p.hours&&p.hours[today()];return h?h[0]+' – '+h[1]:null}
+function unread(){
+ const u=me();if(!u)return 0;
+ if(u.role==='member')return db.threads.filter(t=>t.uid===u.id).reduce((n,t)=>n+t.msgs.filter(m=>m.by==='p'&&m.ts>(t.readU||0)).length,0);
+ const p=mine();if(!p)return 0;
+ return db.threads.filter(t=>t.pid===p.id&&!t.blocked).reduce((n,t)=>n+t.msgs.filter(m=>m.by==='u'&&m.ts>(t.readP||0)).length,0);
 }
 
+/* ---------- Zustand ---------- */
+let page='home',last='home',chosen=0,tab='posts',thread=null,filters=false,criteria=blank(),reported='',beforeInfo='home',pending=null,draft=null,compose={kind:'post',img:null,motif:0,text:''},overlay=null,authRole='member',authMsg='',confirmKind='',storyTimer=null,beforeAuth='home';
+function blank(){return {q:'',district:'',lang:'',tag:'',service:'',only:false,now:false,sort:''}}
+const quiet=()=>db.quiet;
 
-function fold(value){return String(value).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+/* ---------- Bausteine ---------- */
+function avatar(p,size,extra=''){
+ const s=size?' style="--s:'+size+'px"':'';
+ if(p.photo&&okImg(p.photo)&&!quiet())return '<span class="avatar '+extra+'"'+s+'><img alt="" src="'+p.photo+'"></span>';
+ return '<span class="avatar '+(quiet()?'letter ':'')+extra+'"'+s+'>'+flower(p.motif,p.name,'')+'</span>';
+}
+function ringed(p,size){const st=storiesOf(p.id).length;return st?'<span class="ring'+(seenAll(p.id)?' seen':'')+'">'+avatar(p,size)+'</span>':avatar(p,size)}
+function cover(p){return p.photo&&okImg(p.photo)&&!quiet()?'<img class="cover" alt="" src="'+p.photo+'">':flower(p.motif,p.name,'cover')}
+function art(x){
+ const img=x.img&&okImg(x.img)?'<img alt="" src="'+x.img+'">':'';
+ return '<span class="art">'+flower(x.motif,person(x.pid)?.name,'')+img+(!img&&x.text?'<span class="artText">'+safe(x.text)+'</span>':'')+'</span>';
+}
+function lang(p){return p.langs.join(', ')}
+function content(p){
+ return cover(p)+'<span class="shade"></span><span class="nameblock"><span class="nickname">'+safe(p.name)+', '+safe(p.age)+(p.verified?verifiedMark:'')+'</span><span class="place">'+icon('map-pin')+safe(p.area)+'</span></span>';
+}
+function fav(id,full=false){const on=isFav(id),p=person(id);return btn('fav:'+id,full?(on?'Gemerkt':'Merken'):'',full?'ghost':'heart','heart','aria-label="'+safe(p.name)+(on?' von der Merkliste entfernen':' merken')+'" aria-pressed="'+on+'"')}
+function card(id){
+ const p=person(id),own=id===mine()?.id;
+ const badges=(p.available?'<span class="pill on">Jetzt verfügbar</span>':'')+(isNew(p)?'<span class="pill new">Neu</span>':'')+(own?'<span class="pill">Dein Profil</span>':'');
+ return '<article class="profile">'+btn('view:'+id,content(p),'open','','aria-label="Profil von '+safe(p.name)+', '+p.age+', '+safe(p.area)+(p.verified?', verifiziert':'')+(p.available?', jetzt verfügbar':'')+'"')+(badges?'<span class="badges">'+badges+'</span>':'')+(own?'':fav(id))+'</article>';
+}
+function sample(p){return '<div class="profile sample"><div class="open">'+content({...p,name:p.name||'Dein Name',age:p.age>=18&&p.age<=110?p.age:'–'})+'</div>'+(p.available?'<span class="badges"><span class="pill on">Jetzt verfügbar</span></span>':'')+'</div>'}
+
+/* ---------- Kopf und Fuß ---------- */
+function nav(act,label,symbol,extra=''){
+ const cur={detail:last,report:last,compare:'saved',thread:'messages',compose:'studio',edit:mine()?'studio':'edit',invoice:'studio',receipt:'studio'}[page]||page;
+ return btn(act,label+extra,'',symbol,cur===act?'aria-current="page"':'');
+}
+function top(){
+ const r=role(),u=me(),n=unread(),badge=n?' <span class="nav-count" aria-label="'+n+' ungelesen">'+n+'</span>':'';
+ const favs=u?.favs?.length||0;
+ let links=nav('home','Entdecken','compass')+nav('feed','Feed','grid');
+ if(r==='provider')links+=nav('messages','Nachrichten','message',badge)+nav('studio','Mein Bereich','user');
+ else links+=nav('saved','Merkliste','heart',favs?' <span class="count">'+favs+'</span>':'')+(r==='member'?nav('messages','Nachrichten','message',badge):nav('pricing','Preise'));
+ let right;
+ if(r==='guest')right=btn('login','Anmelden','ghost')+btn('join-provider','Profil erstellen','primary','plus');
+ else if(r==='member')right=btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"')+'<button type="button" class="cursor-interaction me" data-act="account" aria-label="Mein Konto">'+'<span class="avatar letter" style="--s:34px"><span class="petal" '+style(1)+' data-letter="'+safe([...u.name][0]||'')+'"></span></span><span class="nm">'+safe(u.name)+'</span></button>';
+ else right=(mine()?btn('compose','Beitrag','primary','plus'):btn('edit','Profil anlegen','primary','plus'))+btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"');
+ return '<header class="top">'+btn('home','bookah<b>.</b>','word','','aria-label="Bookah Startseite"')+'<nav aria-label="Seiten">'+links+'</nav><div class="acts">'+right+'</div></header>';
+}
+function footer(){return '<footer><span>bookah. &nbsp; Wien · 18+ · Prototyp</span><div class="row">'+(role()==='provider'?btn('pricing','Preise'):'')+btn('protect','Sicherheit')+btn('privacy','Datenschutz')+'</div></footer>'}
+
+/* ---------- Entdecken ---------- */
+function fold(v){return String(v).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function terms(q){return fold(q).split(/\s+/).filter(t=>t&&t!=='bezirk'&&t!=='wien').map(t=>/^0?([1-9]|1\d|2[0-3])$/.test(t)?String(1000+10*Number(t)):t)}
 function match(list=page,f=criteria){
- if(list==='saved'||list==='compare')return [...saved].filter(i=>person(i));
- let ids=people.map((_,i)=>i);
- if(visible&&own)ids.unshift(ownId);
+ if(list==='saved'||list==='compare')return (me()?.favs||[]).filter(id=>person(id)&&person(id).visible);
+ if(list==='following')return (me()?.follows||[]).filter(id=>person(id)&&person(id).visible);
+ if(list!=='home')return listed().map(p=>p.id);
  const keys=terms(f.q);
- ids=ids.filter(i=>{const p=person(i),content=fold([p.name,p.area,p.language,...p.tags,p.bio].join(' '));
- return (!f.only||p.verified)&&(!f.district||p.area===f.district)&&(!f.lang||p.language.split(', ').includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&keys.every(t=>content.includes(t))});
- if(f.sort)ids.sort((a,b)=>{const x=person(a),y=person(b);return f.sort==='Name A–Z'?x.name.localeCompare(y.name,'de'):f.sort==='Bezirk'?x.area.localeCompare(y.area):x.age-y.age});
- return ids;
+ let ps=listed().filter(p=>{const c=fold([p.name,p.area,...p.langs,...p.tags,...p.services,p.bio].join(' '));
+ return (!f.only||p.verified)&&(!f.now||p.available)&&(!f.district||p.area===f.district)&&(!f.lang||p.langs.includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&(!f.service||p.services.includes(f.service))&&keys.every(t=>c.includes(t))});
+ if(f.sort)ps.sort((x,y)=>f.sort==='Name A–Z'?x.name.localeCompare(y.name,'de'):f.sort==='Bezirk'?x.area.localeCompare(y.area):f.sort==='Neueste zuerst'?y.created-x.created:x.age-y.age);
+ return ps.map(p=>p.id);
 }
-function fav(i,full=false){const on=saved.has(i);return btn('fav'+i,full?(on?'Gemerkt':'Merken'):'',full?'ghost':'heart','heart','aria-label="'+safe(person(i).name)+(on?' von der Merkliste entfernen':' merken')+'" aria-pressed="'+on+'"')}
-function content(p){
- return flower(p.motif,p.name,'cover')+'<span class="shade"></span><span class="nameblock"><span class="nickname">'+safe(p.name)+', '+safe(p.age)+(p.verified?verified:'')+'</span><span class="place">'+icon('map-pin')+safe(p.area)+'</span></span>';
-}
-function card(i){const p=person(i);return '<article class="profile">'+btn('view'+i,content(p)+(i===ownId?'<span class="tinyflag label">Dein Profil</span>':''),'open','','aria-label="Profil von '+safe(p.name)+', '+p.age+', '+p.area+(p.verified?', verifiziert':'')+'"')+fav(i)+'</article>'}
-function sample(p){return '<div class="profile sample"><div class="open">'+content({...p,name:p.name||'Dein Name',age:p.age>=18&&p.age<=110?p.age:'–'})+'</div></div>'}
-function banner(){return '<aside class="banner"><div><h2>Dein Profil auf Bookah</h2><p>Regulär 69,00 € im Monat. Mit Verifizierung sparst du dauerhaft 30 %.</p></div><div><div class="price pink">'+month(true)+'</div><div class="caption">monatlich inkl. USt</div></div>'+btn('pricing','Tarife ansehen','primary')+'</aside>'}
 function hero(){return '<section class="hero"><span class="over">Wien &nbsp; / &nbsp; 18+</span><h1>Wien bei Nacht<em>.</em></h1><p>Diskrete Begleitung in Wien entdecken.</p><form role="search" id="browse" class="searchline"><label class="field">'+icon('map-pin')+'<input autocomplete="off" type="search" aria-label="Name, Sprache, Interesse oder Bezirk" id="searchBox" maxlength="80" placeholder="Name oder Bezirk" value="'+safe(criteria.q)+'"></label><button class="cursor-interaction" type="submit">'+icon('search')+'Suchen</button></form><div class="stat" role="status" id="searchHint"></div></section>'}
-function qty(n){return n+(n===1?' Profil':' Profile')}
+function storyBar(){
+ const own=mine();
+ const ids=listed().filter(p=>storiesOf(p.id).length&&p.id!==own?.id).sort((a,b)=>seenAll(a.id)-seenAll(b.id)).map(p=>p.id);
+ if(!ids.length&&!own)return '';
+ const ownItem=own?'<button type="button" class="cursor-interaction story" data-act="'+(storiesOf(own.id).length?'story:'+own.id:'newStory')+'"><span style="position:relative;display:inline-flex">'+ringed(own,66)+(storiesOf(own.id).length?'':'<span class="plus">+</span>')+'</span><span class="n">Deine Story</span></button>':'';
+ return '<div class="stories" role="list" aria-label="Storys">'+ownItem+ids.map(id=>{const p=person(id);return '<button type="button" role="listitem" class="cursor-interaction story" data-act="story:'+id+'" aria-label="Story von '+safe(p.name)+'">'+ringed(p,66)+'<span class="n">'+safe(p.name)+'</span></button>'}).join('')+'</div>';
+}
 function filterPanel(n){
  const c=criteria;
- return '<section class="filterarea panel stack" id="panel" aria-label="Suche eingrenzen"><div class="form-grid">'+select('district','Bezirk',districts,c.district,'Alle Bezirke')+select('lang','Sprache',languages,c.lang,'Alle Sprachen')+select('tag','Interesse',words,c.tag,'Alle Interessen')+select('sort','Sortieren nach',['Name A–Z','Bezirk','Alter aufsteigend'],c.sort,'Standard')+'</div><div class="split">'+btn('clear','Zurücksetzen','link')+btn('apply',qty(n)+' anzeigen','primary')+'</div></section>'
+ return '<section class="filterarea panel stack" id="panel" aria-label="Suche eingrenzen"><div class="form-grid">'+select('district','Bezirk',districts,c.district,'Alle Bezirke')+select('lang','Sprache',languages,c.lang,'Alle Sprachen')+select('service','Leistung',services,c.service,'Alle Leistungen')+select('tag','Interesse',words,c.tag,'Alle Interessen')+select('sort','Sortieren nach',['Neueste zuerst','Name A–Z','Bezirk','Alter aufsteigend'],c.sort,'Standard')+'</div><div class="split">'+btn('clear','Zurücksetzen','link')+btn('apply',qty(n)+' anzeigen','primary')+'</div></section>';
 }
-function discardable(){
- return Object.keys(criteria).filter(k=>criteria[k]&&k!=='only').map(k=>btn('unset-'+k,safe(criteria[k]),'chip limit','x','aria-label="'+safe(criteria[k])+' löschen"')).join('');
+function discardable(){return Object.keys(criteria).filter(k=>criteria[k]&&!['only','now'].includes(k)).map(k=>btn('unset:'+k,safe(criteria[k]),'chip limit','x','aria-label="'+safe(criteria[k])+' löschen"')).join('')}
+function banner(){
+ if(role()==='provider')return '';
+ return '<aside class="banner"><div><h2>Dein Profil auf Bookah</h2><p>Eigenes Profil mit Fotos, Beiträgen, Storys und Nachrichten. Regulär 69,00 € im Monat, mit Verifizierung dauerhaft 30 % günstiger.</p></div><div><div class="price pink">'+month(true)+'</div><div class="caption">monatlich inkl. USt</div></div>'+btn('join-provider','Jetzt inserieren','primary')+'</aside>';
 }
 function listing(){
- const ids=match(),all=page==='home',active=Object.values(criteria).some(Boolean);
- const tools=all?chip('toggleVerify','Verifiziert',criteria.only,'badge-check')+btn('filters','Filter','chip','sliders-horizontal','aria-expanded="'+filters+'"'):(ids.length>=2?btn('compare','Vergleichen','chip'):'');
- const cap=all?qty(ids)+' · '+(ids.includes(ownId)?'inkl. deinem Entwurf':'Beispieldaten'):qty(ids)+(keep?' · lokal gespeichert':' · in dieser Sitzung');
- const showChips=all&&active&&!filters;
- return (all?hero():'')+'<div class="body catalog '+(quiet?'conceal':'')+'"><div class="split results" tabindex="-1" id="results"><div>'+(all?'<h2>Profile in Wien</h2>':'<h1 class="title">Deine Merkliste</h1>')+'<div class="caption" role="status">'+cap+'</div></div><div class="row tools">'+tools+chip('quiet',quiet?'Motive zeigen':'Diskret',quiet,quiet?'eye':'eye-off')+'</div></div>'+
+ const ids=match(),all=page==='home',active=Object.entries(criteria).some(([k,v])=>v&&!['only','now'].includes(k));
+ if(!all&&role()==='guest')return gate('Melde dich an, um Profile zu merken','Mit einem kostenlosen Konto speicherst du deine Lieblinge, folgst Profilen und schreibst Nachrichten.');
+ const tools=all?chip('toggleNow','Jetzt verfügbar',criteria.now,'clock')+chip('toggleVerify','Verifiziert',criteria.only,'badge-check')+btn('filters','Filter','chip','sliders-horizontal','aria-expanded="'+filters+'"'):(ids.length>=2?btn('compare','Vergleichen','chip'):'');
+ return (all?hero():'')+'<div class="body catalog '+(quiet()?'conceal':'')+'">'+(all?storyBar():'')+'<div class="split results" tabindex="-1" id="results"><div>'+(all?'<h2>Profile in Wien</h2>':'<h1 class="title">Deine Merkliste</h1>')+'<div class="caption" role="status">'+qty(ids.length)+(all?'':' · in deinem Konto')+'</div></div><div class="row tools">'+tools+chip('quiet',quiet()?'Motive zeigen':'Diskret',quiet(),quiet()?'eye':'eye-off')+'</div></div>'+
  (all&&filters?filterPanel(ids.length):'')+
- (showChips?'<div class="row activeFilters">'+discardable()+btn('clear','Alle Filter löschen','link')+'</div>':'')+
- (ids.length?'<div class="profiles">'+ids.map(card).join('')+'</div><div class="hintline">'+verified+'<span>Kontakt und Bildaktualität geprüft · Simulation</span></div>':
- '<div class="empty stack"><h3>'+(all?'Kein Profil passt zu deiner Suche.':'Deine Merkliste ist leer.')+'</h3><p class="caption">'+(all?'Probiere einen anderen Bezirk oder entferne einen Filter.':'Tippe auf das Herz einer Profilkarte. Hier findest du deine Auswahl wieder.')+'</p><div>'+btn('clear',all?'Alle Profile anzeigen':'Profile entdecken','primary')+'</div></div>')+
- (all?banner():ids.length?'<div class="split note">'+btn('home','Weitere Profile entdecken','ghost')+btn('clearSaved','Merkliste leeren','link')+'</div>':'')+'</div>';
+ (all&&active&&!filters?'<div class="row activeFilters">'+discardable()+btn('clear','Alle Filter löschen','link')+'</div>':'')+
+ (ids.length?'<div class="profiles">'+ids.map(card).join('')+'</div><div class="hintline">'+verifiedMark+'<span>Kontakt und Bildaktualität geprüft · Simulation</span></div>':
+ '<div class="empty stack"><h3>'+(all?'Kein Profil passt zu deiner Suche.':'Deine Merkliste ist leer.')+'</h3><p class="caption">'+(all?'Probiere einen anderen Bezirk oder entferne einen Filter.':'Tippe auf das Herz einer Profilkarte. Hier findest du deine Lieblinge wieder.')+'</p><div>'+btn('clear',all?'Alle Profile anzeigen':'Profile entdecken','primary')+'</div></div>')+
+ (all?banner():ids.length?'<div class="split note">'+btn('home','Weitere Profile entdecken','ghost')+btn('ask:clearSaved','Merkliste leeren','link')+'</div>':'')+'</div>';
 }
 function compare(){
  const ids=match('saved');
  const row=(name,fn)=>'<tr><th scope="row">'+name+'</th>'+ids.map(i=>'<td>'+fn(person(i),i)+'</td>').join('')+'</tr>';
- return '<div class="body '+(quiet?'conceal':'')+'">'+back('saved','Zur Merkliste')+'<h1 class="title">Profile vergleichen</h1><div class="compare" tabindex="0"><table aria-label="Vergleich der gemerkten Profile"><tbody>'+row('Profil',(p,i)=>flower(p.motif,p.name,'mini')+btn('view'+i,safe(p.name),'link'))+row('Alter',p=>p.age)+row('Bezirk',p=>safe(p.area))+row('Sprachen',p=>safe(p.language))+row('Interessen',p=>p.tags.length?p.tags.join(' · '):'–')+row('Prüfung',p=>p.verified?'Verifiziert':'Basisprüfung')+'</tbody></table></div></div>'
+ const rate=p=>{const k=Object.keys(p.rates||{});return k.length?'ab '+Math.min(...k.map(x=>p.rates[x]))+' €':'–'};
+ return '<div class="body '+(quiet()?'conceal':'')+'">'+back('saved','Zur Merkliste')+'<h1 class="title">Profile vergleichen</h1><div class="compare" tabindex="0"><table aria-label="Vergleich der gemerkten Profile"><tbody>'+row('Profil',(p,i)=>avatar(p,68)+btn('view:'+i,safe(p.name),'link'))+row('Alter',p=>p.age)+row('Bezirk',p=>safe(p.area))+row('Verfügbar',p=>p.available?'<span class="live">Jetzt</span>':(todayHours(p)?'Heute '+todayHours(p):'Heute nicht'))+row('Treffen',p=>safe(p.meeting))+row('Tarif',rate)+row('Sprachen',p=>safe(lang(p)))+row('Prüfung',p=>p.verified?'Verifiziert':'Basisprüfung')+'</tbody></table></div></div>';
+}
+
+/* ---------- Profil (Instagram-Stil) ---------- */
+function infoTab(p){
+ const rates=slots.filter(s=>p.rates&&p.rates[s]);
+ return '<div class="duo columns"><div class="stack"><div class="panel stack"><h3>Leistungen</h3>'+(p.services.length?'<div class="row">'+p.services.map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div>':'<p class="caption">Keine Angaben.</p>')+'<div class="line"></div><dl class="kv"><dt>Treffen</dt><dd>'+safe(p.meeting)+'</dd><dt>Bezirk</dt><dd>'+safe(p.area)+'</dd><dt>Sprachen</dt><dd>'+safe(lang(p))+'</dd><dt>Prüfung</dt><dd>'+(p.verified?'Verifiziert':'Basisprüfung')+'</dd></dl></div>'+
+ '<div class="panel stack"><h3>Tarife</h3>'+(rates.length?'<dl class="kv">'+rates.map(s=>'<dt>'+s+'</dt><dd>'+safe(p.rates[s])+' €</dd>').join('')+'</dl>':'<p class="caption">Tarife auf Anfrage.</p>')+'<p class="caption">Angaben der Inserentin. Bookah vermittelt keine Termine und kassiert keine Provision.</p></div></div>'+
+ '<div class="panel stack"><h3>Arbeitszeiten</h3><dl class="kv">'+days.map((d,i)=>{const h=p.hours&&p.hours[i];return '<dt class="'+(i===today()?'today':'')+'">'+d+'</dt><dd class="'+(i===today()?'today':'')+'">'+(h?h[0]+' – '+h[1]:'frei')+'</dd>'}).join('')+'</dl>'+(p.tags.length?'<div class="line"></div><div class="minihead">Interessen</div><div class="row">'+p.tags.map(t=>btn('interest:'+words.indexOf(t),t,'chip')).join('')+'</div>':'')+'</div></div>';
+}
+function postGrid(list,own){
+ if(!list.length)return '<div class="empty stack"><h3>Noch keine Beiträge.</h3>'+(own?'<div>'+btn('compose','Ersten Beitrag teilen','primary','plus')+'</div>':'')+'</div>';
+ return '<div class="grid">'+list.map(x=>'<div style="position:relative">'+btn('post:'+x.id,art(x)+'<span class="likes">'+icon('heart')+likeCount(x)+'</span>','tile','','aria-label="Beitrag ansehen: '+safe(x.text.slice(0,60))+'"')+(own&&!x.id.startsWith('s')?btn('delPost:'+x.id,'','del','trash','aria-label="Beitrag löschen"'):'')+'</div>').join('')+'</div>';
 }
 function detail(){
- const p=person(chosen),ids=match(last),pos=ids.indexOf(chosen);
+ const p=person(chosen),own=p.id===mine()?.id,ids=match(last==='detail'?'home':last),pos=ids.indexOf(chosen),posts=postsOf(p.id);
  const move=pos>=0&&ids.length>1?'<div class="row jump"><span class="caption">'+(pos+1)+' von '+ids.length+'</span>'+btn('prev','','control','chevron-left','aria-label="Vorheriges Profil"')+btn('next','','control','chevron-right','aria-label="Nächstes Profil"')+'</div>':'';
- return '<div class="body '+(quiet?'conceal':'')+'"><div class="section"><div class="split step">'+btn('back',last==='saved'?'Zur Merkliste':last==='compare'?'Zum Vergleich':'Zur Auswahl','chip','chevron-left')+move+'</div><div class="detail">'+flower(p.motif,p.name)+'<div class="stack"><div><span class="over">Wien / '+(chosen===ownId?'Dein Entwurf':'Musterprofil')+'</span><h1 class="title">'+safe(p.name)+', '+p.age+'</h1><div class="row">'+icon('map-pin')+p.area+'</div></div><div class="row">'+(p.verified?verified+' Profil verifiziert':'Basisprüfung erfolgt')+'</div><div class="line"></div><p class="quote summary">'+safe(p.bio)+'</p><div><div class="minihead">Sprachen</div>'+p.language+'</div>'+(p.tags.length?'<div><div class="minihead">Interessen</div><div class="row">'+p.tags.map(t=>btn('interest'+words.indexOf(t),t,'chip')).join('')+'</div></div>':'')+'<div class="row">'+fav(chosen,true)+btn('report','Profil melden','chip','flag')+'</div><div class="notice">Private Vorschau mit fiktiven Angaben. Es werden keine Kontaktdaten angezeigt.</div></div></div></div></div>';
+ const st=storiesOf(p.id).length;
+ const head=(st?'<button type="button" class="cursor-interaction ringbtn" data-act="story:'+p.id+'" aria-label="Story von '+safe(p.name)+' ansehen">'+ringed(p)+'</button>':avatar(p))+
+ '<div class="stack" style="gap:12px"><div><span class="over">Wien / '+safe(p.area.slice(5))+(isNew(p)?' · Neu':'')+'</span><h1 class="title" style="margin:2px 0 4px">'+safe(p.name)+', '+p.age+(p.verified?' '+verifiedMark:'')+'</h1><div class="row">'+(p.available?'<span class="live">Jetzt verfügbar</span>':'<span class="caption">'+icon('clock')+' '+(todayHours(p)?'Heute '+todayHours(p):'Heute nicht verfügbar')+'</span>')+'</div></div>'+
+ '<div class="stats"><div><b>'+posts.length+'</b>Beiträge</div><div><b>'+fans(p)+'</b>Follower</div><div><b>'+savers(p)+'</b>gemerkt</div></div>'+
+ '<div class="row">'+(own?btn('edit','Profil bearbeiten','primary')+btn('compose','Neuer Beitrag','ghost','plus')+btn('studio','Mein Bereich','chip'):
+ btn('follow:'+p.id,following(p.id)?'Gefolgt':'Folgen',following(p.id)?'ghost':'primary','',following(p.id)?'aria-pressed="true"':'')+btn('write:'+p.id,'Nachricht','ghost','message')+fav(p.id,true)+btn('report','Melden','chip','flag'))+'</div></div>';
+ return '<div class="body '+(quiet()?'conceal':'')+'"><div class="section"><div class="split step">'+btn('back',last==='saved'?'Zur Merkliste':last==='feed'?'Zum Feed':last==='messages'?'Zu den Nachrichten':last==='compare'?'Zum Vergleich':'Zur Auswahl','chip','chevron-left')+move+'</div>'+
+ '<div class="phead">'+head+'</div><p class="quote summary" style="margin-top:22px">'+safe(p.bio)+'</p>'+
+ '<div class="tabs" role="tablist">'+btn('tab:posts',icon('grid')+'Beiträge','','','role="tab" aria-selected="'+(tab==='posts')+'"')+btn('tab:info',icon('info')+'Infos','','','role="tab" aria-selected="'+(tab==='info')+'"')+'</div>'+
+ '<div role="tabpanel" style="margin-top:14px">'+(tab==='posts'?postGrid(posts,own):infoTab(p))+'</div>'+
+ '<div class="notice" style="margin-top:22px">Prototyp mit fiktiven Angaben. Kontaktdaten werden nie öffentlich angezeigt, Kontakt läuft über Bookah-Nachrichten.</div></div></div>';
 }
 
-function pricebox(v){return '<section class="panel stack '+(v?'accent':'')+'"><div class="split"><h3>'+(v?'Verifiziert':'Regulär')+'</h3>'+(v?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div><div class="price '+(v?'pink':'')+'">'+month(v)+'</div><div class="caption">pro Monat inkl. 20 % USt</div></div><p>'+(v?'Zusätzlicher Kontakt- und Fotocheck. Du sparst jeden Monat 20,70 €.':'Dein Inserat mit Titelmotiv, Vorschau, Aufrufzähler und Rechnungsvorschau.')+'</p><div class="caption">'+(v?'Alle regulären Funktionen inklusive.':'Du kannst dein Profil später verifizieren.')+'</div>'+btn(v?'verifiedPlan':'normalPlan',v?'Verifiziert testen':'Regulär testen',(v?'primary':'ghost')+' push')+'</section>'}
-function faq(title,desc){return '<details><summary class="cursor-interaction">'+title+'</summary><p>'+desc+'</p></details>'}
-function prices(){return '<div class="body section"><span class="over">Für Inserentinnen</span><h1 class="title">Dein Profil. Dein Preis.</h1><p>Monatlich kündbar. Keine Vermittlungsprovision oder Kosten für bessere Platzierungen.</p><div class="duo">'+pricebox(false)+pricebox(true)+'</div><div class="notice">Für beide Tarife ist vor der Veröffentlichung eine Prüfung vorgesehen. Sie umfasst Volljährigkeit, Identität, freiwillige Teilnahme und Bildrechte.</div><div class="step"></div><h2>Häufige Fragen</h2>'+faq('Wie lange gilt der Rabatt?','Dauerhaft für verifizierte Profile. Bestätigst du dein Profil vor der ersten Rechnung, zahlst du gleich 48,30 €. Bei späterer Verifizierung gilt der Preis ab der nächsten Abrechnungsperiode. Die Ersparnis für zwölf volle Monate beträgt 248,40 €.')+faq('Was muss ich zusätzlich bestätigen?','Bestätige deinen Kontaktweg und die Aktualität deiner Bilder. Die Prüfung ist kostenlos. Bei wesentlichen Änderungen prüfen wir erneut. Solange die Klärung läuft, steigt dein Preis nicht automatisch.')+faq('Kann ich mein Profil ausblenden?','Ja. Du kannst dein Inserat jederzeit verbergen. Im späteren Betrieb soll eine separate Kündigung die nächste Verlängerung beenden.')+faq('Welche Daten sind öffentlich?','In der Vorschau siehst du die Angaben, die du freigibst. Eine genaue Privatadresse und Identitätsdokumente erscheinen nie im Profil.')+'</div>'}
-function option(v){return '<label class="option cursor-interaction"><input type="radio" name="plan" value="'+(v?'v':'r')+'" '+(v===draft.verified?'checked':'')+'><span><b>'+(v?'Verifiziert · 48,30 €':'Regulär · 69,00 €')+'</b><small>'+(v?'Dauerhaft 30 % Rabatt mit zusätzlichem Kontakt- und Fotocheck.':'Basisprüfung vor Veröffentlichung. Spätere Verifizierung möglich.')+'</small></span></label>'}
+/* ---------- Feed ---------- */
+function postCard(x){
+ const p=person(x.pid),l=hasLiked(x.id);
+ return '<article class="post">'+'<button type="button" class="cursor-interaction who" data-act="view:'+p.id+'">'+ringed(p,38)+'<span>'+safe(p.name)+(p.verified?' '+verifiedMark:'')+'<small>'+safe(p.area)+' · '+ago(x.ts)+'</small></span></button>'+
+ '<button type="button" class="cursor-interaction media" data-act="post:'+x.id+'" data-dbl="like:'+x.id+'" aria-label="Beitrag öffnen">'+art(x)+'</button>'+
+ '<div class="bar">'+btn('like:'+x.id,'',l?'liked':'','heart','aria-label="'+(l?'Gefällt mir nicht mehr':'Gefällt mir')+'" aria-pressed="'+l+'"')+(x.pid===mine()?.id?'':btn('write:'+x.pid,'','','message','aria-label="Nachricht an '+safe(p.name)+'"'))+'<span class="right"></span>'+(x.pid===mine()?.id?'':btn('fav:'+x.pid,'',isFav(x.pid)?'liked':'','bookmark','aria-label="'+safe(p.name)+' merken" aria-pressed="'+isFav(x.pid)+'"'))+'</div>'+
+ '<div class="cap"><b>'+likeCount(x)+' Mal gefällt das</b>\n'+(x.img?'<b>'+safe(p.name)+'</b> '+safe(x.text):'<span class="caption">'+ago(x.ts)+'</span>')+'</div></article>';
+}
+function feed(){
+ const r=role(),fol=me()?.follows||[];
+ let list=allPosts(),head,note='';
+ if(r==='member'){
+ const own=list.filter(x=>fol.includes(x.pid));
+ if(own.length){list=own;head='Von Profilen, denen du folgst'}else{head='Neueste Beiträge';note='<div class="notice">Du folgst noch niemandem. Tippe in einem Profil auf „Folgen“, dann erscheinen hier nur ihre Beiträge.</div>'}
+ }else head='Neueste Beiträge';
+ return '<div class="body '+(quiet()?'conceal':'')+'"><div class="feed"><div class="stack" style="gap:6px"><span class="over">Feed</span><h1 class="title" style="margin:0">'+head+'</h1>'+note+'</div>'+(r!=='guest'||true?storyBar():'')+list.slice(0,30).map(postCard).join('')+(list.length?'':'<p class="caption">Noch keine Beiträge.</p>')+'</div></div>';
+}
 
-function mini(p){return '<div class="miniSummary">'+flower(p.motif,p.name,'mini')+'<div class="summary"><h2>'+safe(p.name)+', '+safe(p.age)+'</h2><p class="caption">'+p.area+' · '+p.language+'</p></div></div>'}
-function tags(p){return p.tags.length?'<div class="row">'+p.tags.map(t=>'<span class="tag">'+safe(t)+'</span>').join('')+'</div>':''}
-function tagButtons(){return words.map((w,i)=>chip('tag'+i,w,draft.tags.includes(w))).join('')}
+/* ---------- Nachrichten ---------- */
+function myThreads(){
+ const u=me();if(!u)return [];
+ const list=u.role==='member'?db.threads.filter(t=>t.uid===u.id):db.threads.filter(t=>t.pid===mine()?.id);
+ return list.sort((a,b)=>(b.msgs.at(-1)?.ts||0)-(a.msgs.at(-1)?.ts||0));
+}
+function partner(t){
+ if(role()==='member'){const p=person(t.pid);return {name:p?p.name:'Gelöschtes Profil',av:p?avatar(p,46):'',p}}
+ const u=db.users.find(x=>x.id===t.uid);const name=u?u.name:'Gelöschtes Konto';
+ return {name,av:'<span class="avatar letter" style="--s:46px"><span class="petal" '+style(1)+' data-letter="'+safe([...name][0]||'?')+'"></span></span>',p:null};
+}
+function isUnread(t){return role()==='member'?t.msgs.some(m=>m.by==='p'&&m.ts>(t.readU||0)):t.msgs.some(m=>m.by==='u'&&m.ts>(t.readP||0))}
+function messages(){
+ const r=role();
+ if(r==='guest')return gate('Melde dich an, um Nachrichten zu schreiben','Nachrichten an Inserentinnen laufen ausschließlich über dein Bookah-Konto. Deine E-Mail-Adresse bleibt verborgen.');
+ if(r==='provider'&&!mine())return gate('Lege zuerst dein Profil an','Sobald dein Profil online ist, können Nutzer dir schreiben.','edit','Profil anlegen');
+ const ts=myThreads(),t=thread&&String(thread).startsWith('new:')?null:db.threads.find(x=>x.id===thread),fresh=String(thread||'').startsWith('new:')?person(Number(String(thread).slice(4))):null;
+ const list=ts.length?ts.map(x=>{const pa=partner(x),m=x.msgs.at(-1);return '<button type="button" class="cursor-interaction thread'+(isUnread(x)?' unread':'')+'" data-act="open:'+x.id+'" aria-current="'+(x===t)+'">'+pa.av+'<span class="t"><b><span>'+safe(pa.name)+'</span><time>'+(m?ago(m.ts):'')+'</time></b><small>'+(x.blocked?'Unterhaltung geschlossen':m?(((r==='member')===(m.by==='u'))?'Du: ':'')+safe(m.text):'')+'</small></span></button>'}).join(''):'<p class="caption" style="padding:16px">'+(r==='member'?'Noch keine Unterhaltungen. Öffne ein Profil und tippe auf „Nachricht“.':'Noch keine Nachrichten. Sobald dir jemand schreibt, erscheint die Unterhaltung hier.')+'</p>';
+ let conv;
+ if(t||fresh){
+ const pa=t?partner(t):{name:fresh.name,av:avatar(fresh,40),p:fresh};
+ const mineBy=r==='member'?'u':'p';
+ const bubbles=(t?t.msgs:[]).map(m=>'<div class="bubble'+(m.by===mineBy?' me':'')+'">'+safe(m.text)+'<time>'+clock(m.ts)+(m.auto?' · automatische Demo-Antwort':'')+'</time></div>').join('');
+ const head='<div class="convHead">'+btn('closeThread','','control backList','chevron-left','aria-label="Zur Liste"')+(pa.p?'<button type="button" class="cursor-interaction who" data-act="view:'+pa.p.id+'">'+pa.av.replace('--s:46px','--s:40px')+'<span><b>'+safe(pa.name)+'</b><br><small class="caption">'+(pa.p.available?'Jetzt verfügbar':'Profil ansehen')+'</small></span></button>':'<span class="who">'+pa.av.replace('--s:46px','--s:40px')+'<b>'+safe(pa.name)+'</b></span>')+(t?(r==='provider'?btn('block:'+t.id,t.blocked?'Freigeben':'Blockieren','chip','ban'):btn('reportThread:'+t.pid,'','chip','flag','aria-label="Unterhaltung melden"')):'')+'</div>';
+ const closed=t&&t.blocked;
+ conv='<div class="conv">'+head+'<div class="msgs" id="msgs"><p class="sys">Teile keine Ausweis-, Bank- oder Passwortdaten. Bookah fragt nie danach.</p>'+bubbles+(closed?'<p class="sys">Diese Unterhaltung wurde geschlossen.</p>':'')+(!t?'<p class="sys">Schreib '+safe(pa.name)+' eine erste Nachricht.</p>':'')+'</div>'+
+ (closed&&r==='member'?'':'<form class="sendbar" id="sendForm" autocomplete="off"><input id="msgText" maxlength="1000" placeholder="Nachricht schreiben …" aria-label="Nachricht" '+(closed?'disabled':'')+'><button type="submit" class="primary cursor-interaction" aria-label="Senden" '+(closed?'disabled':'')+'>'+icon('send')+'</button></form>')+'</div>';
+ }else conv='<div class="conv"><div class="emptyConv">'+icon('message')+'<h3>Deine Nachrichten</h3><p>'+(r==='member'?'Wähle eine Unterhaltung oder schreibe einem Profil.':'Wähle links eine Unterhaltung, um zu antworten.')+'</p></div></div>';
+ return '<div class="body '+(quiet()?'conceal':'')+'"><div class="split"><div><span class="over">'+(r==='member'?'Mein Konto':'Mein Bereich')+'</span><h1 class="title" style="margin:2px 0 0">Nachrichten</h1></div></div><div class="chat'+(t||fresh?' open':'')+'">'+'<div class="threads">'+list+'</div>'+conv+'</div></div>';
+}
+function send(text){
+ const u=me(),r=u.role;text=text.trim().slice(0,1000);if(!text)return;
+ let t;
+ if(String(thread).startsWith('new:')){
+ const pid=Number(String(thread).slice(4));t=db.threads.find(x=>x.uid===u.id&&x.pid===pid);
+ if(!t){t={id:uid('t'),uid:u.id,pid,msgs:[],readU:0,readP:0,blocked:false};db.threads.push(t)}
+ thread=t.id;
+ }else t=db.threads.find(x=>x.id===thread);
+ if(!t||t.blocked)return;
+ const now=Date.now();t.msgs.push({by:r==='member'?'u':'p',text,ts:now});
+ if(r==='member')t.readU=now;else t.readP=now;
+ save();
+ if(r==='member'&&seed.some(p=>p.id===t.pid)&&t.msgs.filter(m=>m.by==='p').length<2){
+ const tid=t.id,owner=u.id;
+ setTimeout(()=>{const x=db.threads.find(y=>y.id===tid);if(!x)return;x.msgs.push({by:'p',text:replies[x.msgs.length%replies.length],ts:Date.now(),auto:true});
+ if(page==='messages'&&thread===tid&&db.session===owner)x.readU=Date.now();save();refreshKeep()},1800);
+ }
+ render();scrollMsgs();find('msgText')?.focus();
+}
+function scrollMsgs(){const m=find('msgs');if(m)m.scrollTop=m.scrollHeight}
+function markRead(){
+ const t=db.threads.find(x=>x.id===thread);if(!t)return;
+ if(role()==='member')t.readU=Date.now();else t.readP=Date.now();save();
+}
+function refreshKeep(){
+ const typing=find('msgText'),val=typing?.value,focus=document.activeElement===typing;
+ if(page==='messages')markRead();
+ render();scrollMsgs();
+ if(val&&find('msgText'))find('msgText').value=val;
+ if(focus)find('msgText')?.focus();
+}
+
+/* ---------- Konto ---------- */
+function gate(title,text,act='login',label='Anmelden'){
+ return '<div class="body reading stack"><span class="over">Konto</span><h1 class="title">'+title+'</h1><p>'+text+'</p><div class="row">'+btn(act,label,'primary')+(act==='login'?btn('register','Kostenlos registrieren','ghost'):'')+'</div></div>';
+}
+function roleCard(v,title,desc){return '<label class="option cursor-interaction"><input type="radio" name="role" value="'+v+'" '+(authRole===v?'checked':'')+'><span><b>'+title+'</b><small>'+desc+'</small></span></label>'}
+function register(){
+ return '<div class="body auth stack">'+back(beforeAuth==='register'?'home':beforeAuth,'Zurück')+'<span class="over">Konto erstellen · Prototyp</span><h1 class="title" style="margin:0">Willkommen bei Bookah</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
+ '<form id="regForm" class="stack" autocomplete="off" novalidate><div class="roles">'+roleCard('member','Ich möchte entdecken','Kostenlos. Lieblinge merken, Profilen folgen, Nachrichten schreiben.')+roleCard('provider','Ich möchte inserieren','Eigenes Profil mit Fotos, Beiträgen, Storys und Postfach. Ab 48,30 € im Monat.')+'</div>'+
+ '<label class="smallField">'+(authRole==='provider'?'Anzeigename':'Nutzername')+'<input id="rName" maxlength="24" required placeholder="'+(authRole==='provider'?'z. B. Sofia':'z. B. Wiener_Abend')+'"></label><label class="smallField">E-Mail<input id="rMail" type="email" maxlength="80" required></label><label class="smallField">Passwort (mind. 8 Zeichen)<input id="rPass" type="password" minlength="8" maxlength="80" required></label>'+
+ '<label class="check-line"><input type="checkbox" id="rAdult" required><span>Ich bin mindestens 18 Jahre alt.</span></label><label class="check-line"><input type="checkbox" id="rDemo" required><span>Mir ist klar, dass dies ein Prototyp ist. Mein Konto wird nur in diesem Browser gespeichert. Ich verwende keine echten Passwörter.</span></label>'+
+ '<p class="err" id="rErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Konto erstellen</button></form><p class="caption">Schon registriert? '+btn('login','Anmelden','link')+'</p></div>';
+}
+function login(){
+ return '<div class="body auth stack">'+back(beforeAuth==='login'?'home':beforeAuth,'Zurück')+'<span class="over">Anmelden · Prototyp</span><h1 class="title" style="margin:0">Schön, dass du da bist</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
+ '<form id="loginForm" class="stack" autocomplete="off" novalidate><label class="smallField">E-Mail<input id="lMail" type="email" maxlength="80" required></label><label class="smallField">Passwort<input id="lPass" type="password" maxlength="80" required></label><p class="err" id="lErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Anmelden</button></form><p class="caption">Noch kein Konto? '+btn('register','Jetzt registrieren','link')+'</p>'+
+ '<div class="panel demo"><h3>Schnell ausprobieren</h3><p class="caption">Zwei Demo-Konten, die sich gegenseitig schreiben können.</p><div class="row">'+btn('demo:member','Als Nutzer „Max“','ghost','user')+btn('demo:provider','Als Anbieterin „Sofia“','ghost','user')+'</div></div></div>';
+}
+async function hash(s){
+ try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bookah:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ catch{let h=2166136261;for(const c of 'bookah:'+s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}
+}
+function newUser(role,name,email,h){return {id:uid('u'),role,name,email,hash:h,created:Date.now(),favs:[],follows:[],liked:[]}}
+function signedIn(){
+ const u=me();authMsg='';
+ if(pending&&u.role==='member'){const [a,id]=pending;pending=null;if(a==='fav'||a==='follow'){const k=a==='fav'?'favs':'follows';if(!u[k].includes(id))u[k].push(id)}save();if(a==='write'){thread='new:'+id;go('messages');return}chosen=id;go('detail');return}
+ pending=null;save();
+ if(u.role==='provider'){if(mine())go('studio');else{draft=blankProfile(u.name);go('edit')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
+}
+function ensureDemo(){
+ let max=db.users.find(u=>u.demo==='member'),sofia=db.users.find(u=>u.demo==='provider');
+ if(!max){max={...newUser('member','Max','max@demo.bookah','-'),demo:'member',follows:[0,4],favs:[0,3]};db.users.push(max)}
+ if(!sofia){sofia={...newUser('provider','Sofia','sofia@demo.bookah','-'),demo:'provider'};db.users.push(sofia)}
+ let p=db.providers.find(x=>x.owner===sofia.id);
+ if(!p){
+ p={...blankProfile('Sofia'),id:db.next++,owner:sofia.id,age:29,area:districts[7],langs:['Deutsch','Spanisch'],bio:'Neu in Wien. Ich liebe Kaffeehäuser, Kunst und lange Gespräche auf Deutsch oder Spanisch.',motif:4,tags:['Kaffeehaus','Kunst','Gespräche'],available:true,meeting:'Empfang und Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Empfang'],rates:{'1 Std':230,'2 Std':420},verified:true,created:Date.now()-2*D,visible:true};
+ db.providers.push(p);
+ db.posts.push({id:uid('x'),pid:p.id,motif:4,img:null,text:'Hallo Wien! Ab heute bin ich auf Bookah.',ts:Date.now()-20*H,likes0:9});
+ db.stories.push({id:uid('y'),pid:p.id,motif:2,img:null,text:'Heute Abend im Achten',ts:Date.now()-3*H});
+ db.threads.push({id:uid('t'),uid:max.id,pid:p.id,msgs:[{by:'u',text:'Hallo Sofia, hast du am Freitagabend Zeit für ein Dinner im Ersten?',ts:Date.now()-4*H},{by:'p',text:'Hallo Max, Freitag passt gut. Ab 19 Uhr?',ts:Date.now()-3*H}],readU:Date.now()-3*H,readP:Date.now()-3*H,blocked:false});
+ }
+ if(!max.follows.includes(p.id))max.follows.push(p.id);
+ return {max,sofia};
+}
+function account(){
+ const u=me();if(!u)return gate('Nicht angemeldet','Melde dich an, um dein Konto zu sehen.');
+ const people=ids=>ids.filter(id=>person(id)).map(id=>{const p=person(id);return '<button type="button" class="cursor-interaction personRow" data-act="view:'+id+'">'+ringed(p,44)+'<span>'+safe(p.name)+'<br><small class="caption">'+safe(p.area)+'</small></span></button>'}).join('')||'<p class="caption">Noch niemand.</p>';
+ return '<div class="body section '+(quiet()?'conceal':'')+'"><span class="over">Mein Konto · Nutzer</span><h1 class="title">Hallo, '+safe(u.name)+'</h1><div class="kpis"><div class="kpi"><b>'+u.favs.length+'</b><span>gemerkt</span></div><div class="kpi"><b>'+u.follows.length+'</b><span>gefolgt</span></div><div class="kpi"><b>'+myThreads().length+'</b><span>Unterhaltungen</span></div><div class="kpi"><b>'+u.liked.length+'</b><span>Beiträge geliked</span></div></div>'+
+ '<div class="duo columns"><section class="panel stack"><div class="split"><h3>Merkliste</h3>'+btn('saved','Alle','link')+'</div><div class="people">'+people(u.favs.slice(0,5))+'</div></section><section class="panel stack"><div class="split"><h3>Du folgst</h3>'+btn('feed','Zum Feed','link')+'</div><div class="people">'+people(u.follows)+'</div></section></div>'+
+ '<section class="panel stack"><h3>Konto</h3><dl class="kv"><dt>Nutzername</dt><dd>'+safe(u.name)+'</dd><dt>E-Mail</dt><dd>'+safe(u.email)+'</dd><dt>Seit</dt><dd>'+new Date(u.created).toLocaleDateString('de-AT')+'</dd></dl><div class="row">'+btn('logout','Abmelden','ghost','log-out')+btn('ask:deleteAccount','Konto löschen','link')+'</div></section></div>';
+}
+
+/* ---------- Anbieterinnen-Bereich ---------- */
+function blankProfile(name=''){return {name,age:'',area:districts[0],langs:['Deutsch'],bio:'',motif:0,photo:null,tags:[],verified:true,available:false,meeting:'Empfang',services:[],rates:{},hours:days.map((_,i)=>i<5?['18:00','23:00']:null),visible:true}}
+function cleanProfile(o){
+ if(!o||typeof o.name!=='string'||!o.name.trim()||o.name.length>24||typeof o.bio!=='string'||!o.bio.trim()||o.bio.length>400)return null;
+ const age=Number(o.age);if(!Number.isInteger(age)||age<18||age>110||!districts.includes(o.area)||!o.langs.length||!motifs[o.motif]||o.tags.length>3)return null;
+ return {...o,name:o.name.trim(),bio:o.bio.trim(),age};
+}
+function studio(){
+ const u=me();if(role()!=='provider')return gate('Nur für Inserentinnen','Melde dich mit einem Anbieterinnen-Konto an.');
+ const p=mine();if(!p)return gate('Lege dein Profil an','Mit deinem Profil kannst du Beiträge und Storys teilen und Nachrichten von Nutzern beantworten.','edit','Profil anlegen');
+ const posts=postsOf(p.id),st=storiesOf(p.id),n=unread();
+ return '<div class="body section '+(quiet()?'conceal':'')+'"><div class="split"><div><span class="over">Mein Bereich · Anbieterin</span><h1 class="title">Hallo, '+safe(p.name)+'</h1></div><span class="tinyflag">'+(p.visible?'Online':'Ausgeblendet')+'</span></div>'+
+ '<div class="kpis"><div class="kpi"><b>'+(db.views[p.id]||0)+'</b><span>Profilaufrufe</span></div><div class="kpi"><b>'+fans(p)+'</b><span>Follower</span></div><div class="kpi"><b>'+savers(p)+'</b><span>auf Merklisten</span></div><div class="kpi"><b>'+n+'</b><span>ungelesene Nachrichten</span></div></div>'+
+ '<div class="duo columns"><div class="stack panel">'+sample(p)+'<div class="row">'+btn('view:'+p.id,'Profil ansehen','primary')+btn('edit','Bearbeiten','ghost')+'</div></div><div class="stack">'+
+ '<section class="panel stack"><div class="toggle"><div><h3>Jetzt verfügbar</h3><p class="caption">Zeigt einen grünen Hinweis auf deiner Karte und im Filter.</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+p.available+'" data-act="toggleAvail" aria-label="Jetzt verfügbar"></button></div><div class="line"></div><div class="toggle"><div><h3>Profil sichtbar</h3><p class="caption">Ausgeblendet erscheinst du weder in der Suche noch im Feed.</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+p.visible+'" data-act="toggleVisible" aria-label="Profil sichtbar"></button></div></section>'+
+ '<section class="panel stack"><h3>Teilen</h3><div class="row">'+btn('compose','Beitrag','primary','image')+btn('newStory','Story (24 Std.)','ghost','plus')+btn('messages','Nachrichten'+(n?' ('+n+')':''),'ghost','message')+'</div><p class="caption">'+(st.length?st.length+(st.length===1?' Story ist':' Storys sind')+' gerade aktiv.':'Keine aktive Story.')+'</p></section>'+
+ '<section class="stack panel accent"><div class="split"><h3>'+tariff(p.verified)+'</h3>'+(p.verified?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div class="linePrice"><span class="price pink">'+month(p.verified)+'</span><span class="caption">pro Monat inkl. USt</span></div><div class="row">'+btn('receipt','Rechnungsvorschau','ghost')+btn('pricing','Tarife','link')+'</div></section></div></div>'+
+ '<h2 style="margin-top:10px">Deine Beiträge</h2>'+postGrid(posts,true)+
+ '<div class="split note"><span class="caption">Angemeldet als '+safe(u.email)+'</span><div class="row">'+btn('logout','Abmelden','ghost','log-out')+btn('ask:deleteAccount','Konto löschen','link')+'</div></div></div>';
+}
 function edit(){
- const tiles=motifs.map((m,i)=>btn('motif'+i,'','petal','','aria-label="'+m+'" aria-pressed="'+(draft.motif===i)+'" '+style(i))).join('');
- return '<div class="body section">'+back(own?'manage':'pricing',own?'Zu meinem Profil':'Tarife vergleichen')+'<div class="intro"><span class="over">Schritt 1 von 2 · Vorschau</span><h1 class="title">'+(own?'Dein Profil bearbeiten':'Dein Profil erstellen')+'</h1><p class="caption">Bitte verwende nur erfundene Angaben. Hier werden keine Ausweise oder Kontaktdaten benötigt.</p></div>'+
- '<form id="enrol" autocomplete="off"><div class="duo columns"><div class="stack"><h3>Deine Angaben</h3><div class="fields"><label class="smallField">Anzeigename<input id="alias" maxlength="24" required value="'+safe(draft.name)+'"></label><label class="smallField">Alter<input id="age" type="number" min="18" max="110" step="1" required value="'+safe(draft.age||'')+'"></label></div>'+
- select('area','Bezirk',districts,draft.area)+select('speak','Sprache',languages,draft.language)+
- '<label class="smallField"><span class="tile-label">Über mich <span id="charcount">'+draft.bio.length+' / 240</span></span><textarea id="bio" maxlength="240" rows="4" required>'+safe(draft.bio)+'</textarea></label><div class="stack compact"><div class="tile-label"><h3>Interessen</h3><span class="caption" id="tagCount" role="status">'+draft.tags.length+' von 3 gewählt</span></div><div class="row" id="choices">'+tagButtons()+'</div></div><div class="line"></div><h3>Dein Monatspreis</h3>'+option(true)+option(false)+'<div>'+btn('pricing','Tarife vergleichen','link')+'</div></div>'+
- '<div class="stack panel"><div class="split"><h3>Deine Profilkarte</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(draft)+'</div><div class="stack compact"><div class="tile-label"><span>Titelmotiv</span><span class="caption" id="choice">'+motifs[draft.motif]+'</span></div><div class="chooser">'+tiles+'</div></div><div class="line"></div><div class="linePrice"><span>Monatlich inkl. USt</span><span class="price pink" id="livePrice" aria-live="polite">'+month(draft.verified)+'</span></div><p class="notice">Die Prüfung von Alter, Identität, Freiwilligkeit und Bildrechten wird hier nur simuliert.</p><button type="submit" class="primary cursor-interaction">Weiter zur Vorschau</button>'+(own?btn('revert','Änderungen verwerfen','link'):'')+'</div></div></form></div>'
+ if(role()!=='provider'){authRole='provider';return register()}
+ const d=draft||(draft=mine()?JSON.parse(JSON.stringify(mine())):blankProfile(me().name));
+ const own=!!mine();
+ const tiles=motifs.map((m,i)=>btn('motif:'+i,'','petal','','aria-label="'+m+'" aria-pressed="'+(d.motif===i&&!d.photo)+'" '+style(i))).join('');
+ const hours=days.map((day,i)=>{const h=d.hours[i];return '<div class="day"><label class="d"><input type="checkbox" data-day="'+i+'" '+(h?'checked':'')+'>'+day.slice(0,2)+'</label><input type="time" aria-label="'+day+' von" data-from="'+i+'" value="'+(h?h[0]:'18:00')+'" '+(h?'':'disabled')+'><input type="time" aria-label="'+day+' bis" data-to="'+i+'" value="'+(h?h[1]:'23:00')+'" '+(h?'':'disabled')+'></div>'}).join('');
+ return '<div class="body section">'+back(own?'studio':'home',own?'Zu meinem Bereich':'Abbrechen')+'<div class="intro"><span class="over">'+(own?'Profil bearbeiten':'Schritt 1 von 2 · Profil anlegen')+'</span><h1 class="title">'+(own?'Dein Profil bearbeiten':'Dein Profil erstellen')+'</h1><p class="caption">Bitte nur erfundene Angaben und eigene Fotos verwenden. Hier werden keine Ausweise oder Kontaktdaten benötigt.</p></div>'+
+ '<form id="enrol" autocomplete="off"><div class="duo columns"><div class="stack"><h3>Deine Angaben</h3><div class="fields"><label class="smallField">Anzeigename<input id="alias" maxlength="24" required value="'+safe(d.name)+'"></label><label class="smallField">Alter<input id="age" type="number" min="18" max="110" step="1" required value="'+safe(d.age)+'"></label></div>'+
+ select('area','Bezirk',districts,d.area)+select('meeting','Treffen',meetings,d.meeting)+
+ '<label class="smallField"><span class="tile-label">Über mich <span id="charcount">'+d.bio.length+' / 400</span></span><textarea id="bio" maxlength="400" rows="4" required>'+safe(d.bio)+'</textarea></label>'+
+ '<div class="stack compact"><h3>Sprachen</h3><div class="row">'+languages.map((l,i)=>chip('lang:'+i,l,d.langs.includes(l))).join('')+'</div></div>'+
+ '<div class="stack compact"><div class="tile-label"><h3>Interessen</h3><span class="caption" id="tagCount" role="status">'+d.tags.length+' von 3 gewählt</span></div><div class="row">'+words.map((w,i)=>chip('tag:'+i,w,d.tags.includes(w))).join('')+'</div></div>'+
+ '<div class="stack compact"><h3>Leistungen</h3><div class="row">'+services.map((s,i)=>chip('svc:'+i,s,d.services.includes(s))).join('')+'</div></div>'+
+ '<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
+ '<div class="stack compact"><h3>Arbeitszeiten</h3><div class="hours">'+hours+'</div></div>'+
+ '<div class="line"></div><h3>Dein Monatspreis</h3>'+planOption(true,d)+planOption(false,d)+'<div>'+btn('pricing','Tarife vergleichen','link')+'</div></div>'+
+ '<div class="stack panel" style="align-self:start"><div class="split"><h3>Deine Profilkarte</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(d)+'</div>'+
+ '<div class="stack compact"><h3>Profilbild</h3><div class="upload">'+avatar(d,84)+'<label class="fileBtn cursor-interaction">'+icon('image')+'Foto hochladen<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label>'+(d.photo?btn('dropPhoto','Foto entfernen','link'):'')+'</div><p class="caption">Oder wähle ein Titelmotiv. Das Foto wird verkleinert und nur in diesem Browser gespeichert.</p><div class="chooser">'+tiles+'</div></div>'+
+ '<div class="line"></div><div class="linePrice"><span>Monatlich inkl. USt</span><span class="price pink" id="livePrice" aria-live="polite">'+month(d.verified)+'</span></div><p class="notice">Die Prüfung von Alter, Identität, Freiwilligkeit und Bildrechten wird hier nur simuliert.</p><p class="err" id="eErr" role="alert"></p><button type="submit" class="primary cursor-interaction">'+(own?'Änderungen speichern':'Weiter zur Vorschau')+'</button>'+(own?btn('revert','Änderungen verwerfen','link'):'')+'</div></div></form></div>';
 }
+function planOption(v,d){return '<label class="option cursor-interaction"><input type="radio" name="plan" value="'+(v?'v':'r')+'" '+(v===d.verified?'checked':'')+'><span><b>'+(v?'Verifiziert · 48,30 €':'Regulär · 69,00 €')+'</b><small>'+(v?'Dauerhaft 30 % Rabatt mit zusätzlichem Kontakt- und Fotocheck.':'Basisprüfung vor Veröffentlichung. Spätere Verifizierung möglich.')+'</small></span></label>'}
 function remember(){
- if(!find('alias'))return;
- draft.name=find('alias').value;draft.age=Number(find('age').value);draft.area=find('area').value;draft.language=find('speak').value;draft.bio=find('bio').value;
- for(const id of ['alias','bio'])find(id).setCustomValidity(find(id).value.trim()?'':'Bitte gib einen Text ein.');
- started=true;
+ if(!find('alias')||!draft)return;
+ draft.name=find('alias').value;draft.age=find('age').value;draft.area=find('area').value;draft.meeting=find('meeting').value;draft.bio=find('bio').value;
+ stage.querySelectorAll('[data-rate]').forEach(el=>{const s=slots[Number(el.dataset.rate)],v=Number(el.value);if(el.value&&v>0)draft.rates[s]=Math.round(v);else delete draft.rates[s]});
+ draft.hours=days.map((_,i)=>{const on=stage.querySelector('[data-day="'+i+'"]').checked;return on?[stage.querySelector('[data-from="'+i+'"]').value||'00:00',stage.querySelector('[data-to="'+i+'"]').value||'00:00']:null});
 }
-function updatePreview(){
- find('preview').innerHTML=sample(draft);find('choice').textContent=motifs[draft.motif];find('charcount').textContent=draft.bio.length+' / 240';find('livePrice').textContent=month(draft.verified);icons();
-}
+function updatePreview(){if(!find('preview'))return;find('preview').innerHTML=sample(draft);find('charcount').textContent=draft.bio.length+' / 400';find('livePrice').textContent=month(draft.verified)}
 function amounts(v){
  const b=bill(v);
  return '<div class="panel amounts"><div class="split"><h3>Rechnungsvorschau</h3><span class="tinyflag">'+tariff(v)+'</span></div><div class="linePrice"><span>Regulär inkl. USt</span><span>'+month(false)+'</span></div>'+(v?'<div class="linePrice pink"><span>Dauerrabatt 30 %</span><span>−'+money(b.discount)+'</span></div>':'')+'<div class="line"></div><div class="linePrice"><span>Netto</span><span>'+money(b.net)+'</span></div><div class="linePrice"><span>20 % USt</span><span>'+money(b.tax)+'</span></div><div class="line"></div><div class="linePrice"><span>Brutto pro Monat</span><span class="price pink">'+money(b.gross)+'</span></div><p class="caption">'+(v?'Du sparst '+money(12*b.discount)+' in zwölf vollen Monaten.':'Nach der Verifizierung gilt der Rabatt ab der nächsten Abrechnungsperiode.')+' Monatlich kündbar.</p></div>';
 }
 function invoice(){
- const review=page==='receipt',p=review?own:draft;
- return '<div class="body section">'+back(review?'manage':'edit',review?'Zu meinem Profil':'Profil bearbeiten')+'<div class="intro"><div class="paperOnly">bookah. · Wien · Unverbindliches Muster</div><span class="over">'+(review?'Mein Profil':'Schritt 2 von 2')+' · Vorschau</span><h1 class="title">'+(review?'Dein Monatspreis':'Profil und Rechnung prüfen')+'</h1></div><div class="duo"><div class="panel stack">'+mini(p)+'<div class="line"></div><p class="summary">'+safe(p.bio)+'</p>'+tags(p)+'</div>'+amounts(p.verified)+'</div>'+
- '<p class="notice">Muster ohne Zahlungsaufforderung. Alle Prüfungen sind simuliert. Es entsteht kein Vertrag und es wird nichts veröffentlicht.</p><div class="row note">'+(review?btn('edit','Profil bearbeiten','primary'):btn('finish',own?'Änderungen übernehmen':'Profil in Vorschau übernehmen','primary')+btn('switch',p.verified?'Regulären Preis zeigen':'Mit Verifizierung rechnen','ghost'))+(offline?btn('print','Drucken / PDF','chip','printer'):'')+'</div></div>';
+ const review=page==='receipt',p=review?mine():draft;
+ if(!p)return gate('Kein Profil','Lege zuerst dein Profil an.','edit','Profil anlegen');
+ return '<div class="body section">'+back(review?'studio':'edit',review?'Zu meinem Bereich':'Profil bearbeiten')+'<div class="intro"><div class="paperOnly">bookah. · Wien · Unverbindliches Muster</div><span class="over">'+(review?'Mein Bereich':'Schritt 2 von 2')+' · Vorschau</span><h1 class="title">'+(review?'Dein Monatspreis':'Profil und Rechnung prüfen')+'</h1></div><div class="duo"><div class="panel stack"><div class="miniSummary">'+avatar(p,70)+'<div class="summary"><h2>'+safe(p.name)+', '+safe(p.age)+'</h2><p class="caption">'+safe(p.area)+' · '+safe(lang(p))+'</p></div></div><div class="line"></div><p class="summary">'+safe(p.bio)+'</p>'+(p.services.length?'<div class="row">'+p.services.map(t=>'<span class="tag">'+safe(t)+'</span>').join('')+'</div>':'')+'</div>'+amounts(p.verified)+'</div>'+
+ '<p class="notice">Muster ohne Zahlungsaufforderung. Alle Prüfungen sind simuliert. Es entsteht kein Vertrag.</p><div class="row note">'+(review?btn('edit','Profil bearbeiten','primary'):btn('finish','Profil veröffentlichen','primary')+btn('switchPlan',p.verified?'Regulären Preis zeigen':'Mit Verifizierung rechnen','ghost'))+btn('print','Drucken / PDF','chip','printer')+'</div></div>';
 }
-function manage(){
- const p=own;
- return '<div class="body section"><div class="split"><div><span class="over">Mein Profil · Private Vorschau</span><h1 class="title">'+safe(p.name)+'</h1></div><span class="tinyflag">'+(visible?'In der Vorschau sichtbar':'Ausgeblendet')+'</span></div>'+
- '<div class="duo columns"><div class="stack panel">'+sample(p)+'<p class="summary">'+safe(p.bio)+'</p>'+tags(p)+btn('edit','Profil bearbeiten','primary')+'</div><div class="stack">'+
- '<section class="stack panel"><h2>Sichtbarkeit</h2><p>'+(visible?'Dein Profil erscheint bei dir unter „Entdecken“.':'Dein Profil ist aus der Suche und der Merkliste ausgeblendet.')+'</p><div class="row">'+(visible?btn('showMine','In der Liste ansehen','primary'):'')+btn('visibility',visible?'Ausblenden':'Wieder einblenden','ghost',visible?'eye-off':'eye')+'</div><div class="line"></div><div class="linePrice"><span class="caption">Eigene Profilaufrufe in dieser Sitzung</span><strong>'+views+'</strong></div></section>'+
- '<section class="stack panel accent"><div class="split"><h3>'+tariff(p.verified)+'</h3>'+(p.verified?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div class="linePrice"><span class="price pink">'+month(p.verified)+'</span><span class="caption">pro Monat inkl. USt</span></div><div class="row">'+btn('receipt','Rechnungsvorschau','ghost')+btn('pricing','Tarife','link')+'</div></section>'+
- '<p class="notice">Nur eine Simulation. '+(keep?'Das Profil ist in diesem Browser gespeichert.':'Beim Neuladen wird dein Entwurf verworfen.')+'</p><div class="split">'+(offline?btn('privacy','Speicheroptionen','link'):'')+btn('deleteProfile','Profil löschen','link')+'</div></div></div></div>'
+function composePage(){
+ if(!mine())return gate('Lege zuerst dein Profil an','Danach kannst du Beiträge und Storys teilen.','edit','Profil anlegen');
+ const c=compose,story=c.kind==='story',preview={pid:mine().id,motif:c.motif,img:c.img,text:c.text};
+ return '<div class="body section">'+back('studio','Zu meinem Bereich')+'<span class="over">Teilen</span><h1 class="title">'+(story?'Neue Story':'Neuer Beitrag')+'</h1><div class="row" style="margin-bottom:18px">'+chip('kind:post','Beitrag',!story,'grid')+chip('kind:story','Story · 24 Std.',story,'clock')+'</div>'+
+ '<form id="composeForm" class="duo columns" autocomplete="off"><div class="stack"><div class="upload"><label class="fileBtn cursor-interaction">'+icon('image')+'Foto wählen<input type="file" id="postFile" accept="image/jpeg,image/png,image/webp"></label>'+(c.img?btn('dropImg','Foto entfernen','link'):'')+'</div><p class="caption">Ohne Foto wird dein Text auf einem Motiv gezeigt.</p><div class="chooser">'+motifs.map((m,i)=>btn('cmotif:'+i,'','petal','','aria-label="'+m+'" aria-pressed="'+(c.motif===i&&!c.img)+'" '+style(i))).join('')+'</div>'+
+ '<label class="smallField"><span class="tile-label">'+(story?'Text auf der Story':'Bildunterschrift')+' <span id="cCount">'+c.text.length+' / '+(story?120:400)+'</span></span><textarea id="cText" maxlength="'+(story?120:400)+'" rows="4" placeholder="'+(story?'z. B. Heute ab 20 Uhr frei':'Was gibt es Neues?')+'">'+safe(c.text)+'</textarea></label>'+
+ '<p class="notice">Keine Kontaktdaten, Preise für Dritte oder Fotos anderer Personen ohne deren Zustimmung.</p><p class="err" id="cErr" role="alert"></p><div><button class="primary cursor-interaction" type="submit">Teilen</button></div></div>'+
+ '<div class="stack panel" style="align-self:start"><h3>Vorschau</h3><div class="composeArt'+(story?' story':'')+'" id="cPrev">'+art(preview,false)+'</div></div></form></div>';
 }
 
+/* ---------- Overlays ---------- */
+function openStory(pid){
+ const ring=listed().filter(p=>storiesOf(p.id).length).map(p=>p.id);
+ if(mine()&&storiesOf(mine().id).length&&!ring.includes(mine().id))ring.unshift(mine().id);
+ const order=ring.includes(pid)?ring:[pid];
+ const st=storiesOf(pid),first=Math.max(0,st.findIndex(s=>!db.seen.includes(s.id)));
+ overlay={type:'story',order,pi:order.indexOf(pid),si:first,from:document.activeElement};drawLayer();
+}
+function drawLayer(){
+ clearTimeout(storyTimer);
+ if(!overlay){layer.hidden=true;layer.innerHTML='';document.body.style.overflow='';return}
+ document.body.style.overflow='hidden';layer.hidden=false;
+ if(overlay.type==='story'){
+ const pid=overlay.order[overlay.pi],p=person(pid),st=storiesOf(pid);
+ if(!p||!st.length){closeLayer();return}
+ const s=st[overlay.si];if(!db.seen.includes(s.id)){db.seen.push(s.id);save()}
+ const own=pid===mine()?.id;
+ layer.setAttribute('aria-label','Story von '+p.name);
+ layer.innerHTML='<div class="storybox '+(quiet()?'conceal':'')+'"><div class="progress">'+st.map((_,i)=>'<span class="'+(i<overlay.si?'done':i===overlay.si?'run':'')+'"><i></i></span>').join('')+'</div>'+
+ '<div class="storyTop"><button type="button" class="cursor-interaction who" data-act="storyProfile">'+avatar(p,36)+'<span>'+safe(p.name)+' <small>'+ago(s.ts)+'</small></span></button>'+(own?btn('delStory:'+s.id,'','storyBtn','trash','aria-label="Story löschen"'):'')+btn('closeLayer','','storyBtn','x','aria-label="Schließen"')+'</div>'+
+ '<span class="art">'+flower(s.motif,p.name,'')+(s.img&&okImg(s.img)?'<img alt="" src="'+s.img+'">':'')+'</span>'+(s.text?'<div class="storyText">'+safe(s.text)+'</div>':'')+
+ btn('storyPrev','','tapL','','aria-label="Vorherige Story"')+btn('storyNext','','tapR','','aria-label="Nächste Story"')+
+ (own?'':'<div class="storyFoot">'+btn('storyReply','Antworten','ghost','message')+btn('like:'+s.id,'',hasLiked(s.id)?'storyBtn liked':'storyBtn','heart','aria-label="Gefällt mir" aria-pressed="'+hasLiked(s.id)+'"')+'</div>')+'</div>';
+ storyTimer=setTimeout(()=>step(1),5500);
+ }else{
+ const x=allPosts().find(y=>y.id===overlay.id);if(!x){closeLayer();return}
+ const p=person(x.pid),l=hasLiked(x.id),own=x.pid===mine()?.id;
+ layer.setAttribute('aria-label','Beitrag von '+p.name);
+ layer.innerHTML='<div class="postbox '+(quiet()?'conceal':'')+'">'+btn('closeLayer','','closeX','x','aria-label="Schließen"')+'<button type="button" class="cursor-interaction media" data-dbl="like:'+x.id+'" aria-label="Doppelt tippen für Gefällt mir" style="padding:0;border-radius:0">'+art(x)+'</button><div class="side"><button type="button" class="cursor-interaction who" data-act="postProfile" style="display:flex;gap:10px;justify-content:flex-start;padding:12px 16px;border-bottom:1px solid var(--stroke);font-weight:600">'+avatar(p,38)+'<span>'+safe(p.name)+'<br><small class="caption">'+ago(x.ts)+'</small></span></button><div class="cap">'+(x.img?safe(x.text):'<span class="caption">Textbeitrag</span>')+'</div><div class="bar">'+btn('like:'+x.id,'',l?'liked':'','heart','aria-label="Gefällt mir" aria-pressed="'+l+'"')+(own?btn('delPost:'+x.id,'','','trash','aria-label="Beitrag löschen"'):btn('write:'+x.pid,'','','message','aria-label="Nachricht"'))+'</div><div class="cap"><b>'+likeCount(x)+' Mal gefällt das</b></div></div></div>';
+ }
+ layer.querySelector('[data-act="closeLayer"]')?.focus({preventScroll:true});
+}
+function step(dir){
+ if(!overlay||overlay.type!=='story')return;
+ const st=storiesOf(overlay.order[overlay.pi]);
+ overlay.si+=dir;
+ if(overlay.si>=st.length){overlay.pi++;overlay.si=0;if(overlay.pi>=overlay.order.length){closeLayer();return}}
+ if(overlay.si<0){overlay.pi--;if(overlay.pi<0){overlay.pi=0;overlay.si=0}else overlay.si=storiesOf(overlay.order[overlay.pi]).length-1}
+ drawLayer();
+}
+function closeLayer(){const f=overlay?.from;overlay=null;drawLayer();render();if(f&&f.dataset?.act){stage.querySelector('[data-act="'+f.dataset.act+'"]')?.focus({preventScroll:true})}}
 
+/* ---------- Infoseiten ---------- */
+function pricebox(v){return '<section class="panel stack '+(v?'accent':'')+'"><div class="split"><h3>'+(v?'Verifiziert':'Regulär')+'</h3>'+(v?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div><div class="price '+(v?'pink':'')+'">'+month(v)+'</div><div class="caption">pro Monat inkl. 20 % USt</div></div><p>'+(v?'Zusätzlicher Kontakt- und Fotocheck. Du sparst jeden Monat 20,70 €.':'Dein Profil mit Fotos, Beiträgen, Storys, Postfach und Aufrufzähler.')+'</p><div class="caption">'+(v?'Alle regulären Funktionen inklusive.':'Du kannst dein Profil später verifizieren.')+'</div>'+btn(v?'plan:v':'plan:r',v?'Verifiziert starten':'Regulär starten',(v?'primary':'ghost')+' push')+'</section>'}
+const faq=(t,d)=>'<details><summary class="cursor-interaction">'+t+'</summary><p>'+d+'</p></details>';
+function prices(){return '<div class="body section"><span class="over">Für Inserentinnen</span><h1 class="title">Dein Profil. Dein Preis.</h1><p>Monatlich kündbar. Keine Vermittlungsprovision oder Kosten für bessere Platzierungen. Der Besuch des Portals ist für Nutzer kostenlos.</p><div class="duo">'+pricebox(false)+pricebox(true)+'</div><div class="notice">Für beide Tarife ist vor der Veröffentlichung eine Prüfung vorgesehen. Sie umfasst Volljährigkeit, Identität, freiwillige Teilnahme und Bildrechte.</div><div class="step"></div><h2>Häufige Fragen</h2>'+
+ faq('Wie lange gilt der Rabatt?','Dauerhaft für verifizierte Profile. Bestätigst du dein Profil vor der ersten Rechnung, zahlst du gleich 48,30 €. Bei späterer Verifizierung gilt der Preis ab der nächsten Abrechnungsperiode. Die Ersparnis für zwölf volle Monate beträgt 248,40 €.')+
+ faq('Wie schreiben mir Nutzer?','Über das Bookah-Postfach. Deine Telefonnummer und E-Mail-Adresse bleiben verborgen. Du kannst jede Unterhaltung blockieren und melden.')+
+ faq('Was sind Beiträge und Storys?','Beiträge bleiben auf deinem Profil und erscheinen im Feed deiner Follower. Storys verschwinden nach 24 Stunden und eignen sich für kurzfristige Hinweise wie „Heute ab 20 Uhr frei“.')+
+ faq('Kann ich mein Profil ausblenden?','Ja. Du kannst dein Profil jederzeit ausblenden. Im späteren Betrieb soll eine separate Kündigung die nächste Verlängerung beenden.')+
+ faq('Welche Daten sind öffentlich?','Nur die Angaben, die du freigibst. Eine genaue Privatadresse und Identitätsdokumente erscheinen nie im Profil.')+'</div>'}
 function reportScreen(){
  const p=person(chosen);
- return '<div class="body reading stack">'+back('detail','Zurück zum Profil')+'<span class="over">Meldestelle · Demo</span><h1 class="title">Profil melden</h1><p>'+safe(p.name)+' · '+p.area+'</p>'+(reported?'<div class="notice" role="status">Die Meldung zu „'+safe(reported)+'“ wurde simuliert. Es wurden keine Informationen übermittelt.</div>':'<p class="caption">Diese Vorschau ist kein Notfallkanal. Es werden keine Meldungen verschickt.</p>'+select('reason','Grund der Meldung',['Identitätsmissbrauch','Unklare Volljährigkeit','Verdacht auf Zwang','Unberechtigte Bildnutzung','Andere Rechtsverletzung'],'Identitätsmissbrauch')+'<div>'+btn('demoreport','Meldung simulieren','primary')+'</div>')+'</div>'
+ return '<div class="body reading stack">'+back('detail','Zurück zum Profil')+'<span class="over">Meldestelle · Demo</span><h1 class="title">Profil melden</h1><p>'+safe(p.name)+' · '+safe(p.area)+'</p>'+(reported?'<div class="notice" role="status">Die Meldung zu „'+safe(reported)+'“ wurde simuliert. Es wurden keine Informationen übermittelt.</div>':'<p class="caption">Diese Vorschau ist kein Notfallkanal. Bei Gefahr wähle 133 (Polizei).</p>'+select('reason','Grund der Meldung',reasons,reasons[0])+'<div>'+btn('demoreport','Meldung simulieren','primary')+'</div>')+'</div>';
 }
 function policies(){
  const privacy=page==='privacy';
- return '<div class="body reading stack">'+back('closeInfo','Zurück')+'<span class="over">Vorschau · 18+</span><h1 class="title">'+(privacy?'Deine Privatsphäre':'Sicher auf Bookah')+'</h1>'+(privacy?
- '<p>Deine Suche und die simulierten Meldungen werden beim Neuladen verworfen. Es findet keine Kontaktvermittlung statt.</p>'+
- (offline?'<div class="panel stack"><h3>Speicherung im Browser</h3><p>Auf Wunsch bleiben deine Merkliste, der Diskretionsmodus und das übernommene Profil auf diesem Gerät erhalten. Andere Personen mit demselben Browserprofil könnten sie sehen. Das Ausschalten löscht die gespeicherte Kopie.</p><div>'+btn('keep',keep?'Speicherung ausschalten':'Lokal speichern','ghost','','aria-pressed="'+keep+'"')+'</div><p class="caption">'+(keep?'Lokale Speicherung ist aktiv.':'Aktuell gilt alles nur bis zum Neuladen.')+' Der Speicher hängt bei lokalen Dateien vom Browser und vom Dateipfad ab.</p></div>':'<p>Die Merkliste und deine Änderungen bleiben im Arbeitsspeicher der Vorschau. Die Offline-Datei enthält nur die ursprünglichen Beispieldaten.</p>')+
- '<h3>Diskretionsmodus</h3><p>„Diskret“ ersetzt die Titelmotive in der Suche, der Merkliste, im Vergleich und in der Profilansicht durch Initialen. Der Editor zeigt dir weiterhin dein gewähltes Motiv.</p><p class="notice">Diese Testversion ist für fiktive Angaben gedacht. Für den öffentlichen Betrieb braucht Bookah eine eigene Datenschutzerklärung.</p>':
- '<p>Bookah ist ausschließlich für Volljährige vorgesehen. Vor einer Veröffentlichung sind Prüfungen von Alter, Identität, Freiwilligkeit und Bildrechten geplant.</p><h3>Was das Prüfsiegel bedeutet</h3><p>Das Siegel steht für die Kontrolle des Kontaktwegs und einen Abgleich mit aktuellen Bildern. In dieser Vorschau sind alle Prüfungen simuliert. Das Siegel gibt keine Sicherheitsgarantie.</p><h3>Hilfe und Meldungen</h3><p>Du kannst bei jedem Profil „Profil melden“ wählen und den Ablauf ohne Konto testen. Es wird keine Meldung versendet.</p>')+'<div>'+btn('reset','Demodaten zurücksetzen','ghost')+'</div></div>'
+ return '<div class="body reading stack">'+back('closeInfo','Zurück')+'<span class="over">Prototyp · 18+</span><h1 class="title">'+(privacy?'Deine Privatsphäre':'Sicher auf Bookah')+'</h1>'+(privacy?
+ '<p>In diesem Prototyp gibt es keinen Server. Konten, Merklisten, Nachrichten und hochgeladene Fotos werden nur im Speicher dieses Browsers abgelegt. Andere Personen mit demselben Browserprofil könnten sie sehen.</p><p>Passwörter werden nur als Prüfsumme gespeichert. Verwende trotzdem keine echten Passwörter.</p>'+
+ '<h3>Diskretionsmodus</h3><p>„Diskret“ ersetzt Fotos und Titelmotive in der Suche, im Feed, in Storys und in Nachrichten durch Initialen.</p><p class="notice">Für den öffentlichen Betrieb braucht Bookah ein Backend mit Serverstandort in der EU und eine eigene Datenschutzerklärung.</p>':
+ '<p>Bookah ist ausschließlich für Volljährige vorgesehen. Vor einer Veröffentlichung sind Prüfungen von Alter, Identität, Freiwilligkeit und Bildrechten geplant.</p><h3>Was das Prüfsiegel bedeutet</h3><p>Das Siegel steht für die Kontrolle des Kontaktwegs und einen Abgleich mit aktuellen Bildern. Hier sind alle Prüfungen simuliert. Das Siegel gibt keine Sicherheitsgarantie.</p><h3>Nachrichten</h3><p>Kontakt läuft nur über das Bookah-Postfach. Inserentinnen können Unterhaltungen jederzeit blockieren. Nutzer und Inserentinnen können Profile und Unterhaltungen melden.</p><h3>Hilfe</h3><p>Bei Gefahr wähle 133. Beratung für Sexarbeiterinnen in Wien bietet unter anderem SOPHIE.</p>')+'<div>'+btn('ask:reset','Alle Demodaten löschen','ghost')+'</div></div>';
 }
 function confirmPage(){
- const [question,desc,label,cancel]={
+ const [q,desc,label,cancel]={
  clearSaved:['Merkliste leeren?','Alle gemerkten Profile werden aus deiner Liste entfernt.','Liste leeren','saved'],
- deleteProfile:['Eigenes Profil löschen?','Deine Angaben und dein Entwurf werden aus der Vorschau entfernt. Die sechs Beispielprofile bleiben erhalten.','Profil löschen','manage'],
- reset:['Vorschau zurücksetzen?','Dein Profil, die Merkliste und deine Einstellungen werden gelöscht. Du beginnst wieder mit den sechs Beispielprofilen.','Alles zurücksetzen','privacy']
- }[page];
- return '<div class="body reading stack"><h1 class="title">'+question+'</h1><p>'+desc+'</p><div class="row">'+btn(cancel,'Abbrechen','ghost')+btn('confirm',label,'primary')+'</div></div>';
+ deleteAccount:['Konto löschen?',role()==='provider'?'Dein Profil, deine Beiträge, Storys und Unterhaltungen werden aus diesem Browser gelöscht.':'Deine Merkliste, Likes und Unterhaltungen werden aus diesem Browser gelöscht.','Konto löschen',role()==='provider'?'studio':'account'],
+ reset:['Alle Demodaten löschen?','Alle Konten, Profile, Beiträge und Nachrichten in diesem Browser werden gelöscht. Du beginnst wieder mit den sechs Beispielprofilen.','Alles löschen','privacy']
+ }[confirmKind]||['','','','home'];
+ return '<div class="body reading stack"><h1 class="title">'+q+'</h1><p>'+desc+'</p><div class="row">'+btn(cancel,'Abbrechen','ghost')+btn('confirm',label,'primary')+'</div></div>';
 }
-function exportPage(){
- return '<div class="body reading stack">'+back('closeInfo','Zurück')+'<span class="over">Bookah · Offline-Version</span><h1 class="title">Bookah für deinen Computer</h1><p>Alle Bilder und Funktionen stecken in einer HTML-Datei. Sie enthält nur die Beispieldaten, keine persönlichen Eingaben.</p><div class="panel stack"><h3>Bookah.html</h3><p>Speichere die Datei im Projektordner und öffne sie per Doppelklick in deinem Browser. Dort kannst du auch eine Musterrechnung drucken und lokale Speicherung aktivieren.</p><div>'+btn('download','HTML-Datei speichern','primary','download')+'</div></div>'+
- '<details id="fallback"><summary>Falls der Download blockiert wird</summary><p>Kopiere den vollständigen Quelltext in einen leeren Texteditor. Speichere ihn als <strong>Bookah.html</strong> mit Dateityp „Alle Dateien“ und Codierung UTF-8.</p><textarea id="code" class="devSource" readonly aria-label="Vollständiger HTML-Quelltext" spellcheck="false" wrap="off"></textarea><div class="row">'+btn('copy','Quelltext kopieren','ghost')+'<span id="copyHint" role="status" class="caption"></span></div></details></div>'
-}
-
-
-function standalone(){
- const css=(find('bookah-theme')||document.getElementById('bookah-theme')).textContent;
- return '<!doctype html>\n<html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#110e11"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Bookah · Wien bei Nacht</title><style>body{margin:0;background:#110e11}body #bookah-wien{min-height:100vh;border-radius:0}#bookah-stage{display:flex;flex-direction:column;min-height:100vh}#bookah-wien footer{margin-top:auto}#bookah-stage main{min-width:0} @media print{@page{size:A4;margin:19mm}body,body #bookah-wien,body #bookah-wien *{background:white!important;color:#221821!important;box-shadow:none!important;border-color:#aaa!important}body #bookah-wien :is(.step,.top,footer,button,.mini,.over){display:none!important}body #bookah-wien .paperOnly{display:block;font:24px Georgia,serif}body #bookah-wien .duo{display:block}body #bookah-wien .panel{break-inside:avoid;margin-bottom:16px}body #bookah-wien .miniSummary{display:block}body #bookah-wien .body{padding:0}body #bookah-wien .title{font-size:30px}body #bookah-wien .price{font-size:26px}body #bookah-wien,body #bookah-stage{min-height:0;display:block;overflow:visible}}</style></head>\n<body><div id="bookah-wien" lang="de"><style id="bookah-theme">'+css+'</style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>\n<scr'+'ipt>('+bookah.toString()+')(true);<\/script>\n</body></html>';
-}
-function download(){
- const source=standalone();
- try{
- const url=URL.createObjectURL(new Blob([source],{type:'text/html;charset=utf-8'})),a=document.createElement('a');
- a.href=url;a.download='Bookah.html';root.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
- }catch{find('fallback').open=true;find('code').select()}
-}
-async function copySource(){
- const t=find('code'),output=find('copyHint');t.focus();t.select();
- try{await navigator.clipboard.writeText(t.value);output.textContent='Quelltext kopiert.'}
- catch{output.textContent='Markiert. Kopiere mit Strg+C oder ⌘C.'}
+function doConfirm(){
+ const u=me();
+ if(confirmKind==='clearSaved'&&u){u.favs=[];save();go('saved');return}
+ if(confirmKind==='deleteAccount'&&u){
+ const p=mine();
+ if(p){db.providers=db.providers.filter(x=>x!==p);db.posts=db.posts.filter(x=>x.pid!==p.id);db.stories=db.stories.filter(x=>x.pid!==p.id);db.threads=db.threads.filter(t=>t.pid!==p.id);db.users.forEach(x=>{x.favs=x.favs.filter(i=>i!==p.id);x.follows=x.follows.filter(i=>i!==p.id)})}
+ else db.threads=db.threads.filter(t=>t.uid!==u.id);
+ db.users=db.users.filter(x=>x!==u);db.session=null;save();go('home');return;
+ }
+ if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();criteria=blank();go('home');return}
+ go('home');
 }
 
-
-const screens={home:listing,saved:listing,detail,compare,pricing:prices,edit,invoice,manage,receipt:invoice,report:reportScreen,protect:policies,privacy:policies,clearSaved:confirmPage,deleteProfile:confirmPage,reset:confirmPage,offline:exportPage};
-function icons(){if(!offline&&typeof lucide!=='undefined'&&lucide.createIcons)lucide.createIcons({attrs:{width:18,height:18}})}
+/* ---------- Steuerung ---------- */
+const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register};
 function render(){
- if(['manage','receipt','deleteProfile'].includes(page)&&!own)page='home';
- if(['report','detail'].includes(page)&&(!person(chosen)||(chosen===ownId&&!visible)))page='home';
- if(page==='compare'&&saved.size<2)page='saved';
- if(page==='invoice'&&!cleanProfile(draft))page='edit';
- if(page==='offline'&&offline)page='home';
+ if(page==='detail'&&(!person(chosen)||(!person(chosen).visible&&person(chosen).id!==mine()?.id)))page='home';
+ if(page==='compare'&&match('saved').length<2)page='saved';
+ if(page==='invoice'&&!cleanProfile(draft||{}))page='edit';
+ if(['login','register'].includes(page)&&me())page='home';
  const body=screens[page]();
  stage.innerHTML=top()+'<main id="mainArea" tabindex="-1">'+(warning?'<div class="body notice" role="status">'+warning+'</div>':'')+body+'</main>'+footer();
- if(page==='offline')find('code').value=standalone();
- icons();
-}
-function moveTo(node,position='start'){
- if(!node)return;
- node.focus?.({preventScroll:true});
- if(offline||node.getBoundingClientRect?.().top<0||node.id==='results'||node.classList.contains('open'))node.scrollIntoView?.({block:position,behavior:'instant'});
 }
 function go(next,anchor='',record=true){
  if(!Object.hasOwn(screens,next))return;
+ if(page!=='login'&&page!=='register'&&(next==='login'||next==='register'))beforeAuth=page;
+ if(next==='messages'&&String(thread||'').startsWith('t'))markRead();
  page=next;render();
- if(offline&&record)try{window.history.pushState({bookah:page,chosen,last},'')}catch{}
- if(anchor==='results')moveTo(find('results'));
- else if(anchor==='card')moveTo(stage.querySelector('[data-act="view'+chosen+'"]')||find('results'),'center');
- else {find('mainArea')?.focus({preventScroll:true});if(offline||root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'instant'})}
+ if(record)try{history.pushState({bookah:page,chosen,last,thread,tab},'')}catch{}
+ if(next==='messages')scrollMsgs();
+ if(anchor==='results')find('results')?.scrollIntoView({block:'start',behavior:'instant'});
+ else if(anchor==='card'){const c=stage.querySelector('[data-act="view:'+chosen+'"]');if(c){c.focus({preventScroll:true});c.scrollIntoView({block:'center',behavior:'instant'})}}
+ else{find('mainArea')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 }
-function refresh(action,id){
- render();
- const target=id?find(id):action?stage.querySelector('[data-act="'+action+'"]'):null;
- if(target)target.focus({preventScroll:true});
+function refresh(action){
+ const y=window.scrollY;render();window.scrollTo(0,y);
+ if(action)stage.querySelector('[data-act="'+CSS.escape(action)+'"]')?.focus({preventScroll:true});
 }
-function clear(){
- criteria=blank();filters=false;go('home','results');
-}
-function openProfile(i){
- if(!person(i))return;
- chosen=i;reported='';if(chosen===ownId)views++;
+function needLogin(kind,id,msg){pending=[kind,id];authMsg=msg;authRole='member';go('login')}
+function openProfile(id){
+ if(!person(id))return;
+ if(chosen!==id)tab='posts';
+ chosen=id;reported='';if(id!==mine()?.id){db.views[id]=(db.views[id]||0)+1;save()}
  go('detail');
 }
-function confirm(){
- if(page==='clearSaved'){saved.clear();persist();go('saved');return}
- if(page!=='reset'&&page!=='deleteProfile')return;
- const reset=page==='reset';
- saved.delete(ownId);own=null;draft=base();visible=false;started=false;views=0;
- if(reset){saved.clear();quiet=false;reported='';keep=false;chosen=0;last=beforeInfo='home'}
- persist(reset);criteria=blank();filters=false;go('home');
+function toggle(list,id){const i=list.indexOf(id);if(i>=0)list.splice(i,1);else list.push(id);return i<0}
+function readImage(file,max,cb,errEl){
+ if(!file)return;
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)){if(errEl)errEl.textContent='Bitte ein JPG-, PNG- oder WebP-Bild wählen.';return}
+ if(file.size>15e6){if(errEl)errEl.textContent='Das Bild ist größer als 15 MB.';return}
+ const fr=new FileReader(),img=new Image(),fail=()=>{if(errEl)errEl.textContent='Das Bild konnte nicht gelesen werden.'};
+ img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};
+ img.onerror=fail;fr.onerror=fail;fr.onload=()=>{img.src=fr.result};fr.readAsDataURL(file);
 }
-stage.addEventListener('click',e=>{
- const el=e.target.closest('button[data-act]');if(!el)return;
- const a=el.dataset.act;
+function action(a,el){
+ const [k,v]=a.includes(':')?[a.slice(0,a.indexOf(':')),a.slice(a.indexOf(':')+1)]:[a,''];
+ const n=Number(v),u=me();
  if(page==='edit')remember();
- if(a.startsWith('fav')){
- const i=Number(a.slice(3));if(saved.has(i))saved.delete(i);else saved.add(i);persist();
- if(page==='saved'&&!saved.has(i)){refresh(null,'results');return}
- refresh(a);return;
+ switch(k){
+ case 'fav':
+ if(!u){needLogin('fav',n,'Melde dich an oder registriere dich kostenlos, um Profile auf deine Merkliste zu setzen.');return}
+ if(u.role==='provider'){return}
+ toggle(u.favs,n);save();if(overlay)drawLayer();else refresh(a);return;
+ case 'follow':
+ if(!u){needLogin('follow',n,'Mit einem kostenlosen Konto folgst du Profilen und siehst ihre Beiträge im Feed.');return}
+ if(u.role==='provider')return;
+ toggle(u.follows,n);save();refresh(a);return;
+ case 'like':
+ if(!u){needLogin('like',0,'Melde dich an, um Beiträge zu liken.');return}
+ toggle(u.liked,v);save();if(overlay)drawLayer();else refresh(a);return;
+ case 'write':
+ if(overlay){overlay=null;drawLayer()}
+ if(!u){needLogin('write',n,'Melde dich an, um Nachrichten zu schreiben. Deine E-Mail-Adresse bleibt verborgen.');return}
+ if(u.role==='provider'){return}
+ {const t=db.threads.find(x=>x.uid===u.id&&x.pid===n);thread=t?t.id:'new:'+n;last=page;go('messages');find('msgText')?.focus();return}
+ case 'open':thread=v;markRead();go('messages');find('msgText')?.focus();return;
+ case 'closeThread':thread=null;go('messages');return;
+ case 'block':{const t=db.threads.find(x=>x.id===v);if(t){t.blocked=!t.blocked;save();refresh(a)}return}
+ case 'reportThread':chosen=n;reported='';last='messages';go('report');return;
+ case 'view':last=['detail','report'].includes(page)?last:page;openProfile(n);return;
+ case 'tab':tab=v;refresh(a);return;
+ case 'prev':case 'next':{const ids=match(last==='detail'?'home':last),pos=ids.indexOf(chosen);if(ids.length>1&&pos>=0)openProfile(ids[(pos+ids.length+(k==='next'?1:-1))%ids.length]);return}
+ case 'back':go(['home','saved','feed','compare','messages','studio','account'].includes(last)?last:'home',last==='home'||last==='saved'?'card':'');return;
+ case 'post':overlay={type:'post',id:v,from:el};drawLayer();return;
+ case 'story':openStory(n);return;
+ case 'storyNext':step(1);return;
+ case 'storyPrev':step(-1);return;
+ case 'storyProfile':{const id=overlay.order[overlay.pi];overlay=null;drawLayer();last=page;openProfile(id);return}
+ case 'postProfile':{const x=allPosts().find(y=>y.id===overlay.id);overlay=null;drawLayer();last=page;openProfile(x.pid);return}
+ case 'storyReply':{const id=overlay.order[overlay.pi];overlay=null;drawLayer();action('write:'+id);return}
+ case 'closeLayer':closeLayer();return;
+ case 'delPost':db.posts=db.posts.filter(x=>x.id!==v);save();if(overlay){overlay=null;drawLayer()}refresh();return;
+ case 'delStory':db.stories=db.stories.filter(x=>x.id!==v);save();if(storiesOf(mine().id).length){overlay.si=0;drawLayer()}else closeLayer();return;
+ case 'report':reported='';go('report');return;
+ case 'demoreport':reported=find('reason').value;render();return;
+ case 'interest':criteria=blank();criteria.tag=words[n];filters=false;go('home','results');return;
+ case 'unset':if(Object.hasOwn(criteria,v))criteria[v]='';refresh();return;
+ case 'clear':criteria=blank();filters=false;go('home','results');return;
+ case 'apply':filters=false;go('home','results',false);return;
+ case 'filters':filters=!filters;refresh(a);return;
+ case 'toggleVerify':criteria.only=!criteria.only;refresh(a);return;
+ case 'toggleNow':criteria.now=!criteria.now;refresh(a);return;
+ case 'quiet':db.quiet=!db.quiet;save();refresh(a);return;
+ case 'login':authMsg='';go('login');return;
+ case 'register':authMsg='';go('register');return;
+ case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'edit')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
+ case 'plan':if(role()==='provider'){draft=draft||(mine()?JSON.parse(JSON.stringify(mine())):blankProfile(u.name));draft.verified=v==='v';go('edit')}else action('join-provider');return;
+ case 'demo':{const {max,sofia}=ensureDemo();db.session=(v==='member'?max:sofia).id;save();signedIn();return}
+ case 'logout':db.session=null;thread=null;draft=null;save();go('home');return;
+ case 'ask':confirmKind=v;go('confirm');return;
+ case 'confirm':doConfirm();return;
+ case 'edit':if(role()!=='provider'){action('join-provider');return}draft=mine()?JSON.parse(JSON.stringify(mine())):(draft||blankProfile(u.name));go('edit');return;
+ case 'motif':draft.motif=n;draft.photo=null;refresh(a);return;
+ case 'dropPhoto':draft.photo=null;refresh();return;
+ case 'lang':{const l=languages[n];if(draft.langs.includes(l)&&draft.langs.length===1)return;toggle(draft.langs,l);el.setAttribute('aria-pressed',String(draft.langs.includes(l)));updatePreview();return}
+ case 'tag':{const t=words[n],on=draft.tags.includes(t);if(!on&&draft.tags.length>=3){find('tagCount').textContent='Bitte zuerst ein Interesse abwählen.';return}toggle(draft.tags,t);el.setAttribute('aria-pressed',String(!on));find('tagCount').textContent=draft.tags.length+' von 3 gewählt';return}
+ case 'svc':{const s=services[n];toggle(draft.services,s);el.setAttribute('aria-pressed',String(draft.services.includes(s)));return}
+ case 'revert':draft=null;go('studio');return;
+ case 'switchPlan':draft.verified=!draft.verified;refresh(a);return;
+ case 'finish':{
+ const ok=cleanProfile(draft);if(!ok){go('edit');return}
+ const p={...ok,id:db.next++,owner:u.id,created:Date.now(),visible:true,fans:0};db.providers.push(p);draft=null;save();go('studio');return}
+ case 'receipt':go('receipt');return;
+ case 'print':window.print();return;
+ case 'toggleAvail':{const p=mine();p.available=!p.available;save();refresh(a);return}
+ case 'toggleVisible':{const p=mine();p.visible=!p.visible;save();refresh(a);return}
+ case 'compose':compose={kind:'post',img:null,motif:mine()?.motif||0,text:''};go('compose');return;
+ case 'newStory':compose={kind:'story',img:null,motif:mine()?.motif||0,text:''};go('compose');return;
+ case 'kind':compose.text=find('cText')?.value||compose.text;compose.kind=v;compose.text=compose.text.slice(0,v==='story'?120:400);refresh(a);return;
+ case 'cmotif':compose.text=find('cText').value;compose.motif=n;compose.img=null;refresh(a);return;
+ case 'dropImg':compose.text=find('cText').value;compose.img=null;refresh();return;
+ case 'closeInfo':go(beforeInfo);return;
+ case 'privacy':case 'protect':if(!['privacy','protect','confirm'].includes(page))beforeInfo=page;go(k);return;
  }
- if(a.startsWith('view')){last=page;openProfile(Number(a.slice(4)));return}
- if(a==='prev'||a==='next'){
- const ids=match(last),pos=ids.indexOf(chosen);
- if(ids.length>1&&pos>=0)openProfile(ids[(pos+ids.length+(a==='next'?1:-1))%ids.length]);return
- }
- if(a==='back'){go(last,'card');return}
- if(a==='report'){reported='';go('report');return}
- if(a==='demoreport'){reported=find('reason').value;render();return}
- if(['privacy','protect','offline'].includes(a)){if(!['privacy','protect','offline','reset','clearSaved','deleteProfile'].includes(page))beforeInfo=page;go(a);return}
- if(a==='closeInfo'){go(beforeInfo);return}
- if(a==='keep'){keep=!keep;persist(!keep);refresh('keep');return}
- if(a==='download'){download();return}
- if(a==='copy'){copySource();return}
- if(a==='print'&&offline){window.print();return}
- if(a==='confirm'){confirm();return}
- if(a==='clear'){clear();return}
- if(a==='quiet'){quiet=!quiet;persist();refresh(a);return}
- if(a==='toggleVerify'){criteria.only=!criteria.only;refresh(a);return}
- if(a==='filters'){filters=!filters;refresh(a);return}
- if(a==='apply'){filters=false;go('home','results',false);return}
- if(a.startsWith('unset-')){const k=a.slice(6);if(Object.hasOwn(criteria,k))criteria[k]='';refresh(null,'results');return}
- if(a.startsWith('interest')){criteria=blank();criteria.tag=words[Number(a.slice(8))];filters=false;go('home','results');return}
- if(a==='normalPlan'||a==='verifiedPlan'){draft.verified=a==='verifiedPlan';go('edit');return}
- if(a.startsWith('motif')){
- draft.motif=Number(a.slice(5));stage.querySelectorAll('.chooser button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===draft.motif)));updatePreview();return
- }
- if(/^tag\d+$/.test(a)){
- const t=words[Number(a.slice(3))],on=draft.tags.includes(t);
- if(!on&&draft.tags.length>=3){find('tagCount').textContent='Bitte zuerst ein Interesse abwählen.';return}
- draft.tags=on?draft.tags.filter(x=>x!==t):[...draft.tags,t];
- el.setAttribute('aria-pressed',String(!on));find('tagCount').textContent=draft.tags.length+' von 3 gewählt';return
- }
- if(a==='switch'){draft.verified=!draft.verified;refresh(a);return}
- if(a==='finish'){
- const valid=cleanProfile(draft);if(!valid){go('edit');return}
- if(!own)visible=true;
- own=valid;draft={...own};started=false;persist();go('manage');return
- }
- if(a==='visibility'){visible=!visible;if(!visible)saved.delete(ownId);persist();refresh(a);return}
- if(a==='showMine'){criteria=blank();filters=false;chosen=ownId;go('home','card');return}
- if(a==='revert'){draft={...own};started=false;go('manage');return}
- go(a);
+ go(k);
+}
+root.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');if(!el||!root.contains(el))return;
+ if(e.detail===2&&el.dataset.dbl)return;
+ action(el.dataset.act,el);
+});
+root.addEventListener('dblclick',e=>{
+ const el=e.target.closest('[data-dbl]');if(!el)return;
+ const id=el.dataset.dbl.slice(5),u=me();
+ if(!u){needLogin('like',0,'Melde dich an, um Beiträge zu liken.');return}
+ if(!u.liked.includes(id)){u.liked.push(id);save()}
+ if(overlay&&overlay.type==='post'){drawLayer()}else{overlay=null;drawLayer();refresh()}
 });
 stage.addEventListener('input',e=>{
  const t=e.target;
- if(['alias','age','bio'].includes(t.id)){remember();updatePreview()}
+ if(page==='edit'&&['alias','age','bio'].includes(t.id)){remember();updatePreview()}
+ if(t.id==='cText'){compose.text=t.value;find('cCount').textContent=t.value.length+' / '+(compose.kind==='story'?120:400);find('cPrev').innerHTML=art({pid:mine().id,motif:compose.motif,img:compose.img,text:compose.text},false)}
  if(t.id==='searchBox'){
  criteria.q=t.value;
- if(!t.value){refresh(null,'searchBox')}else if(find('searchHint')){const count=match().length;find('searchHint').textContent=count?qty(count)+' gefunden':'Keine Treffer mit dieser Auswahl'}
+ if(!t.value)refresh();else if(find('searchHint')){const c=match().length;find('searchHint').textContent=c?qty(c)+' gefunden':'Keine Treffer mit dieser Auswahl'}
  }
 });
 stage.addEventListener('change',e=>{
  const t=e.target;
  if(t.name==='plan'){draft.verified=t.value==='v';updatePreview();return}
- if(['area','speak'].includes(t.id)){remember();updatePreview();return}
- if(['district','lang','tag','sort'].includes(t.id)){criteria[t.id]=t.value;refresh(null,t.id)}
+ if(t.name==='role'){authRole=t.value;const keep=['rName','rMail'].map(id=>find(id).value);render();['rName','rMail'].forEach((id,i)=>find(id).value=keep[i]);stage.querySelector('input[name=role]:checked')?.focus();return}
+ if(t.dataset.day){const i=t.dataset.day;stage.querySelector('[data-from="'+i+'"]').disabled=!t.checked;stage.querySelector('[data-to="'+i+'"]').disabled=!t.checked;remember();return}
+ if(page==='edit'&&['area','meeting'].includes(t.id)){remember();updatePreview();return}
+ if(t.id==='photoFile'){readImage(t.files[0],640,url=>{remember();draft.photo=url;refresh()},find('eErr'));return}
+ if(t.id==='postFile'){compose.text=find('cText').value;readImage(t.files[0],compose.kind==='story'?1080:1080,url=>{compose.img=url;refresh()},find('cErr'));return}
+ if(['district','lang','tag','sort','service'].includes(t.id)){criteria[t.id]=t.value;refresh()}
 });
-stage.addEventListener('submit',e=>{
- e.preventDefault();
- if(e.target.id==='browse'){criteria.q=find('searchBox').value.trim();filters=false;go('home','results',false)}
- if(e.target.id==='enrol'){remember();const ok=cleanProfile(draft);if(ok){draft=ok;go('invoice')}else e.target.reportValidity()}
-});
-stage.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
- if(page==='home'&&filters){filters=false;refresh('filters')}
- else if(page==='detail')go(last,'card');
- else if(page==='report')go('detail');
- else if(page==='compare')go('saved');
- else if(['offline','privacy','protect'].includes(page))go(beforeInfo);
+stage.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='browse'){criteria.q=find('searchBox').value.trim();filters=false;go('home','results',false);return}
+ if(f.id==='sendForm'){send(find('msgText').value);return}
+ if(f.id==='enrol'){
+ remember();const ok=cleanProfile(draft);
+ if(!ok){find('eErr').textContent='Bitte Anzeigename, Alter (ab 18), Über mich und mindestens eine Sprache angeben.';f.reportValidity();return}
+ draft=ok;
+ if(mine()){Object.assign(mine(),ok,{id:mine().id,owner:mine().owner});draft=null;save();go('studio');return}
+ go('invoice');return;
+ }
+ if(f.id==='composeForm'){
+ const p=mine(),text=find('cText').value.trim();
+ if(!text&&!compose.img){find('cErr').textContent='Bitte ein Foto wählen oder einen Text schreiben.';return}
+ const item={id:uid(compose.kind==='story'?'y':'x'),pid:p.id,motif:compose.motif,img:compose.img,text,ts:Date.now(),likes0:0};
+ if(compose.kind==='story')db.stories.push(item);else db.posts.push(item);
+ save();compose={kind:'post',img:null,motif:p.motif,text:''};
+ if(item.id[0]==='y'){go('home');openStory(p.id)}else{last='studio';chosen=p.id;tab='posts';go('detail')}
+ return;
+ }
+ if(f.id==='regForm'){
+ const name=find('rName').value.trim(),mail=find('rMail').value.trim().toLowerCase(),pass=find('rPass').value,err=find('rErr');
+ if(!name||name.length>24){err.textContent='Bitte einen Namen mit höchstens 24 Zeichen angeben.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Bitte eine gültige E-Mail-Adresse angeben.';return}
+ if(pass.length<8){err.textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
+ if(!find('rAdult').checked){err.textContent='Bookah ist nur für Volljährige.';return}
+ if(!find('rDemo').checked){err.textContent='Bitte bestätige den Hinweis zum Prototyp.';return}
+ if(db.users.some(u=>u.email===mail)){err.textContent='Zu dieser E-Mail gibt es schon ein Konto. Melde dich an.';return}
+ const r=stage.querySelector('input[name=role]:checked')?.value==='provider'?'provider':'member';
+ const user=newUser(r,name,mail,await hash(pass));db.users.push(user);db.session=user.id;save();signedIn();return;
+ }
+ if(f.id==='loginForm'){
+ const mail=find('lMail').value.trim().toLowerCase(),pass=find('lPass').value,u=db.users.find(x=>x.email===mail),err=find('lErr');
+ if(!u||u.hash==='-'||u.hash!==await hash(pass)){err.textContent=u&&u.hash==='-'?'Das ist ein Demo-Konto. Nutze unten den Demo-Zugang.':'E-Mail oder Passwort stimmt nicht.';return}
+ db.session=u.id;save();signedIn();return;
  }
 });
-loadLocal();render();
-if(offline){
- try{window.history.replaceState({bookah:page,chosen,last},'')}catch{}
- window.addEventListener('popstate',event=>{
- const state=event.state;if(!state||!Object.hasOwn(screens,state.bookah))return;
- chosen=state.chosen;last=state.last;
- go(state.bookah,'',false);
- });
-}
-})(true);</script>
+root.addEventListener('keydown',e=>{
+ if(overlay){
+ if(e.key==='Escape'){closeLayer();return}
+ if(overlay.type==='story'&&e.key==='ArrowRight')step(1);
+ if(overlay.type==='story'&&e.key==='ArrowLeft')step(-1);
+ if(e.key==='Tab'){const f=[...layer.querySelectorAll('button')];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+ return;
+ }
+ if(e.key==='Escape'){
+ if(page==='home'&&filters){filters=false;refresh('filters')}
+ else if(page==='detail')action('back');
+ else if(page==='report')go('detail');
+ else if(page==='compare')go('saved');
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(overlay?.type==='story'){if(document.hidden)clearTimeout(storyTimer);else drawLayer()}});
+window.addEventListener('storage',e=>{if(e.key===KEY){load();if(!overlay)refreshKeep()}});
+load();render();
+try{history.replaceState({bookah:page,chosen,last,thread,tab},'')}catch{}
+window.addEventListener('popstate',ev=>{
+ const s=ev.state;if(!s||!Object.hasOwn(screens,s.bookah))return;
+ if(overlay){overlay=null;drawLayer()}
+ chosen=s.chosen;last=s.last;thread=s.thread;tab=s.tab||'posts';
+ go(s.bookah,'',false);
+});
+})();</script>
 </body></html>

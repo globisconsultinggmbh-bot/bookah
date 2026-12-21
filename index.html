@@ -465,6 +465,14 @@
 #bookah-wien .art>.petal{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
 #bookah-wien .conceal .art>.petal:before{content:attr(data-letter);position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font:italic 59px/1 var(--serif);color:var(--rose)}
 @container(max-width:495px){#bookah-wien .pill{font-size:11px;padding:3px 7px}#bookah-wien .badges{top:8px;left:8px;right:52px}}
+#bookah-wien .steps{list-style:none;display:flex;gap:8px;margin:0 0 22px;padding:0;flex-wrap:wrap}
+#bookah-wien .steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ash);padding:6px 14px 6px 6px;border:1px solid var(--stroke);border-radius:30px}
+#bookah-wien .steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2c2029;font-size:13px}
+#bookah-wien .steps li.now{color:var(--chalk);border-color:#e48ba3;background:#341b26}
+#bookah-wien .steps li.now b,#bookah-wien .steps li.done b{background:var(--rose);color:#341329}
+#bookah-wien .ticks{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+#bookah-wien .ticks li{padding-left:24px;position:relative}
+#bookah-wien .ticks li:before{content:'✓';position:absolute;left:0;color:var(--rose);font-weight:700}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -571,7 +579,8 @@ const me=()=>db.users.find(u=>u.id===db.session)||null;
 const role=()=>me()?.role||'guest';
 const mine=()=>{const u=me();return u&&u.role==='provider'?db.providers.find(p=>p.owner===u.id)||null:null};
 const person=id=>seed.find(p=>p.id===id)||db.providers.find(p=>p.id===id)||null;
-const listed=()=>[...db.providers.filter(p=>p.visible).sort((a,b)=>b.created-a.created),...seed];
+const listed=()=>[...db.providers.filter(p=>p.visible&&live(p)).sort((a,b)=>b.created-a.created),...seed];
+const live=p=>!!(p.paid&&(!p.paid.cancel||Date.now()<p.paid.next));
 const isNew=p=>Date.now()-p.created<14*D;
 const allPosts=()=>[...db.posts,...seedPosts].filter(x=>person(x.pid)&&(person(x.pid).visible||x.pid===mine()?.id)).sort((a,b)=>b.ts-a.ts);
 const postsOf=id=>allPosts().filter(x=>x.pid===id);
@@ -592,7 +601,7 @@ function unread(){
 }
 
 /* ---------- Zustand ---------- */
-let page='home',last='home',chosen=0,tab='posts',thread=null,filters=false,criteria=blank(),reported='',beforeInfo='home',pending=null,draft=null,compose={kind:'post',img:null,motif:0,text:''},overlay=null,authRole='member',authMsg='',confirmKind='',storyTimer=null,beforeAuth='home';
+let page='home',last='home',chosen=0,tab='posts',thread=null,filters=false,criteria=blank(),reported='',beforeInfo='home',pending=null,draft=null,compose={kind:'post',img:null,motif:0,text:''},overlay=null,authRole='member',authMsg='',confirmKind='',storyTimer=null,beforeAuth='home',plan=true,method='Karte',flash='';
 function blank(){return {q:'',district:'',lang:'',tag:'',service:'',only:false,now:false,sort:''}}
 const quiet=()=>db.quiet;
 
@@ -622,7 +631,7 @@ function sample(p){return '<div class="profile sample"><div class="open">'+conte
 
 /* ---------- Kopf und Fuß ---------- */
 function nav(act,label,symbol,extra=''){
- const cur={detail:last,report:last,compare:'saved',thread:'messages',compose:'studio',edit:mine()?'studio':'edit',invoice:'studio',receipt:'studio'}[page]||page;
+ const cur={detail:last,report:last,compare:'saved',thread:'messages',compose:'studio',edit:'studio',quick:'studio',checkout:'studio',invoice:'studio',receipt:'studio'}[page]||page;
  return btn(act,label+extra,'',symbol,cur===act?'aria-current="page"':'');
 }
 function top(){
@@ -634,7 +643,7 @@ function top(){
  let right;
  if(r==='guest')right=btn('login','Anmelden','ghost')+btn('join-provider','Profil erstellen','primary','plus');
  else if(r==='member')right=btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"')+'<button type="button" class="cursor-interaction me" data-act="account" aria-label="Mein Konto">'+'<span class="avatar letter" style="--s:34px"><span class="petal" '+style(1)+' data-letter="'+safe([...u.name][0]||'')+'"></span></span><span class="nm">'+safe(u.name)+'</span></button>';
- else right=(mine()?btn('compose','Beitrag','primary','plus'):btn('edit','Profil anlegen','primary','plus'))+btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"');
+ else right=(mine()?btn('compose','Beitrag','primary','plus'):['quick','checkout'].includes(page)?'':btn('quick','Profil anlegen','primary','plus'))+btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"');
  return '<header class="top">'+btn('home','bookah<b>.</b>','word','','aria-label="Bookah Startseite"')+'<nav aria-label="Seiten">'+links+'</nav><div class="acts">'+right+'</div></header>';
 }
 function footer(){return '<footer><span>bookah. &nbsp; Wien · 18+ · Prototyp</span><div class="row">'+(role()==='provider'?btn('pricing','Preise'):'')+btn('protect','Sicherheit')+btn('privacy','Datenschutz')+'</div></footer>'}
@@ -799,12 +808,17 @@ function gate(title,text,act='login',label='Anmelden'){
  return '<div class="body reading stack"><span class="over">Konto</span><h1 class="title">'+title+'</h1><p>'+text+'</p><div class="row">'+btn(act,label,'primary')+(act==='login'?btn('register','Kostenlos registrieren','ghost'):'')+'</div></div>';
 }
 function roleCard(v,title,desc){return '<label class="option cursor-interaction"><input type="radio" name="role" value="'+v+'" '+(authRole===v?'checked':'')+'><span><b>'+title+'</b><small>'+desc+'</small></span></label>'}
+function steps(n){return '<ol class="steps" aria-label="Schritt '+n+' von 3">'+['Konto','Profil','Zahlung'].map((t,i)=>'<li class="'+(i+1<n?'done':i+1===n?'now':'')+'" '+(i+1===n?'aria-current="step"':'')+'><b>'+(i+1<n?'✓':i+1)+'</b>'+t+'</li>').join('')+'</ol>'}
+function priceAside(){return '<aside class="panel stack accent" style="align-self:start"><span class="over">Dein Inserat</span><div class="price pink">'+month(true)+'</div><div class="caption">pro Monat mit Verifizierung · regulär '+month(false)+'</div><div class="line"></div><ul class="ticks"><li>Profil mit Fotos, Beiträgen und Storys</li><li>Postfach für Nachrichten von Nutzern</li><li>Schalter „Jetzt verfügbar“</li><li>Keine Provision, monatlich kündbar</li></ul></aside>'}
 function register(){
- return '<div class="body auth stack">'+back(beforeAuth==='register'?'home':beforeAuth,'Zurück')+'<span class="over">Konto erstellen · Prototyp</span><h1 class="title" style="margin:0">Willkommen bei Bookah</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
- '<form id="regForm" class="stack" autocomplete="off" novalidate><div class="roles">'+roleCard('member','Ich möchte entdecken','Kostenlos. Lieblinge merken, Profilen folgen, Nachrichten schreiben.')+roleCard('provider','Ich möchte inserieren','Eigenes Profil mit Fotos, Beiträgen, Storys und Postfach. Ab 48,30 € im Monat.')+'</div>'+
- '<label class="smallField">'+(authRole==='provider'?'Anzeigename':'Nutzername')+'<input id="rName" maxlength="24" required placeholder="'+(authRole==='provider'?'z. B. Sofia':'z. B. Wiener_Abend')+'"></label><label class="smallField">E-Mail<input id="rMail" type="email" maxlength="80" required></label><label class="smallField">Passwort (mind. 8 Zeichen)<input id="rPass" type="password" minlength="8" maxlength="80" required></label>'+
- '<label class="check-line"><input type="checkbox" id="rAdult" required><span>Ich bin mindestens 18 Jahre alt.</span></label><label class="check-line"><input type="checkbox" id="rDemo" required><span>Mir ist klar, dass dies ein Prototyp ist. Mein Konto wird nur in diesem Browser gespeichert. Ich verwende keine echten Passwörter.</span></label>'+
- '<p class="err" id="rErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Konto erstellen</button></form><p class="caption">Schon registriert? '+btn('login','Anmelden','link')+'</p></div>';
+ const prov=authRole==='provider';
+ const form='<form id="regForm" class="stack" autocomplete="off" novalidate>'+
+ '<label class="smallField">'+(prov?'Anzeigename':'Nutzername')+'<input id="rName" maxlength="24" required placeholder="'+(prov?'z. B. Sofia':'z. B. Wiener_Abend')+'"></label><label class="smallField">E-Mail<input id="rMail" type="email" maxlength="80" required></label><label class="smallField">Passwort (mind. 8 Zeichen)<input id="rPass" type="password" minlength="8" maxlength="80" required></label>'+
+ '<label class="check-line"><input type="checkbox" id="rAdult" required><span>Ich bin mindestens 18 Jahre alt. Mir ist klar, dass dies ein Prototyp ist und mein Konto nur in diesem Browser gespeichert wird.</span></label>'+
+ '<p class="err" id="rErr" role="alert"></p><button type="submit" class="primary cursor-interaction">'+(prov?'Weiter zum Profil':'Kostenlos registrieren')+'</button></form>';
+ const foot='<p class="caption">Schon registriert? '+btn('login','Anmelden','link')+'</p><p class="caption">'+(prov?'Nur stöbern? '+btn('role:member','Kostenlos als Nutzer registrieren','link'):'Du möchtest inserieren? '+btn('role:provider','Profil erstellen','link'))+'</p>';
+ if(prov)return '<div class="body section">'+back(beforeAuth==='register'?'home':beforeAuth,'Zurück')+steps(1)+'<span class="over">Inserieren · 3 kurze Schritte</span><h1 class="title" style="margin:0 0 18px">In zwei Minuten online</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+'<div class="duo columns"><div class="stack">'+form+foot+'</div>'+priceAside()+'</div></div>';
+ return '<div class="body auth stack">'+back(beforeAuth==='register'?'home':beforeAuth,'Zurück')+'<span class="over">Konto erstellen · kostenlos</span><h1 class="title" style="margin:0">Willkommen bei Bookah</h1><p class="caption">Lieblinge merken, Profilen folgen und Nachrichten schreiben.</p>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+form+foot+'</div>';
 }
 function login(){
  return '<div class="body auth stack">'+back(beforeAuth==='login'?'home':beforeAuth,'Zurück')+'<span class="over">Anmelden · Prototyp</span><h1 class="title" style="margin:0">Schön, dass du da bist</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
@@ -820,7 +834,7 @@ function signedIn(){
  const u=me();authMsg='';
  if(pending&&u.role==='member'){const [a,id]=pending;pending=null;if(a==='fav'||a==='follow'){const k=a==='fav'?'favs':'follows';if(!u[k].includes(id))u[k].push(id)}save();if(a==='write'){thread='new:'+id;go('messages');return}chosen=id;go('detail');return}
  pending=null;save();
- if(u.role==='provider'){if(mine())go('studio');else{draft=blankProfile(u.name);go('edit')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
+ if(u.role==='provider'){if(mine())go('studio');else{draft=u.draft?{...blankProfile(u.name),...u.draft}:blankProfile(u.name);go('quick')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
 }
 function ensureDemo(){
  let max=db.users.find(u=>u.demo==='member'),sofia=db.users.find(u=>u.demo==='provider');
@@ -828,7 +842,7 @@ function ensureDemo(){
  if(!sofia){sofia={...newUser('provider','Sofia','sofia@demo.bookah','-'),demo:'provider'};db.users.push(sofia)}
  let p=db.providers.find(x=>x.owner===sofia.id);
  if(!p){
- p={...blankProfile('Sofia'),id:db.next++,owner:sofia.id,age:29,area:districts[7],langs:['Deutsch','Spanisch'],bio:'Neu in Wien. Ich liebe Kaffeehäuser, Kunst und lange Gespräche auf Deutsch oder Spanisch.',motif:4,tags:['Kaffeehaus','Kunst','Gespräche'],available:true,meeting:'Empfang und Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Empfang'],rates:{'1 Std':230,'2 Std':420},verified:true,created:Date.now()-2*D,visible:true};
+ p={...blankProfile('Sofia'),id:db.next++,owner:sofia.id,age:29,area:districts[7],langs:['Deutsch','Spanisch'],bio:'Neu in Wien. Ich liebe Kaffeehäuser, Kunst und lange Gespräche auf Deutsch oder Spanisch.',motif:4,tags:['Kaffeehaus','Kunst','Gespräche'],available:true,meeting:'Empfang und Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Empfang'],rates:{'1 Std':230,'2 Std':420},verified:true,created:Date.now()-2*D,visible:true,paid:{plan:'v',method:'Karte',since:Date.now()-2*D,next:nextMonth(Date.now()-2*D),cancel:false}};
  db.providers.push(p);
  db.posts.push({id:uid('x'),pid:p.id,motif:4,img:null,text:'Hallo Wien! Ab heute bin ich auf Bookah.',ts:Date.now()-20*H,likes0:9});
  db.stories.push({id:uid('y'),pid:p.id,motif:2,img:null,text:'Heute Abend im Achten',ts:Date.now()-3*H});
@@ -854,21 +868,22 @@ function cleanProfile(o){
 }
 function studio(){
  const u=me();if(role()!=='provider')return gate('Nur für Inserentinnen','Melde dich mit einem Anbieterinnen-Konto an.');
- const p=mine();if(!p)return gate('Lege dein Profil an','Mit deinem Profil kannst du Beiträge und Storys teilen und Nachrichten von Nutzern beantworten.','edit','Profil anlegen');
+ const p=mine();if(!p)return gate('Lege dein Profil an','In zwei kurzen Schritten: Kurzprofil ausfüllen, Tarif wählen, online gehen.','quick','Profil anlegen');
  const posts=postsOf(p.id),st=storiesOf(p.id),n=unread();
- return '<div class="body section '+(quiet()?'conceal':'')+'"><div class="split"><div><span class="over">Mein Bereich · Anbieterin</span><h1 class="title">Hallo, '+safe(p.name)+'</h1></div><span class="tinyflag">'+(p.visible?'Online':'Ausgeblendet')+'</span></div>'+
+ return '<div class="body section '+(quiet()?'conceal':'')+'">'+(flash?'<div class="ok" role="status" style="margin-bottom:18px">'+flash+'</div>':'')+'<div class="split"><div><span class="over">Mein Bereich · Anbieterin</span><h1 class="title">Hallo, '+safe(p.name)+'</h1></div><span class="tinyflag">'+(!live(p)?'Abo beendet':p.visible?'Online':'Ausgeblendet')+'</span></div>'+(!live(p)?'<div class="notice" style="margin-bottom:18px">Dein Abo ist beendet. Dein Profil ist nicht mehr öffentlich. '+btn('checkout','Wieder aktivieren','link')+'</div>':'')+(!p.services.length?'<div class="notice" style="margin-bottom:18px">Tipp: Ergänze Leistungen, Tarife und Arbeitszeiten, damit Nutzer dich leichter finden. '+btn('edit','Profil vervollständigen','link')+'</div>':'')+
  '<div class="kpis"><div class="kpi"><b>'+(db.views[p.id]||0)+'</b><span>Profilaufrufe</span></div><div class="kpi"><b>'+fans(p)+'</b><span>Follower</span></div><div class="kpi"><b>'+savers(p)+'</b><span>auf Merklisten</span></div><div class="kpi"><b>'+n+'</b><span>ungelesene Nachrichten</span></div></div>'+
  '<div class="duo columns"><div class="stack panel">'+sample(p)+'<div class="row">'+btn('view:'+p.id,'Profil ansehen','primary')+btn('edit','Bearbeiten','ghost')+'</div></div><div class="stack">'+
  '<section class="panel stack"><div class="toggle"><div><h3>Jetzt verfügbar</h3><p class="caption">Zeigt einen grünen Hinweis auf deiner Karte und im Filter.</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+p.available+'" data-act="toggleAvail" aria-label="Jetzt verfügbar"></button></div><div class="line"></div><div class="toggle"><div><h3>Profil sichtbar</h3><p class="caption">Ausgeblendet erscheinst du weder in der Suche noch im Feed.</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+p.visible+'" data-act="toggleVisible" aria-label="Profil sichtbar"></button></div></section>'+
  '<section class="panel stack"><h3>Teilen</h3><div class="row">'+btn('compose','Beitrag','primary','image')+btn('newStory','Story (24 Std.)','ghost','plus')+btn('messages','Nachrichten'+(n?' ('+n+')':''),'ghost','message')+'</div><p class="caption">'+(st.length?st.length+(st.length===1?' Story ist':' Storys sind')+' gerade aktiv.':'Keine aktive Story.')+'</p></section>'+
- '<section class="stack panel accent"><div class="split"><h3>'+tariff(p.verified)+'</h3>'+(p.verified?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div class="linePrice"><span class="price pink">'+month(p.verified)+'</span><span class="caption">pro Monat inkl. USt</span></div><div class="row">'+btn('receipt','Rechnungsvorschau','ghost')+btn('pricing','Tarife','link')+'</div></section></div></div>'+
+ '<section class="stack panel accent"><div class="split"><h3>Abo · '+tariff(p.verified)+'</h3>'+(p.verified?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div class="linePrice"><span class="price pink">'+month(p.verified)+'</span><span class="caption">pro Monat inkl. USt</span></div><p class="caption">'+(p.paid?(p.paid.cancel?'Gekündigt. Sichtbar bis '+dateAT(p.paid.next)+'.':'Bezahlt per '+safe(p.paid.method)+'. Nächste Abrechnung am '+dateAT(p.paid.next)+'.'):'')+'</p><div class="row">'+btn('receipt','Rechnungsvorschau','ghost')+(p.verified?'':btn('upgrade','Verifizieren und 30 % sparen','chip'))+(p.paid&&live(p)?btn('cancelSub',p.paid.cancel?'Kündigung zurücknehmen':'Abo kündigen','link'):'')+'</div></section>'+'</div></div>'+
  '<h2 style="margin-top:10px">Deine Beiträge</h2>'+postGrid(posts,true)+
  '<div class="split note"><span class="caption">Angemeldet als '+safe(u.email)+'</span><div class="row">'+btn('logout','Abmelden','ghost','log-out')+btn('ask:deleteAccount','Konto löschen','link')+'</div></div></div>';
 }
 function edit(){
  if(role()!=='provider'){authRole='provider';return register()}
- const d=draft||(draft=mine()?JSON.parse(JSON.stringify(mine())):blankProfile(me().name));
- const own=!!mine();
+ if(!mine())return quick();
+ const d=draft||(draft=JSON.parse(JSON.stringify(mine())));
+ const own=true;
  const tiles=motifs.map((m,i)=>btn('motif:'+i,'','petal','','aria-label="'+m+'" aria-pressed="'+(d.motif===i&&!d.photo)+'" '+style(i))).join('');
  const hours=days.map((day,i)=>{const h=d.hours[i];return '<div class="day"><label class="d"><input type="checkbox" data-day="'+i+'" '+(h?'checked':'')+'>'+day.slice(0,2)+'</label><input type="time" aria-label="'+day+' von" data-from="'+i+'" value="'+(h?h[0]:'18:00')+'" '+(h?'':'disabled')+'><input type="time" aria-label="'+day+' bis" data-to="'+i+'" value="'+(h?h[1]:'23:00')+'" '+(h?'':'disabled')+'></div>'}).join('');
  return '<div class="body section">'+back(own?'studio':'home',own?'Zu meinem Bereich':'Abbrechen')+'<div class="intro"><span class="over">'+(own?'Profil bearbeiten':'Schritt 1 von 2 · Profil anlegen')+'</span><h1 class="title">'+(own?'Dein Profil bearbeiten':'Dein Profil erstellen')+'</h1><p class="caption">Bitte nur erfundene Angaben und eigene Fotos verwenden. Hier werden keine Ausweise oder Kontaktdaten benötigt.</p></div>'+
@@ -880,19 +895,43 @@ function edit(){
  '<div class="stack compact"><h3>Leistungen</h3><div class="row">'+services.map((s,i)=>chip('svc:'+i,s,d.services.includes(s))).join('')+'</div></div>'+
  '<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
  '<div class="stack compact"><h3>Arbeitszeiten</h3><div class="hours">'+hours+'</div></div>'+
- '<div class="line"></div><h3>Dein Monatspreis</h3>'+planOption(true,d)+planOption(false,d)+'<div>'+btn('pricing','Tarife vergleichen','link')+'</div></div>'+
+ '</div>'+
  '<div class="stack panel" style="align-self:start"><div class="split"><h3>Deine Profilkarte</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(d)+'</div>'+
  '<div class="stack compact"><h3>Profilbild</h3><div class="upload">'+avatar(d,84)+'<label class="fileBtn cursor-interaction">'+icon('image')+'Foto hochladen<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label>'+(d.photo?btn('dropPhoto','Foto entfernen','link'):'')+'</div><p class="caption">Oder wähle ein Titelmotiv. Das Foto wird verkleinert und nur in diesem Browser gespeichert.</p><div class="chooser">'+tiles+'</div></div>'+
- '<div class="line"></div><div class="linePrice"><span>Monatlich inkl. USt</span><span class="price pink" id="livePrice" aria-live="polite">'+month(d.verified)+'</span></div><p class="notice">Die Prüfung von Alter, Identität, Freiwilligkeit und Bildrechten wird hier nur simuliert.</p><p class="err" id="eErr" role="alert"></p><button type="submit" class="primary cursor-interaction">'+(own?'Änderungen speichern':'Weiter zur Vorschau')+'</button>'+(own?btn('revert','Änderungen verwerfen','link'):'')+'</div></div></form></div>';
+ '<p class="notice">Die Prüfung von Alter, Identität, Freiwilligkeit und Bildrechten wird hier nur simuliert.</p><p class="err" id="eErr" role="alert"></p><button type="submit" class="primary cursor-interaction">'+(own?'Änderungen speichern':'Weiter zur Vorschau')+'</button>'+(own?btn('revert','Änderungen verwerfen','link'):'')+'</div></div></form></div>';
 }
+function photoPicker(d){
+ const tiles=motifs.map((m,i)=>btn('motif:'+i,'','petal','','aria-label="'+m+'" aria-pressed="'+(d.motif===i&&!d.photo)+'" '+style(i))).join('');
+ return '<div class="stack compact"><h3>Profilbild</h3><div class="upload">'+avatar(d,84)+'<label class="fileBtn cursor-interaction">'+icon('image')+'Foto hochladen<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label>'+(d.photo?btn('dropPhoto','Foto entfernen','link'):'')+'</div><p class="caption">Oder wähle ein Titelmotiv. Fotos werden verkleinert und nur in diesem Browser gespeichert.</p><div class="chooser">'+tiles+'</div></div>';
+}
+function quick(){
+ if(role()!=='provider'){authRole='provider';return register()}
+ const d=draft||(draft=blankProfile(me().name));
+ return '<div class="body section">'+steps(2)+'<span class="over">Schritt 2 von 3 · Kurzprofil</span><h1 class="title" style="margin:0 0 6px">Dein Profil in vier Angaben</h1><p class="caption" style="margin-bottom:18px">Leistungen, Tarife und Arbeitszeiten kannst du nach der Zahlung jederzeit ergänzen.</p>'+
+ '<form id="quickForm" autocomplete="off" novalidate><div class="duo columns"><div class="stack"><div class="fields"><label class="smallField">Anzeigename<input id="alias" maxlength="24" required value="'+safe(d.name)+'"></label><label class="smallField">Alter<input id="age" type="number" inputmode="numeric" min="18" max="110" step="1" required value="'+safe(d.age)+'"></label></div>'+select('area','Bezirk',districts,d.area)+
+ '<label class="smallField"><span class="tile-label">Über mich <span id="charcount">'+d.bio.length+' / 400</span></span><textarea id="bio" maxlength="400" rows="3" required placeholder="Ein, zwei Sätze über dich">'+safe(d.bio)+'</textarea></label>'+photoPicker(d)+'</div>'+
+ '<div class="stack panel" style="align-self:start"><div class="split"><h3>So sieht man dich</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(d)+'</div><p class="err" id="eErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Weiter zur Zahlung</button></div></div></form></div>';
+}
+function checkout(){
+ if(role()!=='provider')return gate('Nur für Inserentinnen','Melde dich mit einem Anbieterinnen-Konto an.');
+ const p=mine(),renew=!!p;
+ if(!renew&&!cleanProfile(draft||{}))return quick();
+ const subj=p||draft,b=bill(plan),methods=['Karte','SEPA-Lastschrift','eps-Überweisung','Apple Pay / Google Pay'];
+ const opt=v=>'<label class="option cursor-interaction"><input type="radio" name="plan" value="'+(v?'v':'r')+'" '+(v===plan?'checked':'')+'><span><b>'+(v?'Verifiziert · 48,30 € im Monat':'Regulär · 69,00 € im Monat')+'</b>'+(v?' <span class="tinyflag">spart 20,70 €</span>':'')+'<small>'+(v?'Dauerhaft 30 % günstiger. Wir prüfen zusätzlich Kontaktweg und Fotos, kostenlos.':'Basisprüfung vor Veröffentlichung. Verifizierung später möglich.')+'</small></span></label>';
+ return '<div class="body section">'+(renew?back('studio','Zu meinem Bereich'):steps(3))+'<span class="over">'+(renew?'Abo':'Schritt 3 von 3 · Zahlung')+'</span><h1 class="title" style="margin:0 0 18px">'+(renew?'Abo wieder aktivieren':'Tarif wählen und online gehen')+'</h1>'+
+ '<form id="payForm" class="duo columns" novalidate><div class="stack"><h3>Dein Tarif</h3>'+opt(true)+opt(false)+'<h3>Bezahlen mit</h3><div class="row">'+methods.map((m,i)=>chip('method:'+i,m,method===m)).join('')+'</div><p class="notice">Prototyp: Es wird nichts abgebucht und es werden keine Zahlungsdaten abgefragt. Im echten Betrieb öffnet sich hier das Fenster des Zahlungsanbieters.</p></div>'+
+ '<div class="stack panel" style="align-self:start"><div class="miniSummary">'+avatar(subj,64)+'<div class="summary"><h3>'+safe(subj.name)+', '+safe(subj.age)+'</h3><p class="caption">'+safe(subj.area)+'</p></div></div><div class="line"></div><div class="linePrice"><span>Netto</span><span>'+money(b.net)+'</span></div><div class="linePrice"><span>20 % USt</span><span>'+money(b.tax)+'</span></div><div class="line"></div><div class="linePrice"><span>Heute fällig</span><span class="price pink">'+money(b.gross)+'</span></div><p class="caption">Danach monatlich '+money(b.gross)+'. Monatlich kündbar, keine Provision.</p><button type="submit" class="primary cursor-interaction">'+money(b.gross)+' zahlen und veröffentlichen</button>'+(renew?'':btn('quick','Profil ändern','link'))+'</div></form></div>';
+}
+function nextMonth(ts){const d=new Date(ts);d.setMonth(d.getMonth()+1);return d.getTime()}
+function dateAT(ts){return new Date(ts).toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric'})}
 function planOption(v,d){return '<label class="option cursor-interaction"><input type="radio" name="plan" value="'+(v?'v':'r')+'" '+(v===d.verified?'checked':'')+'><span><b>'+(v?'Verifiziert · 48,30 €':'Regulär · 69,00 €')+'</b><small>'+(v?'Dauerhaft 30 % Rabatt mit zusätzlichem Kontakt- und Fotocheck.':'Basisprüfung vor Veröffentlichung. Spätere Verifizierung möglich.')+'</small></span></label>'}
 function remember(){
  if(!find('alias')||!draft)return;
- draft.name=find('alias').value;draft.age=find('age').value;draft.area=find('area').value;draft.meeting=find('meeting').value;draft.bio=find('bio').value;
+ draft.name=find('alias').value;draft.age=find('age').value;draft.area=find('area').value;draft.bio=find('bio').value;if(!find('meeting'))return;draft.meeting=find('meeting').value;
  stage.querySelectorAll('[data-rate]').forEach(el=>{const s=slots[Number(el.dataset.rate)],v=Number(el.value);if(el.value&&v>0)draft.rates[s]=Math.round(v);else delete draft.rates[s]});
  draft.hours=days.map((_,i)=>{const on=stage.querySelector('[data-day="'+i+'"]').checked;return on?[stage.querySelector('[data-from="'+i+'"]').value||'00:00',stage.querySelector('[data-to="'+i+'"]').value||'00:00']:null});
 }
-function updatePreview(){if(!find('preview'))return;find('preview').innerHTML=sample(draft);find('charcount').textContent=draft.bio.length+' / 400';find('livePrice').textContent=month(draft.verified)}
+function updatePreview(){if(!find('preview'))return;find('preview').innerHTML=sample(draft);find('charcount').textContent=draft.bio.length+' / 400';if(find('livePrice'))find('livePrice').textContent=month(draft.verified)}
 function amounts(v){
  const b=bill(v);
  return '<div class="panel amounts"><div class="split"><h3>Rechnungsvorschau</h3><span class="tinyflag">'+tariff(v)+'</span></div><div class="linePrice"><span>Regulär inkl. USt</span><span>'+month(false)+'</span></div>'+(v?'<div class="linePrice pink"><span>Dauerrabatt 30 %</span><span>−'+money(b.discount)+'</span></div>':'')+'<div class="line"></div><div class="linePrice"><span>Netto</span><span>'+money(b.net)+'</span></div><div class="linePrice"><span>20 % USt</span><span>'+money(b.tax)+'</span></div><div class="line"></div><div class="linePrice"><span>Brutto pro Monat</span><span class="price pink">'+money(b.gross)+'</span></div><p class="caption">'+(v?'Du sparst '+money(12*b.discount)+' in zwölf vollen Monaten.':'Nach der Verifizierung gilt der Rabatt ab der nächsten Abrechnungsperiode.')+' Monatlich kündbar.</p></div>';
@@ -956,7 +995,7 @@ function step(dir){
 function closeLayer(){const f=overlay?.from;overlay=null;drawLayer();render();if(f&&f.dataset?.act){stage.querySelector('[data-act="'+f.dataset.act+'"]')?.focus({preventScroll:true})}}
 
 /* ---------- Infoseiten ---------- */
-function pricebox(v){return '<section class="panel stack '+(v?'accent':'')+'"><div class="split"><h3>'+(v?'Verifiziert':'Regulär')+'</h3>'+(v?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div><div class="price '+(v?'pink':'')+'">'+month(v)+'</div><div class="caption">pro Monat inkl. 20 % USt</div></div><p>'+(v?'Zusätzlicher Kontakt- und Fotocheck. Du sparst jeden Monat 20,70 €.':'Dein Profil mit Fotos, Beiträgen, Storys, Postfach und Aufrufzähler.')+'</p><div class="caption">'+(v?'Alle regulären Funktionen inklusive.':'Du kannst dein Profil später verifizieren.')+'</div>'+btn(v?'plan:v':'plan:r',v?'Verifiziert starten':'Regulär starten',(v?'primary':'ghost')+' push')+'</section>'}
+function pricebox(v){return '<section class="panel stack '+(v?'accent':'')+'"><div class="split"><h3>'+(v?'Verifiziert':'Regulär')+'</h3>'+(v?'<span class="tinyflag">−30 % dauerhaft</span>':'')+'</div><div><div class="price '+(v?'pink':'')+'">'+month(v)+'</div><div class="caption">pro Monat inkl. 20 % USt</div></div><p>'+(v?'Zusätzlicher Kontakt- und Fotocheck. Du sparst jeden Monat 20,70 €.':'Dein Profil mit Fotos, Beiträgen, Storys, Postfach und Aufrufzähler.')+'</p><div class="caption">'+(v?'Alle regulären Funktionen inklusive.':'Du kannst dein Profil später verifizieren.')+'</div>'+btn(v?'plan:v':'plan:r',v?'Mit Verifizierung starten':'Regulär starten',(v?'primary':'ghost')+' push')+'</section>'}
 const faq=(t,d)=>'<details><summary class="cursor-interaction">'+t+'</summary><p>'+d+'</p></details>';
 function prices(){return '<div class="body section"><span class="over">Für Inserentinnen</span><h1 class="title">Dein Profil. Dein Preis.</h1><p>Monatlich kündbar. Keine Vermittlungsprovision oder Kosten für bessere Platzierungen. Der Besuch des Portals ist für Nutzer kostenlos.</p><div class="duo">'+pricebox(false)+pricebox(true)+'</div><div class="notice">Für beide Tarife ist vor der Veröffentlichung eine Prüfung vorgesehen. Sie umfasst Volljährigkeit, Identität, freiwillige Teilnahme und Bildrechte.</div><div class="step"></div><h2>Häufige Fragen</h2>'+
  faq('Wie lange gilt der Rabatt?','Dauerhaft für verifizierte Profile. Bestätigst du dein Profil vor der ersten Rechnung, zahlst du gleich 48,30 €. Bei späterer Verifizierung gilt der Preis ab der nächsten Abrechnungsperiode. Die Ersparnis für zwölf volle Monate beträgt 248,40 €.')+
@@ -997,11 +1036,11 @@ function doConfirm(){
 }
 
 /* ---------- Steuerung ---------- */
-const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register};
+const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register};
 function render(){
  if(page==='detail'&&(!person(chosen)||(!person(chosen).visible&&person(chosen).id!==mine()?.id)))page='home';
  if(page==='compare'&&match('saved').length<2)page='saved';
- if(page==='invoice'&&!cleanProfile(draft||{}))page='edit';
+ if(page==='invoice')page=mine()?'receipt':'quick';
  if(['login','register'].includes(page)&&me())page='home';
  const body=screens[page]();
  stage.innerHTML=top()+'<main id="mainArea" tabindex="-1">'+(warning?'<div class="body notice" role="status">'+warning+'</div>':'')+body+'</main>'+footer();
@@ -1040,7 +1079,7 @@ function readImage(file,max,cb,errEl){
 function action(a,el){
  const [k,v]=a.includes(':')?[a.slice(0,a.indexOf(':')),a.slice(a.indexOf(':')+1)]:[a,''];
  const n=Number(v),u=me();
- if(page==='edit')remember();
+ if(page==='edit'||page==='quick')remember();
  switch(k){
  case 'fav':
  if(!u){needLogin('fav',n,'Melde dich an oder registriere dich kostenlos, um Profile auf deine Merkliste zu setzen.');return}
@@ -1086,15 +1125,21 @@ function action(a,el){
  case 'toggleVerify':criteria.only=!criteria.only;refresh(a);return;
  case 'toggleNow':criteria.now=!criteria.now;refresh(a);return;
  case 'quiet':db.quiet=!db.quiet;save();refresh(a);return;
+ case 'role':authRole=v;authMsg='';refresh();return;
+ case 'method':method=['Karte','SEPA-Lastschrift','eps-Überweisung','Apple Pay / Google Pay'][n];stage.querySelectorAll('[data-act^="method:"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));return;
+ case 'quick':if(!draft&&role()==='provider')draft=blankProfile(u.name);go('quick');return;
+ case 'checkout':plan=mine()?mine().verified:plan;go('checkout');return;
+ case 'upgrade':{const p=mine();p.verified=true;save();flash='Verifizierung beantragt (simuliert). Ab der nächsten Abrechnung zahlst du 48,30 €.';refresh();flash='';return}
+ case 'cancelSub':{const p=mine();p.paid.cancel=!p.paid.cancel;save();refresh(a);return}
  case 'login':authMsg='';go('login');return;
  case 'register':authMsg='';go('register');return;
- case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'edit')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
- case 'plan':if(role()==='provider'){draft=draft||(mine()?JSON.parse(JSON.stringify(mine())):blankProfile(u.name));draft.verified=v==='v';go('edit')}else action('join-provider');return;
+ case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'quick')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
+ case 'plan':plan=v==='v';if(role()==='provider'&&mine())go('studio');else action('join-provider');return;
  case 'demo':{const {max,sofia}=ensureDemo();db.session=(v==='member'?max:sofia).id;save();signedIn();return}
  case 'logout':db.session=null;thread=null;draft=null;save();go('home');return;
  case 'ask':confirmKind=v;go('confirm');return;
  case 'confirm':doConfirm();return;
- case 'edit':if(role()!=='provider'){action('join-provider');return}draft=mine()?JSON.parse(JSON.stringify(mine())):(draft||blankProfile(u.name));go('edit');return;
+ case 'edit':if(role()!=='provider'){action('join-provider');return}if(!mine()){action('quick');return}draft=JSON.parse(JSON.stringify(mine()));go('edit');return;
  case 'motif':draft.motif=n;draft.photo=null;refresh(a);return;
  case 'dropPhoto':draft.photo=null;refresh();return;
  case 'lang':{const l=languages[n];if(draft.langs.includes(l)&&draft.langs.length===1)return;toggle(draft.langs,l);el.setAttribute('aria-pressed',String(draft.langs.includes(l)));updatePreview();return}
@@ -1133,7 +1178,7 @@ root.addEventListener('dblclick',e=>{
 });
 stage.addEventListener('input',e=>{
  const t=e.target;
- if(page==='edit'&&['alias','age','bio'].includes(t.id)){remember();updatePreview()}
+ if((page==='edit'||page==='quick')&&['alias','age','bio'].includes(t.id)){remember();updatePreview()}
  if(t.id==='cText'){compose.text=t.value;find('cCount').textContent=t.value.length+' / '+(compose.kind==='story'?120:400);find('cPrev').innerHTML=art({pid:mine().id,motif:compose.motif,img:compose.img,text:compose.text},false)}
  if(t.id==='searchBox'){
  criteria.q=t.value;
@@ -1142,10 +1187,10 @@ stage.addEventListener('input',e=>{
 });
 stage.addEventListener('change',e=>{
  const t=e.target;
- if(t.name==='plan'){draft.verified=t.value==='v';updatePreview();return}
+ if(t.name==='plan'&&page==='checkout'){plan=t.value==='v';refresh();return}
  if(t.name==='role'){authRole=t.value;const keep=['rName','rMail'].map(id=>find(id).value);render();['rName','rMail'].forEach((id,i)=>find(id).value=keep[i]);stage.querySelector('input[name=role]:checked')?.focus();return}
  if(t.dataset.day){const i=t.dataset.day;stage.querySelector('[data-from="'+i+'"]').disabled=!t.checked;stage.querySelector('[data-to="'+i+'"]').disabled=!t.checked;remember();return}
- if(page==='edit'&&['area','meeting'].includes(t.id)){remember();updatePreview();return}
+ if((page==='edit'||page==='quick')&&['area','meeting'].includes(t.id)){remember();updatePreview();return}
  if(t.id==='photoFile'){readImage(t.files[0],640,url=>{remember();draft.photo=url;refresh()},find('eErr'));return}
  if(t.id==='postFile'){compose.text=find('cText').value;readImage(t.files[0],compose.kind==='story'?1080:1080,url=>{compose.img=url;refresh()},find('cErr'));return}
  if(['district','lang','tag','sort','service'].includes(t.id)){criteria[t.id]=t.value;refresh()}
@@ -1161,6 +1206,17 @@ stage.addEventListener('submit',async e=>{
  if(mine()){Object.assign(mine(),ok,{id:mine().id,owner:mine().owner});draft=null;save();go('studio');return}
  go('invoice');return;
  }
+ if(f.id==='quickForm'){
+ remember();const ok=cleanProfile(draft);
+ if(!ok){find('eErr').textContent=!draft.name.trim()?'Bitte gib einen Anzeigenamen an.':!(Number(draft.age)>=18&&Number(draft.age)<=110)?'Bitte gib dein Alter an (ab 18).':'Bitte schreib ein, zwei Sätze über dich.';return}
+ draft=ok;const u=me();u.draft={...ok,photo:null};save();go('checkout');return;
+ }
+ if(f.id==='payForm'){
+ const u=me(),now=Date.now(),paid={plan:plan?'v':'r',method,since:now,next:nextMonth(now),cancel:false};let p=mine();
+ if(p){p.verified=plan;p.paid=paid;p.visible=true}
+ else{p={...cleanProfile(draft),verified:plan,id:db.next++,owner:u.id,created:now,visible:true,fans:0,paid};db.providers.push(p);delete u.draft}
+ draft=null;save();flash='Zahlung erfolgreich (simuliert). Dein Profil ist jetzt online.'+(plan?' Die Verifizierung läuft, der Rabatt gilt sofort.':'');go('studio');flash='';return;
+ }
  if(f.id==='composeForm'){
  const p=mine(),text=find('cText').value.trim();
  if(!text&&!compose.img){find('cErr').textContent='Bitte ein Foto wählen oder einen Text schreiben.';return}
@@ -1175,10 +1231,9 @@ stage.addEventListener('submit',async e=>{
  if(!name||name.length>24){err.textContent='Bitte einen Namen mit höchstens 24 Zeichen angeben.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Bitte eine gültige E-Mail-Adresse angeben.';return}
  if(pass.length<8){err.textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
- if(!find('rAdult').checked){err.textContent='Bookah ist nur für Volljährige.';return}
- if(!find('rDemo').checked){err.textContent='Bitte bestätige den Hinweis zum Prototyp.';return}
- if(db.users.some(u=>u.email===mail)){err.textContent='Zu dieser E-Mail gibt es schon ein Konto. Melde dich an.';return}
- const r=stage.querySelector('input[name=role]:checked')?.value==='provider'?'provider':'member';
+ if(!find('rAdult').checked){err.textContent='Bitte bestätige, dass du volljährig bist.';return}
+  if(db.users.some(u=>u.email===mail)){err.textContent='Zu dieser E-Mail gibt es schon ein Konto. Melde dich an.';return}
+ const r=authRole==='provider'?'provider':'member';
  const user=newUser(r,name,mail,await hash(pass));db.users.push(user);db.session=user.id;save();signedIn();return;
  }
  if(f.id==='loginForm'){

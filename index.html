@@ -492,6 +492,20 @@
 #bookah-wien .eroN{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:20px;background:#472334;color:#ffc2cb;font-size:12px;letter-spacing:0;text-transform:none}
 #bookah-wien details.ero .row{padding:4px 0 16px;gap:8px}
 #bookah-wien .eroTag{font-size:14px;padding:6px 13px;border-radius:20px;background:#ffe6ee;color:#a8124f;font-weight:550}
+#bookah-wien .range .rangeVal{color:var(--rose);font-weight:600}
+#bookah-wien .dual{position:relative;height:36px;--a:0%;--b:100%}
+#bookah-wien .dual .track{position:absolute;left:11px;right:11px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,#3a2c35 var(--a),var(--rose) var(--a),var(--rose) var(--b),#3a2c35 var(--b))}
+#bookah-wien .dual input[type=range]{position:absolute;inset:0;width:100%;height:36px;margin:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none;border:0;padding:0;min-height:0}
+#bookah-wien .dual input[type=range]::-webkit-slider-runnable-track{background:none;height:36px}
+#bookah-wien .dual input[type=range]::-moz-range-track{background:none}
+#bookah-wien .dual input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;margin-top:6px;border-radius:50%;background:#fff;border:3px solid var(--rose);cursor:grab;box-shadow:0 1px 4px #0008}
+#bookah-wien .dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--rose);cursor:grab}
+#bookah-wien .dual input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid #ffc8d3;outline-offset:2px}
+#bookah-wien .ticks-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ash);padding:0 4px}
+#bookah-wien .ticks-row{position:relative;height:16px;margin:0 11px;padding:0;display:block}
+#bookah-wien .ticks-row span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#bookah-wien .rangeGrid{column-gap:40px}
+@container(max-width:525px){#bookah-wien .rangeGrid{grid-template-columns:1fr}}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -629,7 +643,14 @@ function unread(){
 
 /* ---------- Zustand ---------- */
 let page='home',last='home',chosen=0,tab='posts',thread=null,filters=false,criteria=blank(),reported='',beforeInfo='home',pending=null,draft=null,compose={kind:'post',img:null,motif:0,text:''},overlay=null,authRole='member',authMsg='',confirmKind='',storyTimer=null,beforeAuth='home',plan=true,method='Karte',flash='';
-function blank(){return {q:'',district:'',lang:'',tag:'',service:'',only:false,now:false,sort:''}}
+function blank(){return {q:'',district:'',lang:'',tag:'',service:'',h:'',cup:'',only:false,now:false,sort:''}}
+const HR=[150,185],CR=[0,6];
+function rangeLabel(k,v){return k==='h'?'Größe '+v[0]+'–'+v[1]+(v[1]===HR[1]?'+':'')+' cm':'Körbchen '+cups[v[0]]+'–'+cups[v[1]]}
+function slider(k,title){
+ const [mn,mx]=k==='h'?HR:CR,v=criteria[k]||[mn,mx],fmt=x=>k==='h'?x+' cm':cups[x];
+ const pct=x=>((x-mn)/(mx-mn)*100).toFixed(2)+'%';
+ return '<div class="smallField range" data-range="'+k+'"><span class="tile-label">'+title+' <b class="rangeVal" id="rv-'+k+'">'+(k==='h'?v[0]+'–'+v[1]+(v[1]===HR[1]?'+':'')+' cm':cups[v[0]]+' bis '+cups[v[1]])+'</b></span><div class="dual" style="--a:'+pct(v[0])+';--b:'+pct(v[1])+'"><span class="track"></span><input type="range" min="'+mn+'" max="'+mx+'" step="1" value="'+v[0]+'" data-lo="'+k+'" aria-label="'+title+' ab" aria-valuetext="'+fmt(v[0])+'"><input type="range" min="'+mn+'" max="'+mx+'" step="1" value="'+v[1]+'" data-hi="'+k+'" aria-label="'+title+' bis" aria-valuetext="'+fmt(v[1])+'"></div><div class="ticks-row">'+(k==='h'?[150,160,170,185]:cups.map((_,i)=>i)).map(t=>'<span style="left:'+pct(t)+'">'+(k==='h'?(t===HR[1]?'185+':t):cups[t])+'</span>').join('')+'</div></div>';
+}
 const quiet=()=>db.quiet;
 
 /* ---------- Bausteine ---------- */
@@ -684,9 +705,15 @@ function match(list=page,f=criteria){
  if(list!=='home')return listed().map(p=>p.id);
  const keys=terms(f.q);
  let ps=listed().filter(p=>{const c=fold([p.name,p.area,...p.langs,...p.tags,...p.services,...(p.ero||[]),p.bio].join(' '));
- return (!f.only||p.verified)&&(!f.now||p.available)&&(!f.district||p.area===f.district)&&(!f.lang||p.langs.includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&(!f.service||p.services.includes(f.service))&&keys.every(t=>c.includes(t))});
+ return (!f.only||p.verified)&&(!f.now||p.available)&&(!f.district||p.area===f.district)&&(!f.lang||p.langs.includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&(!f.service||p.services.includes(f.service))&&inRange(p,f)&&keys.every(t=>c.includes(t))});
  if(f.sort)ps.sort((x,y)=>f.sort==='Name A–Z'?x.name.localeCompare(y.name,'de'):f.sort==='Bezirk'?x.area.localeCompare(y.area):f.sort==='Neueste zuerst'?y.created-x.created:x.age-y.age);
  return ps.map(p=>p.id);
+}
+function inRange(p,f){
+ const b=p.body||{};
+ if(f.h){if(!b.h)return false;if(b.h<f.h[0]||(f.h[1]<HR[1]&&b.h>f.h[1]))return false}
+ if(f.cup){const i=cups.indexOf(b.cup);if(i<0||i<f.cup[0]||i>f.cup[1])return false}
+ return true;
 }
 function hero(){return '<section class="hero"><span class="over">Wien &nbsp; / &nbsp; 18+</span><h1>Wien bei Nacht<em>.</em></h1><p>Diskrete Begleitung in Wien entdecken.</p><form role="search" id="browse" class="searchline"><label class="field">'+icon('map-pin')+'<input autocomplete="off" type="search" aria-label="Name, Sprache, Interesse oder Bezirk" id="searchBox" maxlength="80" placeholder="Name oder Bezirk" value="'+safe(criteria.q)+'"></label><button class="cursor-interaction" type="submit">'+icon('search')+'Suchen</button></form><div class="stat" role="status" id="searchHint"></div></section>'}
 function storyBar(){
@@ -698,9 +725,9 @@ function storyBar(){
 }
 function filterPanel(n){
  const c=criteria;
- return '<section class="filterarea panel stack" id="panel" aria-label="Suche eingrenzen"><div class="form-grid">'+select('district','Bezirk',districts,c.district,'Alle Bezirke')+select('lang','Sprache',languages,c.lang,'Alle Sprachen')+select('service','Leistung',services,c.service,'Alle Leistungen')+select('tag','Interesse',words,c.tag,'Alle Interessen')+select('sort','Sortieren nach',['Neueste zuerst','Name A–Z','Bezirk','Alter aufsteigend'],c.sort,'Standard')+'</div><div class="split">'+btn('clear','Zurücksetzen','link')+btn('apply',qty(n)+' anzeigen','primary')+'</div></section>';
+ return '<section class="filterarea panel stack" id="panel" aria-label="Suche eingrenzen"><div class="form-grid">'+select('district','Bezirk',districts,c.district,'Alle Bezirke')+select('lang','Sprache',languages,c.lang,'Alle Sprachen')+select('service','Leistung',services,c.service,'Alle Leistungen')+select('tag','Interesse',words,c.tag,'Alle Interessen')+select('sort','Sortieren nach',['Neueste zuerst','Name A–Z','Bezirk','Alter aufsteigend'],c.sort,'Standard')+'</div><div class="form-grid rangeGrid">'+slider('h','Größe')+slider('cup','Körbchengröße')+'</div><div class="split">'+btn('clear','Zurücksetzen','link')+btn('apply',qty(n)+' anzeigen','primary')+'</div></section>';
 }
-function discardable(){return Object.keys(criteria).filter(k=>criteria[k]&&!['only','now'].includes(k)).map(k=>btn('unset:'+k,safe(criteria[k]),'chip limit','x','aria-label="'+safe(criteria[k])+' löschen"')).join('')}
+function discardable(){return Object.keys(criteria).filter(k=>criteria[k]&&!['only','now'].includes(k)).map(k=>{const t=Array.isArray(criteria[k])?rangeLabel(k,criteria[k]):criteria[k];return btn('unset:'+k,safe(t),'chip limit','x','aria-label="'+safe(t)+' löschen"')}).join('')}
 function banner(){
  if(role()==='provider')return '';
  return '<aside class="banner"><div><h2>Dein Profil auf Bookah</h2><p>Eigenes Profil mit Fotos, Beiträgen, Storys und Nachrichten. Regulär 69,00 € im Monat, mit Verifizierung dauerhaft 30 % günstiger.</p></div><div><div class="price pink">'+month(true)+'</div><div class="caption">monatlich inkl. USt</div></div>'+btn('join-provider','Jetzt inserieren','primary')+'</aside>';
@@ -1222,6 +1249,17 @@ root.addEventListener('dblclick',e=>{
 });
 stage.addEventListener('input',e=>{
  const t=e.target;
+ if(t.dataset.lo||t.dataset.hi){
+  const k=t.dataset.lo||t.dataset.hi,box=t.closest('.dual'),lo=box.querySelector('[data-lo]'),hi=box.querySelector('[data-hi]'),[mn,mx]=k==='h'?HR:CR;
+  let a=Number(lo.value),b=Number(hi.value);
+  if(a>b){if(t===lo){a=b;lo.value=a}else{b=a;hi.value=b}}
+  criteria[k]=a===mn&&b===mx?'':[a,b];
+  const pct=x=>((x-mn)/(mx-mn)*100).toFixed(2)+'%';box.style.setProperty('--a',pct(a));box.style.setProperty('--b',pct(b));
+  const fmt=x=>k==='h'?x+(x===HR[1]?'+':'')+' cm':cups[x];lo.setAttribute('aria-valuetext',fmt(a));hi.setAttribute('aria-valuetext',fmt(b));
+  find('rv-'+k).textContent=k==='h'?a+'–'+b+(b===HR[1]?'+':'')+' cm':cups[a]+' bis '+cups[b];
+  const ap=stage.querySelector('[data-act="apply"]');if(ap)ap.textContent=qty(match().length)+' anzeigen';
+  return;
+ }
  if((page==='edit'||page==='quick')&&['alias','age','bio'].includes(t.id)){remember();updatePreview()}
  if(t.id==='cText'){compose.text=t.value;find('cCount').textContent=t.value.length+' / '+(compose.kind==='story'?120:400);find('cPrev').innerHTML=art({pid:mine().id,motif:compose.motif,img:compose.img,text:compose.text},false)}
  if(t.id==='searchBox'){

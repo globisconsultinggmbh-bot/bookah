@@ -333,7 +333,7 @@
 #bookah-wien .tabs button[aria-selected=true]{border-color:var(--rose);color:var(--chalk)}
 #bookah-wien .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
 #bookah-wien .tile{aspect-ratio:1;position:relative;overflow:hidden;padding:0;border-radius:6px;display:block;width:100%;background:#21151e}
-#bookah-wien .tile .del{position:absolute;top:6px;right:6px;z-index:2;min-height:36px;min-width:36px;border-radius:50%;background:#130912c7;color:#fff}
+#bookah-wien .grid .del{position:absolute;top:6px;right:6px;z-index:2;min-height:36px;min-width:36px;border-radius:50%;background:#130912c7;color:#fff}
 #bookah-wien .tile .likes{position:absolute;right:8px;bottom:6px;z-index:2;font-size:13px;display:flex;align-items:center;gap:4px;color:#fff;text-shadow:0 1px 3px #000}
 #bookah-wien .tile .likes .ic{width:14px;height:14px}
 #bookah-wien .art{position:absolute;inset:0;overflow:hidden;display:block}
@@ -473,6 +473,14 @@
 #bookah-wien .ticks{list-style:none;display:grid;gap:8px;padding:0;margin:0}
 #bookah-wien .ticks li{padding-left:24px;position:relative}
 #bookah-wien .ticks li:before{content:'✓';position:absolute;left:0;color:var(--rose);font-weight:700}
+#bookah-wien .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:14px 0}
+#bookah-wien .figures div{text-align:center;display:flex;flex-direction:column;gap:4px}
+#bookah-wien .figures dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:650}
+#bookah-wien .figures dd{margin:0;display:flex;flex-direction:column;align-items:center}
+#bookah-wien .figures b{font:400 clamp(30px,4vw,42px)/1.05 var(--serif)}
+#bookah-wien .figures small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);font-weight:600}
+#bookah-wien .rates select{min-height:42px;background:#130f14;border:1px solid #624558;border-radius:10px;padding:8px 10px;width:100%;appearance:auto}
+@container(max-width:495px){#bookah-wien .figures dt{font-size:10.5px;letter-spacing:.06em}}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -488,18 +496,19 @@ const languages=['Deutsch','Englisch','Französisch','Italienisch','Rumänisch',
 const words=['Architektur','Galerien','Gespräche','Jazz','Kaffeehaus','Kino','Klassik','Kulinarik','Kunst','Musik','Oper','Spaziergänge','Theater'];
 const services=['Dinner-Begleitung','Kulturabend','Hotelbesuch','Empfang','Hausbesuch','Übernachtung','Reisebegleitung','Wochenende','Massage','Paare willkommen'];
 const slots=['30 Min','1 Std','2 Std','Abend','Nacht'];
+const cups=['A','B','C','D','E','F','G'];
 const meetings=['Empfang','Hausbesuch','Empfang und Hausbesuch'];
 const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const reasons=['Identitätsmissbrauch','Unklare Volljährigkeit','Verdacht auf Zwang','Unberechtigte Bildnutzung','Belästigung in Nachrichten','Andere Rechtsverletzung'];
 const evening=(from,to,off)=>days.map((_,i)=>off.includes(i)?null:[from,to]);
 
 const seed=[
- {id:0,name:'Valentina',age:32,area:districts[0],langs:['Deutsch','Englisch'],bio:'Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',verified:true,motif:0,tags:['Jazz','Kaffeehaus','Gespräche'],available:true,meeting:'Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Hotelbesuch','Übernachtung'],rates:{'1 Std':250,'2 Std':450,'Abend':800,'Nacht':1500},hours:evening('18:00','02:00',[0]),fans:214,age0:400},
- {id:1,name:'Amara',age:34,area:districts[6],langs:['Englisch','Französisch'],bio:'Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',verified:true,motif:1,tags:['Galerien','Theater','Kunst'],available:false,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Empfang','Hausbesuch','Reisebegleitung'],rates:{'1 Std':220,'2 Std':400,'Abend':700},hours:evening('14:00','22:00',[5,6]),fans:156,age0:200},
- {id:2,name:'Louisa',age:31,area:districts[5],langs:['Deutsch','Italienisch'],bio:'Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',verified:false,motif:2,tags:['Kino','Kulinarik','Spaziergänge'],available:true,meeting:'Empfang',services:['Empfang','Massage','Dinner-Begleitung'],rates:{'30 Min':120,'1 Std':200,'2 Std':360},hours:evening('12:00','20:00',[6]),fans:88,age0:9},
- {id:3,name:'Iris',age:35,area:districts[2],langs:['Deutsch','Rumänisch'],bio:'Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',verified:true,motif:3,tags:['Architektur','Kunst','Galerien'],available:false,meeting:'Hausbesuch',services:['Hotelbesuch','Kulturabend','Wochenende','Reisebegleitung'],rates:{'1 Std':260,'Abend':850,'Nacht':1600},hours:evening('19:00','01:00',[0,1]),fans:301,age0:600},
- {id:4,name:'Elena',age:36,area:districts[0],langs:['Deutsch','Ungarisch'],bio:'Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',verified:true,motif:4,tags:['Klassik','Kaffeehaus','Oper'],available:true,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Dinner-Begleitung','Empfang','Hotelbesuch'],rates:{'1 Std':280,'2 Std':500,'Abend':900},hours:evening('17:00','23:00',[2]),fans:267,age0:120},
- {id:5,name:'Mara',age:30,area:districts[1],langs:['Englisch','Deutsch'],bio:'Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',verified:false,motif:5,tags:['Theater','Spaziergänge','Musik'],available:false,meeting:'Empfang',services:['Empfang','Massage','Paare willkommen'],rates:{'30 Min':110,'1 Std':190},hours:evening('11:00','19:00',[5,6]),fans:64,age0:4}
+ {id:0,body:{h:168,w:54,cup:'B'},name:'Valentina',age:32,area:districts[0],langs:['Deutsch','Englisch'],bio:'Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',verified:true,motif:0,tags:['Jazz','Kaffeehaus','Gespräche'],available:true,meeting:'Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Hotelbesuch','Übernachtung'],rates:{'1 Std':250,'2 Std':450,'Abend':800,'Nacht':1500},hours:evening('18:00','02:00',[0]),fans:214,age0:400},
+ {id:1,body:{h:172,w:58,cup:'C'},name:'Amara',age:34,area:districts[6],langs:['Englisch','Französisch'],bio:'Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',verified:true,motif:1,tags:['Galerien','Theater','Kunst'],available:false,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Empfang','Hausbesuch','Reisebegleitung'],rates:{'1 Std':220,'2 Std':400,'Abend':700},hours:evening('14:00','22:00',[5,6]),fans:156,age0:200},
+ {id:2,body:{h:163,w:49,cup:'C'},name:'Louisa',age:31,area:districts[5],langs:['Deutsch','Italienisch'],bio:'Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',verified:false,motif:2,tags:['Kino','Kulinarik','Spaziergänge'],available:true,meeting:'Empfang',services:['Empfang','Massage','Dinner-Begleitung'],rates:{'30 Min':120,'1 Std':200,'2 Std':360},hours:evening('12:00','20:00',[6]),fans:88,age0:9},
+ {id:3,body:{h:175,w:60,cup:'B'},name:'Iris',age:35,area:districts[2],langs:['Deutsch','Rumänisch'],bio:'Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',verified:true,motif:3,tags:['Architektur','Kunst','Galerien'],available:false,meeting:'Hausbesuch',services:['Hotelbesuch','Kulturabend','Wochenende','Reisebegleitung'],rates:{'1 Std':260,'Abend':850,'Nacht':1600},hours:evening('19:00','01:00',[0,1]),fans:301,age0:600},
+ {id:4,body:{h:166,w:55,cup:'D'},name:'Elena',age:36,area:districts[0],langs:['Deutsch','Ungarisch'],bio:'Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',verified:true,motif:4,tags:['Klassik','Kaffeehaus','Oper'],available:true,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Dinner-Begleitung','Empfang','Hotelbesuch'],rates:{'1 Std':280,'2 Std':500,'Abend':900},hours:evening('17:00','23:00',[2]),fans:267,age0:120},
+ {id:5,body:{h:160,w:50,cup:'A'},name:'Mara',age:30,area:districts[1],langs:['Englisch','Deutsch'],bio:'Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',verified:false,motif:5,tags:['Theater','Spaziergänge','Musik'],available:false,meeting:'Empfang',services:['Empfang','Massage','Paare willkommen'],rates:{'30 Min':110,'1 Std':190},hours:evening('11:00','19:00',[5,6]),fans:64,age0:4}
 ].map(p=>({...p,created:T0-p.age0*D,visible:true,photo:null}));
 const seedPosts=[
  [0,0,'Neue Woche, neue Abende. Ab heute wieder in der Innenstadt.',3],[0,3,'Lieblingsplatz nach dem Konzert.',30],[0,4,'Danke für die schönen Gespräche diese Woche.',80],
@@ -697,6 +706,11 @@ function compare(){
 }
 
 /* ---------- Profil (Instagram-Stil) ---------- */
+function figures(p){
+ const b=p.body||{},cells=[['Größe',b.h,'cm'],['Gewicht',b.w,'kg'],['Körbchengröße',b.cup,'BH']].filter(c=>c[1]);
+ if(!cells.length)return '';
+ return '<dl class="figures">'+cells.map(c=>'<div><dt>'+c[0]+'</dt><dd><b>'+safe(c[1])+'</b><small>'+c[2]+'</small></dd></div>').join('')+'</dl>';
+}
 function infoTab(p){
  const rates=slots.filter(s=>p.rates&&p.rates[s]);
  return '<div class="duo columns"><div class="stack"><div class="panel stack"><h3>Leistungen</h3>'+(p.services.length?'<div class="row">'+p.services.map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div>':'<p class="caption">Keine Angaben.</p>')+'<div class="line"></div><dl class="kv"><dt>Treffen</dt><dd>'+safe(p.meeting)+'</dd><dt>Bezirk</dt><dd>'+safe(p.area)+'</dd><dt>Sprachen</dt><dd>'+safe(lang(p))+'</dd><dt>Prüfung</dt><dd>'+(p.verified?'Verifiziert':'Basisprüfung')+'</dd></dl></div>'+
@@ -717,7 +731,7 @@ function detail(){
  '<div class="row">'+(own?btn('edit','Profil bearbeiten','primary')+btn('compose','Neuer Beitrag','ghost','plus')+btn('studio','Mein Bereich','chip'):
  btn('follow:'+p.id,following(p.id)?'Gefolgt':'Folgen',following(p.id)?'ghost':'primary','',following(p.id)?'aria-pressed="true"':'')+btn('write:'+p.id,'Nachricht','ghost','message')+fav(p.id,true)+btn('report','Melden','chip','flag'))+'</div></div>';
  return '<div class="body '+(quiet()?'conceal':'')+'"><div class="section"><div class="split step">'+btn('back',last==='saved'?'Zur Merkliste':last==='feed'?'Zum Feed':last==='messages'?'Zu den Nachrichten':last==='compare'?'Zum Vergleich':'Zur Auswahl','chip','chevron-left')+move+'</div>'+
- '<div class="phead">'+head+'</div><p class="quote summary" style="margin-top:22px">'+safe(p.bio)+'</p>'+
+ '<div class="phead">'+head+'</div><p class="quote summary" style="margin-top:22px">'+safe(p.bio)+'</p>'+figures(p)+
  '<div class="tabs" role="tablist">'+btn('tab:posts',icon('grid')+'Beiträge','','','role="tab" aria-selected="'+(tab==='posts')+'"')+btn('tab:info',icon('info')+'Infos','','','role="tab" aria-selected="'+(tab==='info')+'"')+'</div>'+
  '<div role="tabpanel" style="margin-top:14px">'+(tab==='posts'?postGrid(posts,own):infoTab(p))+'</div>'+
  '<div class="notice" style="margin-top:22px">Prototyp mit fiktiven Angaben. Kontaktdaten werden nie öffentlich angezeigt, Kontakt läuft über Bookah-Nachrichten.</div></div></div>';
@@ -893,7 +907,7 @@ function edit(){
  '<div class="stack compact"><h3>Sprachen</h3><div class="row">'+languages.map((l,i)=>chip('lang:'+i,l,d.langs.includes(l))).join('')+'</div></div>'+
  '<div class="stack compact"><div class="tile-label"><h3>Interessen</h3><span class="caption" id="tagCount" role="status">'+d.tags.length+' von 3 gewählt</span></div><div class="row">'+words.map((w,i)=>chip('tag:'+i,w,d.tags.includes(w))).join('')+'</div></div>'+
  '<div class="stack compact"><h3>Leistungen</h3><div class="row">'+services.map((s,i)=>chip('svc:'+i,s,d.services.includes(s))).join('')+'</div></div>'+
- '<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
+ '<div class="stack compact"><h3>Körpermaße <span class="caption">(optional)</span></h3><div class="rates"><label>Größe in cm<input type="number" id="bH" min="140" max="210" step="1" value="'+safe(d.body?.h||'')+'" placeholder="–"></label><label>Gewicht in kg<input type="number" id="bW" min="35" max="150" step="1" value="'+safe(d.body?.w||'')+'" placeholder="–"></label><label>Körbchengröße<select id="bC" class="cupSel"><option value="">–</option>'+cups.map(c=>'<option '+(d.body?.cup===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label></div></div>'+'<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
  '<div class="stack compact"><h3>Arbeitszeiten</h3><div class="hours">'+hours+'</div></div>'+
  '</div>'+
  '<div class="stack panel" style="align-self:start"><div class="split"><h3>Deine Profilkarte</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(d)+'</div>'+
@@ -927,7 +941,7 @@ function dateAT(ts){return new Date(ts).toLocaleDateString('de-AT',{day:'numeric
 function planOption(v,d){return '<label class="option cursor-interaction"><input type="radio" name="plan" value="'+(v?'v':'r')+'" '+(v===d.verified?'checked':'')+'><span><b>'+(v?'Verifiziert · 48,30 €':'Regulär · 69,00 €')+'</b><small>'+(v?'Dauerhaft 30 % Rabatt mit zusätzlichem Kontakt- und Fotocheck.':'Basisprüfung vor Veröffentlichung. Spätere Verifizierung möglich.')+'</small></span></label>'}
 function remember(){
  if(!find('alias')||!draft)return;
- draft.name=find('alias').value;draft.age=find('age').value;draft.area=find('area').value;draft.bio=find('bio').value;if(!find('meeting'))return;draft.meeting=find('meeting').value;
+ draft.name=find('alias').value;draft.age=find('age').value;draft.area=find('area').value;draft.bio=find('bio').value;if(!find('meeting'))return;draft.meeting=find('meeting').value;{const h=Number(find('bH').value),w=Number(find('bW').value),c=find('bC').value;draft.body={h:h>=140&&h<=210?Math.round(h):null,w:w>=35&&w<=150?Math.round(w):null,cup:cups.includes(c)?c:null}}
  stage.querySelectorAll('[data-rate]').forEach(el=>{const s=slots[Number(el.dataset.rate)],v=Number(el.value);if(el.value&&v>0)draft.rates[s]=Math.round(v);else delete draft.rates[s]});
  draft.hours=days.map((_,i)=>{const on=stage.querySelector('[data-day="'+i+'"]').checked;return on?[stage.querySelector('[data-from="'+i+'"]').value||'00:00',stage.querySelector('[data-to="'+i+'"]').value||'00:00']:null});
 }

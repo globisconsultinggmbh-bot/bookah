@@ -481,6 +481,17 @@
 #bookah-wien .figures small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);font-weight:600}
 #bookah-wien .rates select{min-height:42px;background:#130f14;border:1px solid #624558;border-radius:10px;padding:8px 10px;width:100%;appearance:auto}
 @container(max-width:495px){#bookah-wien .figures dt{font-size:10.5px;letter-spacing:.06em}}
+#bookah-wien .eroBox{margin-top:22px;display:grid;gap:0}
+#bookah-wien .eroHead{font:400 clamp(24px,3vw,32px)/1.1 var(--serif);letter-spacing:-.02em;margin-bottom:6px}
+#bookah-wien details.ero{padding:0;border-bottom:1px solid var(--stroke)}
+#bookah-wien details.ero summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 2px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:650;color:var(--ash);list-style:none}
+#bookah-wien details.ero summary::-webkit-details-marker{display:none}
+#bookah-wien details.ero summary:after{content:'';display:block;flex:none;box-sizing:content-box;margin:0 6px 0 auto;width:8px;height:8px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:rotate(45deg);transition:transform .16s ease}
+#bookah-wien details.ero[open] summary:after{transform:rotate(-135deg)}
+#bookah-wien details.ero[open] summary{color:var(--chalk)}
+#bookah-wien .eroN{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:20px;background:#472334;color:#ffc2cb;font-size:12px;letter-spacing:0;text-transform:none}
+#bookah-wien details.ero .row{padding:4px 0 16px;gap:8px}
+#bookah-wien .eroTag{font-size:14px;padding:6px 13px;border-radius:20px;background:#ffe6ee;color:#a8124f;font-weight:550}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -496,6 +507,13 @@ const languages=['Deutsch','Englisch','Französisch','Italienisch','Rumänisch',
 const words=['Architektur','Galerien','Gespräche','Jazz','Kaffeehaus','Kino','Klassik','Kulinarik','Kunst','Musik','Oper','Spaziergänge','Theater'];
 const services=['Dinner-Begleitung','Kulturabend','Hotelbesuch','Empfang','Hausbesuch','Übernachtung','Reisebegleitung','Wochenende','Massage','Paare willkommen'];
 const slots=['30 Min','1 Std','2 Std','Abend','Nacht'];
+const erotics=[
+ ['Classic',['Sex classic','Blow job with Condom','Zungenküsse','Kuscheln']],
+ ['Special',['Girlfriend Sex','Deep Throat','Cunnilingus','Strip','Toys (Dildos)','High Heels','For Couples','Threesome MFF','Facial (COF)','Cum on Tits','Service for disabled','Sexual assistance']],
+ ['Fetish',['Face Sitting','Foot erotic','Rimming active','Rimming passive','Strapon','Rollenspiele','Dessous & Latex']],
+ ['Massage',['Classic Massage','Erotic Massage','Relaxing Massage','Thai-Massage','Sakura Massage','Prostata Massage']]
+];
+const eroAll=erotics.flatMap(([,l])=>l);
 const cups=['A','B','C','D','E','F','G'];
 const meetings=['Empfang','Hausbesuch','Empfang und Hausbesuch'];
 const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -503,12 +521,12 @@ const reasons=['Identitätsmissbrauch','Unklare Volljährigkeit','Verdacht auf Z
 const evening=(from,to,off)=>days.map((_,i)=>off.includes(i)?null:[from,to]);
 
 const seed=[
- {id:0,body:{h:168,w:54,cup:'B'},name:'Valentina',age:32,area:districts[0],langs:['Deutsch','Englisch'],bio:'Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',verified:true,motif:0,tags:['Jazz','Kaffeehaus','Gespräche'],available:true,meeting:'Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Hotelbesuch','Übernachtung'],rates:{'1 Std':250,'2 Std':450,'Abend':800,'Nacht':1500},hours:evening('18:00','02:00',[0]),fans:214,age0:400},
- {id:1,body:{h:172,w:58,cup:'C'},name:'Amara',age:34,area:districts[6],langs:['Englisch','Französisch'],bio:'Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',verified:true,motif:1,tags:['Galerien','Theater','Kunst'],available:false,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Empfang','Hausbesuch','Reisebegleitung'],rates:{'1 Std':220,'2 Std':400,'Abend':700},hours:evening('14:00','22:00',[5,6]),fans:156,age0:200},
- {id:2,body:{h:163,w:49,cup:'C'},name:'Louisa',age:31,area:districts[5],langs:['Deutsch','Italienisch'],bio:'Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',verified:false,motif:2,tags:['Kino','Kulinarik','Spaziergänge'],available:true,meeting:'Empfang',services:['Empfang','Massage','Dinner-Begleitung'],rates:{'30 Min':120,'1 Std':200,'2 Std':360},hours:evening('12:00','20:00',[6]),fans:88,age0:9},
- {id:3,body:{h:175,w:60,cup:'B'},name:'Iris',age:35,area:districts[2],langs:['Deutsch','Rumänisch'],bio:'Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',verified:true,motif:3,tags:['Architektur','Kunst','Galerien'],available:false,meeting:'Hausbesuch',services:['Hotelbesuch','Kulturabend','Wochenende','Reisebegleitung'],rates:{'1 Std':260,'Abend':850,'Nacht':1600},hours:evening('19:00','01:00',[0,1]),fans:301,age0:600},
- {id:4,body:{h:166,w:55,cup:'D'},name:'Elena',age:36,area:districts[0],langs:['Deutsch','Ungarisch'],bio:'Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',verified:true,motif:4,tags:['Klassik','Kaffeehaus','Oper'],available:true,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Dinner-Begleitung','Empfang','Hotelbesuch'],rates:{'1 Std':280,'2 Std':500,'Abend':900},hours:evening('17:00','23:00',[2]),fans:267,age0:120},
- {id:5,body:{h:160,w:50,cup:'A'},name:'Mara',age:30,area:districts[1],langs:['Englisch','Deutsch'],bio:'Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',verified:false,motif:5,tags:['Theater','Spaziergänge','Musik'],available:false,meeting:'Empfang',services:['Empfang','Massage','Paare willkommen'],rates:{'30 Min':110,'1 Std':190},hours:evening('11:00','19:00',[5,6]),fans:64,age0:4}
+ {id:0,ero:['Sex classic','Blow job with Condom','Zungenküsse','Kuscheln','Girlfriend Sex','Strip','High Heels','Classic Massage','Erotic Massage'],body:{h:168,w:54,cup:'B'},name:'Valentina',age:32,area:districts[0],langs:['Deutsch','Englisch'],bio:'Ich mag ruhige Abende, Jazz und Gespräche, bei denen man die Zeit vergisst.',verified:true,motif:0,tags:['Jazz','Kaffeehaus','Gespräche'],available:true,meeting:'Hausbesuch',services:['Dinner-Begleitung','Kulturabend','Hotelbesuch','Übernachtung'],rates:{'1 Std':250,'2 Std':450,'Abend':800,'Nacht':1500},hours:evening('18:00','02:00',[0]),fans:214,age0:400},
+ {id:1,ero:['Sex classic','Blow job with Condom','Girlfriend Sex','For Couples','Toys (Dildos)','Foot erotic','Rollenspiele','Relaxing Massage'],body:{h:172,w:58,cup:'C'},name:'Amara',age:34,area:districts[6],langs:['Englisch','Französisch'],bio:'Am liebsten entdecke ich neue Kunst und die kleinen Bühnen der Stadt.',verified:true,motif:1,tags:['Galerien','Theater','Kunst'],available:false,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Empfang','Hausbesuch','Reisebegleitung'],rates:{'1 Std':220,'2 Std':400,'Abend':700},hours:evening('14:00','22:00',[5,6]),fans:156,age0:200},
+ {id:2,ero:['Sex classic','Kuscheln','Strip','Classic Massage','Erotic Massage','Thai-Massage','Sakura Massage'],body:{h:163,w:49,cup:'C'},name:'Louisa',age:31,area:districts[5],langs:['Deutsch','Italienisch'],bio:'Meine Lieblingsorte liegen zwischen Naschmarkt und den kleinen Kinos im Sechsten.',verified:false,motif:2,tags:['Kino','Kulinarik','Spaziergänge'],available:true,meeting:'Empfang',services:['Empfang','Massage','Dinner-Begleitung'],rates:{'30 Min':120,'1 Std':200,'2 Std':360},hours:evening('12:00','20:00',[6]),fans:88,age0:9},
+ {id:3,ero:['Sex classic','Blow job with Condom','Zungenküsse','Girlfriend Sex','Deep Throat','High Heels','Face Sitting','Strapon','Dessous & Latex'],body:{h:175,w:60,cup:'B'},name:'Iris',age:35,area:districts[2],langs:['Deutsch','Rumänisch'],bio:'Architektur, Ausstellungen und die ersten Lichter am Abend gehören für mich zu Wien.',verified:true,motif:3,tags:['Architektur','Kunst','Galerien'],available:false,meeting:'Hausbesuch',services:['Hotelbesuch','Kulturabend','Wochenende','Reisebegleitung'],rates:{'1 Std':260,'Abend':850,'Nacht':1600},hours:evening('19:00','01:00',[0,1]),fans:301,age0:600},
+ {id:4,ero:['Sex classic','Zungenküsse','Girlfriend Sex','Cunnilingus','Service for disabled','Sexual assistance','Relaxing Massage'],body:{h:166,w:55,cup:'D'},name:'Elena',age:36,area:districts[0],langs:['Deutsch','Ungarisch'],bio:'Ich schätze klassische Konzerte und die Ruhe im Kaffeehaus nach der Vorstellung.',verified:true,motif:4,tags:['Klassik','Kaffeehaus','Oper'],available:true,meeting:'Empfang und Hausbesuch',services:['Kulturabend','Dinner-Begleitung','Empfang','Hotelbesuch'],rates:{'1 Std':280,'2 Std':500,'Abend':900},hours:evening('17:00','23:00',[2]),fans:267,age0:120},
+ {id:5,ero:['Sex classic','Blow job with Condom','Strip','Toys (Dildos)','Threesome MFF','Foot erotic','Erotic Massage','Prostata Massage'],body:{h:160,w:50,cup:'A'},name:'Mara',age:30,area:districts[1],langs:['Englisch','Deutsch'],bio:'Ein Spaziergang am Kanal oder ein Abend am Theater, ich liebe beides.',verified:false,motif:5,tags:['Theater','Spaziergänge','Musik'],available:false,meeting:'Empfang',services:['Empfang','Massage','Paare willkommen'],rates:{'30 Min':110,'1 Std':190},hours:evening('11:00','19:00',[5,6]),fans:64,age0:4}
 ].map(p=>({...p,created:T0-p.age0*D,visible:true,photo:null}));
 const seedPosts=[
  [0,0,'Neue Woche, neue Abende. Ab heute wieder in der Innenstadt.',3],[0,3,'Lieblingsplatz nach dem Konzert.',30],[0,4,'Danke für die schönen Gespräche diese Woche.',80],
@@ -665,7 +683,7 @@ function match(list=page,f=criteria){
  if(list==='following')return (me()?.follows||[]).filter(id=>person(id)&&person(id).visible);
  if(list!=='home')return listed().map(p=>p.id);
  const keys=terms(f.q);
- let ps=listed().filter(p=>{const c=fold([p.name,p.area,...p.langs,...p.tags,...p.services,p.bio].join(' '));
+ let ps=listed().filter(p=>{const c=fold([p.name,p.area,...p.langs,...p.tags,...p.services,...(p.ero||[]),p.bio].join(' '));
  return (!f.only||p.verified)&&(!f.now||p.available)&&(!f.district||p.area===f.district)&&(!f.lang||p.langs.includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&(!f.service||p.services.includes(f.service))&&keys.every(t=>c.includes(t))});
  if(f.sort)ps.sort((x,y)=>f.sort==='Name A–Z'?x.name.localeCompare(y.name,'de'):f.sort==='Bezirk'?x.area.localeCompare(y.area):f.sort==='Neueste zuerst'?y.created-x.created:x.age-y.age);
  return ps.map(p=>p.id);
@@ -711,6 +729,17 @@ function figures(p){
  if(!cells.length)return '';
  return '<dl class="figures">'+cells.map(c=>'<div><dt>'+c[0]+'</dt><dd><b>'+safe(c[1])+'</b><small>'+c[2]+'</small></dd></div>').join('')+'</dl>';
 }
+function eroSection(p,editing){
+ const mineE=p.ero||[];
+ const parts=erotics.map(([sec,list],si)=>{
+  const items=editing?list:list.filter(x=>mineE.includes(x));
+  if(!items.length)return '';
+  const n=list.filter(x=>mineE.includes(x)).length;
+  return '<details class="ero"'+(editing&&n?' open':'')+'><summary class="cursor-interaction"><span>'+sec+'</span><span class="eroN">'+(editing?n+' gewählt':n)+'</span></summary><div class="row">'+items.map(x=>editing?chip('ero:'+eroAll.indexOf(x),safe(x),mineE.includes(x)):'<span class="eroTag">'+safe(x)+'</span>').join('')+'</div></details>';
+ }).join('');
+ if(!parts)return '';
+ return '<section class="eroBox"><h3 class="eroHead">Erotics</h3>'+parts+'</section>';
+}
 function infoTab(p){
  const rates=slots.filter(s=>p.rates&&p.rates[s]);
  return '<div class="duo columns"><div class="stack"><div class="panel stack"><h3>Leistungen</h3>'+(p.services.length?'<div class="row">'+p.services.map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div>':'<p class="caption">Keine Angaben.</p>')+'<div class="line"></div><dl class="kv"><dt>Treffen</dt><dd>'+safe(p.meeting)+'</dd><dt>Bezirk</dt><dd>'+safe(p.area)+'</dd><dt>Sprachen</dt><dd>'+safe(lang(p))+'</dd><dt>Prüfung</dt><dd>'+(p.verified?'Verifiziert':'Basisprüfung')+'</dd></dl></div>'+
@@ -731,7 +760,7 @@ function detail(){
  '<div class="row">'+(own?btn('edit','Profil bearbeiten','primary')+btn('compose','Neuer Beitrag','ghost','plus')+btn('studio','Mein Bereich','chip'):
  btn('follow:'+p.id,following(p.id)?'Gefolgt':'Folgen',following(p.id)?'ghost':'primary','',following(p.id)?'aria-pressed="true"':'')+btn('write:'+p.id,'Nachricht','ghost','message')+fav(p.id,true)+btn('report','Melden','chip','flag'))+'</div></div>';
  return '<div class="body '+(quiet()?'conceal':'')+'"><div class="section"><div class="split step">'+btn('back',last==='saved'?'Zur Merkliste':last==='feed'?'Zum Feed':last==='messages'?'Zu den Nachrichten':last==='compare'?'Zum Vergleich':'Zur Auswahl','chip','chevron-left')+move+'</div>'+
- '<div class="phead">'+head+'</div><p class="quote summary" style="margin-top:22px">'+safe(p.bio)+'</p>'+figures(p)+
+ '<div class="phead">'+head+'</div><p class="quote summary" style="margin-top:22px">'+safe(p.bio)+'</p>'+figures(p)+eroSection(p)+
  '<div class="tabs" role="tablist">'+btn('tab:posts',icon('grid')+'Beiträge','','','role="tab" aria-selected="'+(tab==='posts')+'"')+btn('tab:info',icon('info')+'Infos','','','role="tab" aria-selected="'+(tab==='info')+'"')+'</div>'+
  '<div role="tabpanel" style="margin-top:14px">'+(tab==='posts'?postGrid(posts,own):infoTab(p))+'</div>'+
  '<div class="notice" style="margin-top:22px">Prototyp mit fiktiven Angaben. Kontaktdaten werden nie öffentlich angezeigt, Kontakt läuft über Bookah-Nachrichten.</div></div></div>';
@@ -907,7 +936,7 @@ function edit(){
  '<div class="stack compact"><h3>Sprachen</h3><div class="row">'+languages.map((l,i)=>chip('lang:'+i,l,d.langs.includes(l))).join('')+'</div></div>'+
  '<div class="stack compact"><div class="tile-label"><h3>Interessen</h3><span class="caption" id="tagCount" role="status">'+d.tags.length+' von 3 gewählt</span></div><div class="row">'+words.map((w,i)=>chip('tag:'+i,w,d.tags.includes(w))).join('')+'</div></div>'+
  '<div class="stack compact"><h3>Leistungen</h3><div class="row">'+services.map((s,i)=>chip('svc:'+i,s,d.services.includes(s))).join('')+'</div></div>'+
- '<div class="stack compact"><h3>Körpermaße <span class="caption">(optional)</span></h3><div class="rates"><label>Größe in cm<input type="number" id="bH" min="140" max="210" step="1" value="'+safe(d.body?.h||'')+'" placeholder="–"></label><label>Gewicht in kg<input type="number" id="bW" min="35" max="150" step="1" value="'+safe(d.body?.w||'')+'" placeholder="–"></label><label>Körbchengröße<select id="bC" class="cupSel"><option value="">–</option>'+cups.map(c=>'<option '+(d.body?.cup===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label></div></div>'+'<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
+ eroSection({ero:d.ero||[]},true)+'<div class="stack compact"><h3>Körpermaße <span class="caption">(optional)</span></h3><div class="rates"><label>Größe in cm<input type="number" id="bH" min="140" max="210" step="1" value="'+safe(d.body?.h||'')+'" placeholder="–"></label><label>Gewicht in kg<input type="number" id="bW" min="35" max="150" step="1" value="'+safe(d.body?.w||'')+'" placeholder="–"></label><label>Körbchengröße<select id="bC" class="cupSel"><option value="">–</option>'+cups.map(c=>'<option '+(d.body?.cup===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label></div></div>'+'<div class="stack compact"><h3>Tarife in €</h3><div class="rates">'+slots.map((s,i)=>'<label>'+s+'<input type="number" min="0" max="99999" step="10" data-rate="'+i+'" value="'+(d.rates[s]||'')+'" placeholder="–"></label>').join('')+'</div></div>'+
  '<div class="stack compact"><h3>Arbeitszeiten</h3><div class="hours">'+hours+'</div></div>'+
  '</div>'+
  '<div class="stack panel" style="align-self:start"><div class="split"><h3>Deine Profilkarte</h3><span class="caption">Live-Vorschau</span></div><div id="preview">'+sample(d)+'</div>'+
@@ -1158,6 +1187,7 @@ function action(a,el){
  case 'dropPhoto':draft.photo=null;refresh();return;
  case 'lang':{const l=languages[n];if(draft.langs.includes(l)&&draft.langs.length===1)return;toggle(draft.langs,l);el.setAttribute('aria-pressed',String(draft.langs.includes(l)));updatePreview();return}
  case 'tag':{const t=words[n],on=draft.tags.includes(t);if(!on&&draft.tags.length>=3){find('tagCount').textContent='Bitte zuerst ein Interesse abwählen.';return}toggle(draft.tags,t);el.setAttribute('aria-pressed',String(!on));find('tagCount').textContent=draft.tags.length+' von 3 gewählt';return}
+ case 'ero':{draft.ero=draft.ero||[];const x=eroAll[n];toggle(draft.ero,x);el.setAttribute('aria-pressed',String(draft.ero.includes(x)));const d=el.closest('details');if(d)d.querySelector('.eroN').textContent=eroAll.filter(y=>draft.ero.includes(y)).filter(y=>[...d.querySelectorAll('[data-act^="ero:"]')].some(b=>eroAll[Number(b.dataset.act.slice(4))]===y)).length+' gewählt';return}
  case 'svc':{const s=services[n];toggle(draft.services,s);el.setAttribute('aria-pressed',String(draft.services.includes(s)));return}
  case 'revert':draft=null;go('studio');return;
  case 'switchPlan':draft.verified=!draft.verified;refresh(a);return;

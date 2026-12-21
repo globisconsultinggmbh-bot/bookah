@@ -506,6 +506,19 @@
 #bookah-wien .ticks-row span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #bookah-wien .rangeGrid{column-gap:40px}
 @container(max-width:525px){#bookah-wien .rangeGrid{grid-template-columns:1fr}}
+#bookah-wien .pill.pin{background:#f5d37a;color:#3a2600}
+#bookah-wien .tag.custom{display:inline-flex;align-items:center;gap:4px;padding-right:4px;border:1px solid #e48ba3}
+#bookah-wien .x-mini{min-height:26px;min-width:26px;padding:0;border-radius:50%}
+#bookah-wien .x-mini .ic{width:14px;height:14px}
+#bookah-wien .addRow{display:flex;gap:8px;flex-wrap:wrap}
+#bookah-wien .addRow input{flex:1 1 180px;min-height:44px;background:#130f14;border:1px solid #624558;border-radius:11px;padding:10px 13px;font-size:16px}
+#bookah-wien .adminList{padding:6px 18px}
+#bookah-wien .adminRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2a2028;flex-wrap:wrap}
+#bookah-wien .adminRow:last-child{border-bottom:0}
+#bookah-wien .adminRow .t{flex:1;min-width:120px}
+#bookah-wien .adminRow .t small{display:block}
+#bookah-wien .adminRow .control:disabled{opacity:.3;cursor:default}
+#bookah-wien .adminRow .acts2{display:flex;align-items:center;gap:8px;margin-left:auto}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -519,7 +532,9 @@ const districts='Innere Stadt|Leopoldstadt|Landstraße|Wieden|Margareten|Mariahi
 const motifs=['Rose','Orchidee','Dahlie','Iris','Pfingstrose','Calla'];
 const languages=['Deutsch','Englisch','Französisch','Italienisch','Rumänisch','Russisch','Spanisch','Ukrainisch','Ungarisch'];
 const words=['Architektur','Galerien','Gespräche','Jazz','Kaffeehaus','Kino','Klassik','Kulinarik','Kunst','Musik','Oper','Spaziergänge','Theater'];
+const BASE={};
 const services=['Dinner-Begleitung','Kulturabend','Hotelbesuch','Empfang','Hausbesuch','Übernachtung','Reisebegleitung','Wochenende','Massage','Paare willkommen'];
+BASE.langs=[...languages];BASE.tags=[...words];BASE.services=[...services];
 const slots=['30 Min','1 Std','2 Std','Abend','Nacht'];
 const erotics=[
  ['Classic',['Sex classic','Blow job with Condom','Zungenküsse','Kuscheln']],
@@ -555,7 +570,7 @@ const seedStories=[[0,4,'Heute ab 20 Uhr frei',2],[2,2,'Jetzt verfügbar im Sech
 const replies=['Danke für deine Nachricht! Ich melde mich später bei dir.','Hallo, schön von dir zu hören. Welcher Tag würde dir passen?','Danke! Schreib mir gern, was du dir vorstellst, dann sage ich dir, ob es passt.'];
 
 /* ---------- Speicher ---------- */
-const blankDb=()=>({v:3,users:[],providers:[],posts:[],stories:[],threads:[],session:null,quiet:false,views:{},seen:[],next:100});
+const blankDb=()=>({v:3,users:[],providers:[],posts:[],stories:[],threads:[],session:null,quiet:false,views:{},seen:[],next:100,custom:{langs:[],tags:[],services:[]},pinned:[]});
 let db=blankDb(),warning='';
 function load(){
  try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===3&&Array.isArray(o.users))db={...blankDb(),...o}}catch{}
@@ -672,7 +687,7 @@ function content(p){
 function fav(id,full=false){const on=isFav(id),p=person(id);return btn('fav:'+id,full?(on?'Gemerkt':'Merken'):'',full?'ghost':'heart','heart','aria-label="'+safe(p.name)+(on?' von der Merkliste entfernen':' merken')+'" aria-pressed="'+on+'"')}
 function card(id){
  const p=person(id),own=id===mine()?.id;
- const badges=(p.available?'<span class="pill on">Jetzt verfügbar</span>':'')+(isNew(p)?'<span class="pill new">Neu</span>':'')+(own?'<span class="pill">Dein Profil</span>':'');
+ const badges=(isPinned(id)?'<span class="pill pin">Fixiert</span>':'')+(p.available?'<span class="pill on">Jetzt verfügbar</span>':'')+(isNew(p)?'<span class="pill new">Neu</span>':'')+(own?'<span class="pill">Dein Profil</span>':'');
  return '<article class="profile">'+btn('view:'+id,content(p),'open','','aria-label="Profil von '+safe(p.name)+', '+p.age+', '+safe(p.area)+(p.verified?', verifiziert':'')+(p.available?', jetzt verfügbar':'')+'"')+(badges?'<span class="badges">'+badges+'</span>':'')+(own?'':fav(id))+'</article>';
 }
 function sample(p){return '<div class="profile sample"><div class="open">'+content({...p,name:p.name||'Dein Name',age:p.age>=18&&p.age<=110?p.age:'–'})+'</div>'+(p.available?'<span class="badges"><span class="pill on">Jetzt verfügbar</span></span>':'')+'</div>'}
@@ -686,11 +701,13 @@ function top(){
  const r=role(),u=me(),n=unread(),badge=n?' <span class="nav-count" aria-label="'+n+' ungelesen">'+n+'</span>':'';
  const favs=u?.favs?.length||0;
  let links=nav('home','Entdecken','compass')+nav('feed','Feed','grid');
- if(r==='provider')links+=nav('messages','Nachrichten','message',badge)+nav('studio','Mein Bereich','user');
+ if(r==='admin')links+=nav('admin','Admin','settings');
+ else if(r==='provider')links+=nav('messages','Nachrichten','message',badge)+nav('studio','Mein Bereich','user');
  else links+=nav('saved','Merkliste','heart',favs?' <span class="count">'+favs+'</span>':'')+(r==='member'?nav('messages','Nachrichten','message',badge):nav('pricing','Preise'));
  let right;
  if(r==='guest')right=btn('login','Anmelden','ghost')+btn('join-provider','Profil erstellen','primary','plus');
  else if(r==='member')right=btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"')+'<button type="button" class="cursor-interaction me" data-act="account" aria-label="Mein Konto">'+'<span class="avatar letter" style="--s:34px"><span class="petal" '+style(1)+' data-letter="'+safe([...u.name][0]||'')+'"></span></span><span class="nm">'+safe(u.name)+'</span></button>';
+ else if(r==='admin')right=btn('logout','Abmelden','ghost','log-out');
  else right=(mine()?btn('compose','Beitrag','primary','plus'):['quick','checkout'].includes(page)?'':btn('quick','Profil anlegen','primary','plus'))+btn('logout','','chip','log-out','aria-label="Abmelden" title="Abmelden"');
  return '<header class="top">'+btn('home','bookah<b>.</b>','word','','aria-label="Bookah Startseite"')+'<nav aria-label="Seiten">'+links+'</nav><div class="acts">'+right+'</div></header>';
 }
@@ -707,7 +724,7 @@ function match(list=page,f=criteria){
  let ps=listed().filter(p=>{const c=fold([p.name,p.area,...p.langs,...p.tags,...p.services,...(p.ero||[]),p.bio].join(' '));
  return (!f.only||p.verified)&&(!f.now||p.available)&&(!f.district||p.area===f.district)&&(!f.lang||p.langs.includes(f.lang))&&(!f.tag||p.tags.includes(f.tag))&&(!f.service||p.services.includes(f.service))&&inRange(p,f)&&keys.every(t=>c.includes(t))});
  if(f.sort)ps.sort((x,y)=>f.sort==='Name A–Z'?x.name.localeCompare(y.name,'de'):f.sort==='Bezirk'?x.area.localeCompare(y.area):f.sort==='Neueste zuerst'?y.created-x.created:x.age-y.age);
- return ps.map(p=>p.id);
+ const pins=pinned();return [...pins.filter(id=>ps.some(p=>p.id===id)),...ps.filter(p=>!pins.includes(p.id)).map(p=>p.id)];
 }
 function inRange(p,f){
  const b=p.body||{};
@@ -794,21 +811,21 @@ function detail(){
 }
 
 /* ---------- Feed ---------- */
-function postCard(x){
+function postCard(x,pin){
  const p=person(x.pid),l=hasLiked(x.id);
- return '<article class="post">'+'<button type="button" class="cursor-interaction who" data-act="view:'+p.id+'">'+ringed(p,38)+'<span>'+safe(p.name)+(p.verified?' '+verifiedMark:'')+'<small>'+safe(p.area)+' · '+ago(x.ts)+'</small></span></button>'+
+ return '<article class="post">'+'<button type="button" class="cursor-interaction who" data-act="view:'+p.id+'">'+ringed(p,38)+'<span>'+safe(p.name)+(p.verified?' '+verifiedMark:'')+'<small>'+safe(p.area)+' · '+ago(x.ts)+'</small></span>'+(pin?'<span class="pill pin" style="margin-left:auto">Fixiert</span>':'')+'</button>'+
  '<button type="button" class="cursor-interaction media" data-act="post:'+x.id+'" data-dbl="like:'+x.id+'" aria-label="Beitrag öffnen">'+art(x)+'</button>'+
  '<div class="bar">'+btn('like:'+x.id,'',l?'liked':'','heart','aria-label="'+(l?'Gefällt mir nicht mehr':'Gefällt mir')+'" aria-pressed="'+l+'"')+(x.pid===mine()?.id?'':btn('write:'+x.pid,'','','message','aria-label="Nachricht an '+safe(p.name)+'"'))+'<span class="right"></span>'+(x.pid===mine()?.id?'':btn('fav:'+x.pid,'',isFav(x.pid)?'liked':'','bookmark','aria-label="'+safe(p.name)+' merken" aria-pressed="'+isFav(x.pid)+'"'))+'</div>'+
  '<div class="cap"><b>'+likeCount(x)+' Mal gefällt das</b>\n'+(x.img?'<b>'+safe(p.name)+'</b> '+safe(x.text):'<span class="caption">'+ago(x.ts)+'</span>')+'</div></article>';
 }
 function feed(){
  const r=role(),fol=me()?.follows||[];
- let list=allPosts(),head,note='';
+ let list=allPosts(),head,note='';const pinPosts=pinned().map(id=>postsOf(id)[0]).filter(Boolean);
  if(r==='member'){
  const own=list.filter(x=>fol.includes(x.pid));
  if(own.length){list=own;head='Von Profilen, denen du folgst'}else{head='Neueste Beiträge';note='<div class="notice">Du folgst noch niemandem. Tippe in einem Profil auf „Folgen“, dann erscheinen hier nur ihre Beiträge.</div>'}
  }else head='Neueste Beiträge';
- return '<div class="body '+(quiet()?'conceal':'')+'"><div class="feed"><div class="stack" style="gap:6px"><span class="over">Feed</span><h1 class="title" style="margin:0">'+head+'</h1>'+note+'</div>'+(r!=='guest'||true?storyBar():'')+list.slice(0,30).map(postCard).join('')+(list.length?'':'<p class="caption">Noch keine Beiträge.</p>')+'</div></div>';
+ return '<div class="body '+(quiet()?'conceal':'')+'"><div class="feed"><div class="stack" style="gap:6px"><span class="over">Feed</span><h1 class="title" style="margin:0">'+head+'</h1>'+note+'</div>'+(r!=='guest'||true?storyBar():'')+pinPosts.map(x=>postCard(x,true)).join('')+list.filter(x=>!pinPosts.includes(x)).slice(0,30).map(x=>postCard(x)).join('')+(list.length?'':'<p class="caption">Noch keine Beiträge.</p>')+'</div></div>';
 }
 
 /* ---------- Nachrichten ---------- */
@@ -893,7 +910,7 @@ function register(){
 function login(){
  return '<div class="body auth stack">'+back(beforeAuth==='login'?'home':beforeAuth,'Zurück')+'<span class="over">Anmelden · Prototyp</span><h1 class="title" style="margin:0">Schön, dass du da bist</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
  '<form id="loginForm" class="stack" autocomplete="off" novalidate><label class="smallField">E-Mail<input id="lMail" type="email" maxlength="80" required></label><label class="smallField">Passwort<input id="lPass" type="password" maxlength="80" required></label><p class="err" id="lErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Anmelden</button></form><p class="caption">Noch kein Konto? '+btn('register','Jetzt registrieren','link')+'</p>'+
- '<div class="panel demo"><h3>Schnell ausprobieren</h3><p class="caption">Zwei Demo-Konten, die sich gegenseitig schreiben können.</p><div class="row">'+btn('demo:member','Als Nutzer „Max“','ghost','user')+btn('demo:provider','Als Anbieterin „Sofia“','ghost','user')+'</div></div></div>';
+ '<div class="panel demo"><h3>Schnell ausprobieren</h3><p class="caption">Zwei Demo-Konten, die sich gegenseitig schreiben können.</p><div class="row">'+btn('demo:member','Als Nutzer „Max“','ghost','user')+btn('demo:provider','Als Anbieterin „Sofia“','ghost','user')+btn('demo:admin','Als Admin','ghost','settings')+'</div></div></div>';
 }
 async function hash(s){
  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bookah:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -904,6 +921,7 @@ function signedIn(){
  const u=me();authMsg='';
  if(pending&&u.role==='member'){const [a,id]=pending;pending=null;if(a==='fav'||a==='follow'){const k=a==='fav'?'favs':'follows';if(!u[k].includes(id))u[k].push(id)}save();if(a==='write'){thread='new:'+id;go('messages');return}chosen=id;go('detail');return}
  pending=null;save();
+ if(u.role==='admin'){go('admin');return}
  if(u.role==='provider'){if(mine())go('studio');else{draft=u.draft?{...blankProfile(u.name),...u.draft}:blankProfile(u.name);go('quick')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
 }
 function ensureDemo(){
@@ -1101,12 +1119,31 @@ function doConfirm(){
  else db.threads=db.threads.filter(t=>t.uid!==u.id);
  db.users=db.users.filter(x=>x!==u);db.session=null;save();go('home');return;
  }
- if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();criteria=blank();go('home');return}
+ if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();applyCustom();criteria=blank();go('home');return}
  go('home');
 }
 
+/* ---------- Admin ---------- */
+const LISTS={langs:['Sprachen',languages,BASE.langs],tags:['Interessen',words,BASE.tags],services:['Leistungen',services,BASE.services]};
+function applyCustom(){
+ for(const k in LISTS){const [,arr,base]=LISTS[k];arr.length=0;arr.push(...base,...((db.custom&&db.custom[k])||[]).filter(x=>typeof x==='string'&&!base.includes(x)))}
+}
+const pinned=()=>(db.pinned||[]).filter(id=>person(id)&&(person(id).visible&&(seed.includes(person(id))||live(person(id)))));
+const isPinned=id=>(db.pinned||[]).includes(id);
+function admin(){
+ if(role()!=='admin')return gate('Nur für Administratoren','Melde dich mit dem Admin-Zugang an.');
+ const list=k=>{const [title,arr,base]=LISTS[k];return '<section class="panel stack"><div class="split"><h3>'+title+'</h3><span class="caption">'+arr.length+' Einträge</span></div><div class="row">'+arr.map(x=>base.includes(x)?'<span class="tag">'+safe(x)+'</span>':'<span class="tag custom">'+safe(x)+btn('delItem:'+k+':'+arr.indexOf(x),'','x-mini','x','aria-label="'+safe(x)+' entfernen"')+'</span>').join('')+'</div><form class="addRow" data-list="'+k+'" autocomplete="off"><input maxlength="30" placeholder="Neue '+({langs:'Sprache',tags:'Interesse',services:'Leistung'})[k]+'" aria-label="Neuer Eintrag für '+title+'" id="add-'+k+'"><button type="submit" class="primary cursor-interaction">'+icon('plus')+'Hinzufügen</button></form><p class="err" id="err-'+k+'" role="alert"></p></section>'};
+ const all=[...db.providers.filter(p=>live(p)),...seed];
+ const pins=pinned();
+ const row=p=>{const on=isPinned(p.id),i=pins.indexOf(p.id);return '<div class="adminRow">'+avatar(p,44)+'<span class="t"><b>'+safe(p.name)+', '+p.age+'</b><small class="caption">'+safe(p.area)+(p.visible?'':' · ausgeblendet')+'</small></span><span class="acts2">'+(on?'<span class="pill pin">Fixiert #'+(i+1)+'</span>'+btn('pinUp:'+p.id,'','control','chevron-left','aria-label="Nach vorne" style="transform:rotate(90deg)" '+(i<=0?'disabled':''))+btn('pinDown:'+p.id,'','control','chevron-right','aria-label="Nach hinten" style="transform:rotate(90deg)" '+(i>=pins.length-1?'disabled':'')):'')+btn('pin:'+p.id,on?'Lösen':'Fixieren',on?'ghost':'primary','',on?'aria-pressed="true"':'')+'</span></div>'};
+ const sorted=[...pins.map(person),...all.filter(p=>!isPinned(p.id))];
+ return '<div class="body section"><span class="over">Administration · Prototyp</span><h1 class="title">Admin</h1><p class="caption" style="margin-bottom:18px">Änderungen gelten sofort für Filter, Profil-Editor und Suche. Eigene Einträge lassen sich wieder entfernen, die Grundeinträge bleiben.</p>'+
+ '<h2>Profile fixieren</h2><p class="caption" style="margin:6px 0 14px">Fixierte Profile stehen in „Entdecken“ ganz oben, ihr neuester Beitrag oben im Feed.</p><section class="panel adminList">'+sorted.map(row).join('')+'</section>'+
+ '<h2 style="margin-top:30px">Auswahllisten</h2><div class="stack" style="margin-top:14px">'+list('langs')+list('tags')+list('services')+'</div></div>';
+}
+
 /* ---------- Steuerung ---------- */
-const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register};
+const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register,admin};
 function render(){
  if(page==='detail'&&(!person(chosen)||(!person(chosen).visible&&person(chosen).id!==mine()?.id)))page='home';
  if(page==='compare'&&match('saved').length<2)page='saved';
@@ -1201,11 +1238,14 @@ function action(a,el){
  case 'checkout':plan=mine()?mine().verified:plan;go('checkout');return;
  case 'upgrade':{const p=mine();p.verified=true;save();flash='Verifizierung beantragt (simuliert). Ab der nächsten Abrechnung zahlst du 48,30 €.';refresh();flash='';return}
  case 'cancelSub':{const p=mine();p.paid.cancel=!p.paid.cancel;save();refresh(a);return}
+ case 'pin':{if(role()!=='admin')return;toggle(db.pinned,n);save();refresh(a);return}
+ case 'pinUp':case 'pinDown':{if(role()!=='admin')return;const p=db.pinned,i=p.indexOf(n),j=i+(k==='pinUp'?-1:1);if(i<0||j<0||j>=p.length)return;[p[i],p[j]]=[p[j],p[i]];save();refresh(a);return}
+ case 'delItem':{if(role()!=='admin')return;const [lk,ix]=v.split(':'),arr=LISTS[lk][1],x=arr[Number(ix)];db.custom[lk]=db.custom[lk].filter(y=>y!==x);applyCustom();save();refresh();return}
  case 'login':authMsg='';go('login');return;
  case 'register':authMsg='';go('register');return;
  case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'quick')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
  case 'plan':plan=v==='v';if(role()==='provider'&&mine())go('studio');else action('join-provider');return;
- case 'demo':{const {max,sofia}=ensureDemo();db.session=(v==='member'?max:sofia).id;save();signedIn();return}
+ case 'demo':{const {max,sofia}=ensureDemo();let adm=db.users.find(x=>x.demo==='admin');if(!adm){adm={...newUser('admin','Admin','admin@demo.bookah','-'),demo:'admin'};db.users.push(adm)}db.session=(v==='member'?max:v==='admin'?adm:sofia).id;save();signedIn();return}
  case 'logout':db.session=null;thread=null;draft=null;save();go('home');return;
  case 'ask':confirmKind=v;go('confirm');return;
  case 'confirm':doConfirm();return;
@@ -1299,6 +1339,12 @@ stage.addEventListener('submit',async e=>{
  else{p={...cleanProfile(draft),verified:plan,id:db.next++,owner:u.id,created:now,visible:true,fans:0,paid};db.providers.push(p);delete u.draft}
  draft=null;save();flash='Zahlung erfolgreich (simuliert). Dein Profil ist jetzt online.'+(plan?' Die Verifizierung läuft, der Rabatt gilt sofort.':'');go('studio');flash='';return;
  }
+ if(f.classList.contains('addRow')){
+ if(role()!=='admin')return;const k=f.dataset.list,inp=find('add-'+k),err=find('err-'+k),val=inp.value.trim().replace(/\s+/g,' ');
+ if(!val){err.textContent='Bitte einen Namen eingeben.';return}
+ if(LISTS[k][1].some(x=>x.toLowerCase()===val.toLowerCase())){err.textContent='„'+val+'“ gibt es schon.';return}
+ db.custom[k].push(val);applyCustom();save();refresh();find('add-'+k)?.focus();return;
+ }
  if(f.id==='composeForm'){
  const p=mine(),text=find('cText').value.trim();
  if(!text&&!compose.img){find('cErr').textContent='Bitte ein Foto wählen oder einen Text schreiben.';return}
@@ -1340,8 +1386,8 @@ root.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('visibilitychange',()=>{if(overlay?.type==='story'){if(document.hidden)clearTimeout(storyTimer);else drawLayer()}});
-window.addEventListener('storage',e=>{if(e.key===KEY){load();if(!overlay)refreshKeep()}});
-load();render();
+window.addEventListener('storage',e=>{if(e.key===KEY){load();db.custom=db.custom||{langs:[],tags:[],services:[]};db.pinned=db.pinned||[];applyCustom();if(!overlay)refreshKeep()}});
+load();db.custom=db.custom||{langs:[],tags:[],services:[]};db.pinned=db.pinned||[];applyCustom();render();
 try{history.replaceState({bookah:page,chosen,last,thread,tab},'')}catch{}
 window.addEventListener('popstate',ev=>{
  const s=ev.state;if(!s||!Object.hasOwn(screens,s.bookah))return;

@@ -11,6 +11,10 @@
 3. Im Admin-Bereich der Seite unter „Importer“ wird das Paket hochgeladen. Es entsteht ein unveröffentlichter Entwurf mit Freigabe-Code.
 4. Die Anbieterin prüft den Entwurf mit ihrem Code unter „Anmelden“ → „Importiertes Profil bestätigen“. Online geht er erst nach ihrer Bestätigung und der Zahlung.
 
+## Persönlicher Termin
+
+Für die Übernahme gemeinsam mit der Anbieterin braucht es dieses Programm nicht. Im Admin-Bereich unter „Importer“ → „Persönlicher Termin“ führt die Seite durch vier Schritte: persönliche Prüfung festhalten, Zustimmung unterschreiben, Profiltext und Fotos übernehmen, freigeben. Die Schritte lassen sich nicht überspringen. Ausweisnummern oder Ausweiskopien werden nicht gespeichert. Profiltexte werden eingefügt, die Seite ruft keine fremden Webseiten ab. Neue Feldnamen gehören in `mapping.py` und in `TEXT_FIELDS` in `index.html`.
+
 ## Benutzung
 
 Benötigt Python 3.11 oder neuer.

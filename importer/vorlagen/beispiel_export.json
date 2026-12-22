@@ -1,0 +1,31 @@
+{
+  "profiles": [
+    {
+      "id": "demo-1",
+      "Künstlername": "Testprofil Eins",
+      "Alter": 34,
+      "Bezirk": "1070",
+      "Sprachen": "German, Englisch, Portugiesisch",
+      "Beschreibung": "Erfundenes Beispielprofil für den Bookah Profile Importer.",
+      "Interessen": ["Kunst", "Kino"],
+      "Leistungen": "Dinner, Kulturabend",
+      "Besuchsart": "beides",
+      "Größe (cm)": "1,70 m",
+      "Tarif 1 Std": "200 €",
+      "Arbeitszeiten": "Mo-Fr 18:00-23:00; Sa 20-02",
+      "consent": {
+        "provider_name": "Testprofil Eins",
+        "contact_email": "testprofil@example.com",
+        "source_platform": "Beispielplattform",
+        "granted_at": "2026-12-20T14:00:00+01:00",
+        "method": "signed_form",
+        "evidence_ref": "Ordner Einwilligungen, Nr. 0001",
+        "text_version": "2026-12",
+        "confirms_adult": true,
+        "confirms_profile_data": true,
+        "confirms_image_rights": true,
+        "confirms_sensitive_data": true
+      }
+    }
+  ]
+}

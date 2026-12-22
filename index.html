@@ -519,6 +519,16 @@
 #bookah-wien .adminRow .t small{display:block}
 #bookah-wien .adminRow .control:disabled{opacity:.3;cursor:default}
 #bookah-wien .adminRow .acts2{display:flex;align-items:center;gap:8px;margin-left:auto}
+#bookah-wien .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;padding:24px;border:2px dashed #7a5668;border-radius:16px;background:var(--panel);text-align:center;position:relative}
+#bookah-wien .drop:hover,#bookah-wien .drop.over{border-color:var(--rose);background:#2c2029}
+#bookah-wien .drop:focus-within{outline:2px solid var(--rose);outline-offset:3px}
+#bookah-wien .drop .ic{width:30px;height:30px;color:var(--rose)}
+#bookah-wien .drop input{position:absolute;width:1px;height:1px;opacity:0}
+#bookah-wien .primary:disabled{opacity:.4;cursor:default}
+#bookah-wien .switch:disabled{opacity:.6;cursor:default}
+#bookah-wien .impDetail{padding:16px 0 22px;border-bottom:1px solid #2a2028}
+#bookah-wien .impCode{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--rose)}
+#bookah-wien .impList{padding-left:20px;font-size:14px;color:var(--ash)}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -570,7 +580,7 @@ const seedStories=[[0,4,'Heute ab 20 Uhr frei',2],[2,2,'Jetzt verfügbar im Sech
 const replies=['Danke für deine Nachricht! Ich melde mich später bei dir.','Hallo, schön von dir zu hören. Welcher Tag würde dir passen?','Danke! Schreib mir gern, was du dir vorstellst, dann sage ich dir, ob es passt.'];
 
 /* ---------- Speicher ---------- */
-const blankDb=()=>({v:3,users:[],providers:[],posts:[],stories:[],threads:[],session:null,quiet:false,views:{},seen:[],next:100,custom:{langs:[],tags:[],services:[]},pinned:[]});
+const blankDb=()=>({v:3,users:[],providers:[],posts:[],stories:[],threads:[],session:null,quiet:false,views:{},seen:[],next:100,custom:{langs:[],tags:[],services:[]},pinned:[],imports:[]});
 let db=blankDb(),warning='';
 function load(){
  try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===3&&Array.isArray(o.users))db={...blankDb(),...o}}catch{}
@@ -614,6 +624,7 @@ function icon(n){
  'image':'M3 5h18v14H3ZM3 16l5-5 4 4 3-3 6 6M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
  'trash':'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
  'log-out':'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
+ 'upload':'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',
  'home':'M3 11 12 3l9 8v10h-6v-6H9v6H3Z',
  'bookmark':'M6 3h12v18l-6-4-6 4Z',
  'clock':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
@@ -701,7 +712,7 @@ function top(){
  const r=role(),u=me(),n=unread(),badge=n?' <span class="nav-count" aria-label="'+n+' ungelesen">'+n+'</span>':'';
  const favs=u?.favs?.length||0;
  let links=nav('home','Entdecken','compass')+nav('feed','Feed','grid');
- if(r==='admin')links+=nav('admin','Admin','settings');
+ if(r==='admin')links+=nav('admin','Admin','settings')+nav('importer','Importer','upload');
  else if(r==='provider')links+=nav('messages','Nachrichten','message',badge)+nav('studio','Mein Bereich','user');
  else links+=nav('saved','Merkliste','heart',favs?' <span class="count">'+favs+'</span>':'')+(r==='member'?nav('messages','Nachrichten','message',badge):nav('pricing','Preise'));
  let right;
@@ -909,7 +920,7 @@ function register(){
 }
 function login(){
  return '<div class="body auth stack">'+back(beforeAuth==='login'?'home':beforeAuth,'Zurück')+'<span class="over">Anmelden · Prototyp</span><h1 class="title" style="margin:0">Schön, dass du da bist</h1>'+(authMsg?'<p class="notice">'+safe(authMsg)+'</p>':'')+
- '<form id="loginForm" class="stack" autocomplete="off" novalidate><label class="smallField">E-Mail<input id="lMail" type="email" maxlength="80" required></label><label class="smallField">Passwort<input id="lPass" type="password" maxlength="80" required></label><p class="err" id="lErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Anmelden</button></form><p class="caption">Noch kein Konto? '+btn('register','Jetzt registrieren','link')+'</p>'+
+ '<form id="loginForm" class="stack" autocomplete="off" novalidate><label class="smallField">E-Mail<input id="lMail" type="email" maxlength="80" required></label><label class="smallField">Passwort<input id="lPass" type="password" maxlength="80" required></label><p class="err" id="lErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Anmelden</button></form><p class="caption">Noch kein Konto? '+btn('register','Jetzt registrieren','link')+'</p><p class="caption">Profil übernehmen lassen? '+btn('claim','Importiertes Profil bestätigen','link')+'</p>'+
  '<div class="panel demo"><h3>Schnell ausprobieren</h3><p class="caption">Zwei Demo-Konten, die sich gegenseitig schreiben können.</p><div class="row">'+btn('demo:member','Als Nutzer „Max“','ghost','user')+btn('demo:provider','Als Anbieterin „Sofia“','ghost','user')+btn('demo:admin','Als Admin','ghost','settings')+'</div></div></div>';
 }
 async function hash(s){
@@ -922,7 +933,7 @@ function signedIn(){
  if(pending&&u.role==='member'){const [a,id]=pending;pending=null;if(a==='fav'||a==='follow'){const k=a==='fav'?'favs':'follows';if(!u[k].includes(id))u[k].push(id)}save();if(a==='write'){thread='new:'+id;go('messages');return}chosen=id;go('detail');return}
  pending=null;save();
  if(u.role==='admin'){go('admin');return}
- if(u.role==='provider'){if(mine())go('studio');else{draft=u.draft?{...blankProfile(u.name),...u.draft}:blankProfile(u.name);go('quick')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
+ if(u.role==='provider'){if(mine())go('studio');else{draft=savedDraft(u);go('quick')}}else go(beforeAuth&&!['login','register','account'].includes(beforeAuth)?beforeAuth:'home');
 }
 function ensureDemo(){
  let max=db.users.find(u=>u.demo==='member'),sofia=db.users.find(u=>u.demo==='provider');
@@ -949,6 +960,7 @@ function account(){
 
 /* ---------- Anbieterinnen-Bereich ---------- */
 function blankProfile(name=''){return {name,age:'',area:districts[0],langs:['Deutsch'],bio:'',motif:0,photo:null,tags:[],verified:true,available:false,meeting:'Empfang',services:[],rates:{},hours:days.map((_,i)=>i<5?['18:00','23:00']:null),visible:true}}
+const savedDraft=u=>({...blankProfile(u.name),...(u.draft||{})});
 function cleanProfile(o){
  if(!o||typeof o.name!=='string'||!o.name.trim()||o.name.length>24||typeof o.bio!=='string'||!o.bio.trim()||o.bio.length>400)return null;
  const age=Number(o.age);if(!Number.isInteger(age)||age<18||age>110||!districts.includes(o.area)||!o.langs.length||!motifs[o.motif]||o.tags.length>3)return null;
@@ -994,7 +1006,7 @@ function photoPicker(d){
 }
 function quick(){
  if(role()!=='provider'){authRole='provider';return register()}
- const d=draft||(draft=blankProfile(me().name));
+ const d=draft||(draft=savedDraft(me()));
  return '<div class="body section">'+steps(2)+'<span class="over">Schritt 2 von 3 · Kurzprofil</span><h1 class="title" style="margin:0 0 6px">Dein Profil in vier Angaben</h1><p class="caption" style="margin-bottom:18px">Leistungen, Tarife und Arbeitszeiten kannst du nach der Zahlung jederzeit ergänzen.</p>'+
  '<form id="quickForm" autocomplete="off" novalidate><div class="duo columns"><div class="stack"><div class="fields"><label class="smallField">Anzeigename<input id="alias" maxlength="24" required value="'+safe(d.name)+'"></label><label class="smallField">Alter<input id="age" type="number" inputmode="numeric" min="18" max="110" step="1" required value="'+safe(d.age)+'"></label></div>'+select('area','Bezirk',districts,d.area)+
  '<label class="smallField"><span class="tile-label">Über mich <span id="charcount">'+d.bio.length+' / 400</span></span><textarea id="bio" maxlength="400" rows="3" required placeholder="Ein, zwei Sätze über dich">'+safe(d.bio)+'</textarea></label>'+photoPicker(d)+'</div>'+
@@ -1106,7 +1118,9 @@ function confirmPage(){
  const [q,desc,label,cancel]={
  clearSaved:['Merkliste leeren?','Alle gemerkten Profile werden aus deiner Liste entfernt.','Liste leeren','saved'],
  deleteAccount:['Konto löschen?',role()==='provider'?'Dein Profil, deine Beiträge, Storys und Unterhaltungen werden aus diesem Browser gelöscht.':'Deine Merkliste, Likes und Unterhaltungen werden aus diesem Browser gelöscht.','Konto löschen',role()==='provider'?'studio':'account'],
- reset:['Alle Demodaten löschen?','Alle Konten, Profile, Beiträge und Nachrichten in diesem Browser werden gelöscht. Du beginnst wieder mit den sechs Beispielprofilen.','Alles löschen','privacy']
+ reset:['Alle Demodaten löschen?','Alle Konten, Profile, Beiträge und Nachrichten in diesem Browser werden gelöscht. Du beginnst wieder mit den sechs Beispielprofilen.','Alles löschen','privacy'],
+ dropImport:['Entwurf löschen?','Profildaten, Bilder und die gespeicherten Angaben zur Einwilligung werden aus diesem Browser gelöscht.','Entwurf löschen','importer'],
+ rejectImport:['Übernahme ablehnen?','Dein Entwurf, deine Bilder und deine Kontaktdaten werden gelöscht. Das lässt sich nicht rückgängig machen.','Ablehnen und löschen','backClaim']
  }[confirmKind]||['','','','home'];
  return '<div class="body reading stack"><h1 class="title">'+q+'</h1><p>'+desc+'</p><div class="row">'+btn(cancel,'Abbrechen','ghost')+btn('confirm',label,'primary')+'</div></div>';
 }
@@ -1117,9 +1131,11 @@ function doConfirm(){
  const p=mine();
  if(p){db.providers=db.providers.filter(x=>x!==p);db.posts=db.posts.filter(x=>x.pid!==p.id);db.stories=db.stories.filter(x=>x.pid!==p.id);db.threads=db.threads.filter(t=>t.pid!==p.id);db.users.forEach(x=>{x.favs=x.favs.filter(i=>i!==p.id);x.follows=x.follows.filter(i=>i!==p.id)})}
  else db.threads=db.threads.filter(t=>t.uid!==u.id);
- db.users=db.users.filter(x=>x!==u);db.session=null;save();go('home');return;
+ db.imports=db.imports.filter(x=>x.id!==u.importId);db.users=db.users.filter(x=>x!==u);db.session=null;save();go('home');return;
  }
- if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();applyCustom();criteria=blank();go('home');return}
+ if(confirmKind==='dropImport'&&role()==='admin'){db.imports=db.imports.filter(x=>x.id!==imp.drop);save();go('importer');return}
+ if(confirmKind==='rejectImport'&&claim){db.imports=db.imports.filter(x=>x.id!==claim);claim=null;save();go('home');return}
+ if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();imp=freshImp();claim=null;applyCustom();criteria=blank();go('home');return}
  go('home');
 }
 
@@ -1142,8 +1158,220 @@ function admin(){
  '<h2 style="margin-top:30px">Auswahllisten</h2><div class="stack" style="margin-top:14px">'+list('langs')+list('tags')+list('services')+'</div></div>';
 }
 
+/* ---------- Profile Importer ----------
+   Liest Pakete aus importer/ (Python). Entwürfe liegen in db.imports, nicht in db.providers,
+   und sind deshalb nirgends öffentlich, bis die Anbieterin sie bestätigt und bezahlt hat. */
+const freshImp=()=>({files:[],dup:true,img:true,busy:false,results:[],open:null});
+let imp=freshImp(),claim=null;
+class ImportError extends Error{constructor(list){super(list.join(' '));this.list=list}}
+const stop=(...list)=>{throw new ImportError(list)};
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const ZIP_MAX=100*1024*1024,UNZIP_MAX=200*1024*1024,FILE_MAX=25*1024*1024,JSON_MAX=1024*1024,IMG_COUNT=30;
+const ZIP_NAME=/^(?:(?:profile|consent|manifest)\.json|images\/(?:profile|image_\d{3})\.jpg)$/;
+
+async function inflate(data,limit){
+ const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let n=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>limit){reader.cancel().catch(()=>{});stop('Eine Datei im Paket ist zu groß.')}parts.push(value)}
+ const out=new Uint8Array(n);let at=0;for(const p of parts){out.set(p,at);at+=p.length}return out;
+}
+async function unzip(buf){
+ const broken='Die ZIP-Datei ist beschädigt oder verschlüsselt.',v=new DataView(buf),bytes=new Uint8Array(buf),files=new Map();
+ try{
+ let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)stop(broken);
+ const count=v.getUint16(e+10,true);let p=v.getUint32(e+16,true),total=0;
+ for(let i=0;i<count;i++){
+ if(v.getUint32(p,true)!==0x02014b50||v.getUint16(p+8,true)&1)stop(broken);
+ const how=v.getUint16(p+10,true),packed=v.getUint32(p+20,true),nameLen=v.getUint16(p+28,true),at=v.getUint32(p+42,true);
+ const name=new TextDecoder().decode(bytes.subarray(p+46,p+46+nameLen));
+ p+=46+nameLen+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+ if(name.endsWith('/'))continue;
+ if(!ZIP_NAME.test(name))stop('Unerwartete Datei im Paket: '+name+'.');
+ if(files.has(name))stop('Das Paket enthält eine Datei doppelt.');
+ const start=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),raw=bytes.subarray(start,start+packed),limit=name.endsWith('.json')?JSON_MAX:FILE_MAX;
+ if(v.getUint32(at,true)!==0x04034b50||raw.length!==packed||![0,8].includes(how))stop(broken);
+ const data=how?await inflate(raw,limit):raw;
+ total+=data.length;if(data.length>limit||total>UNZIP_MAX)stop('Das Paket ist entpackt zu groß.');
+ files.set(name,data);
+ }
+ }catch(x){if(x instanceof ImportError)throw x;stop(broken)}
+ return files;
+}
+async function sha(data){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function parseJson(text,name){let o;try{o=JSON.parse(text)}catch{}if(!o||typeof o!=='object')stop(name+' ist beschädigt oder unvollständig.');return o}
+
+function checkProfile(o){
+ if(!isObj(o))stop('Profildaten fehlen.');
+ const bad=[],int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,text=(x,max)=>typeof x==='string'&&!!x.trim()&&x.trim().length<=max;
+ const list=(k,title,allowed)=>{const l=o[k]??[];if(!Array.isArray(l)){bad.push(title+': ungültiger Wert.');return []}const no=l.filter(x=>!allowed.includes(x));if(no.length)bad.push(title+': unbekannter Wert '+no.join(', ')+'.');return [...new Set(l)]};
+ if(!text(o.name,24))bad.push('Name: fehlt oder ist länger als 24 Zeichen.');
+ if(Number.isInteger(o.age)&&o.age<18)bad.push('Alter: unter 18 Jahren, Import nicht möglich.');else if(!int(o.age,18,110))bad.push('Alter: fehlt oder ist ungültig.');
+ if(!districts.includes(o.area))bad.push('Bezirk: fehlt oder ist unbekannt.');
+ if(!text(o.bio,400))bad.push('Beschreibung: fehlt oder ist länger als 400 Zeichen.');
+ const langs=list('langs','Sprachen',languages),tags=list('tags','Interessen',words),svc=list('services','Leistungen',services),ero=list('ero','Erotics',eroAll);
+ if(!langs.length)bad.push('Sprachen: Angabe fehlt.');
+ if(tags.length>3)bad.push('Interessen: höchstens drei.');
+ const meeting=o.meeting??meetings[0];if(!meetings.includes(meeting))bad.push('Treffen: unbekannter Wert.');
+ const rates=isObj(o.rates)?o.rates:{};if(Object.keys(rates).some(k=>!slots.includes(k)||!int(rates[k],1,99999)))bad.push('Tarife: ungültiger Wert.');
+ const time=/^([01]\d|2[0-3]):[0-5]\d$/,hours=o.hours??days.map(()=>null);
+ if(!Array.isArray(hours)||hours.length!==7||!hours.every(h=>h===null||(Array.isArray(h)&&h.length===2&&h.every(t=>time.test(t)))))bad.push('Arbeitszeiten: ungültiger Wert.');
+ const b=isObj(o.body)?o.body:{};if((b.h!=null&&!int(b.h,140,210))||(b.w!=null&&!int(b.w,35,150))||(b.cup!=null&&!cups.includes(b.cup)))bad.push('Körpermaße: ungültiger Wert.');
+ if(bad.length)stop(...bad);
+ return {...blankProfile(o.name.trim()),age:o.age,area:o.area,bio:o.bio.trim(),langs,tags,services:svc,ero,meeting,rates:{...rates},hours,body:{h:b.h??null,w:b.w??null,cup:b.cup??null},verified:false,visible:false};
+}
+function checkConsent(c,name){
+ if(!isObj(c))stop('Einwilligung fehlt. Ohne dokumentierte Zustimmung der Anbieterin wird nichts übernommen.');
+ const bad=[],at=Date.parse(c.granted_at),need=(k,label)=>{if(typeof c[k]!=='string'||!c[k].trim())bad.push('Einwilligung: '+label+' fehlt.')};
+ need('source_platform','Herkunftsplattform');need('evidence_ref','Ablageort des Nachweises');need('text_version','Textfassung');
+ if(!['signed_form','email','online_form'].includes(c.method))bad.push('Einwilligung: Form fehlt oder ist unbekannt.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.contact_email||''))bad.push('Einwilligung: E-Mail fehlt oder ist ungültig.');
+ for(const [k,label] of [['confirms_adult','Bestätigung der Volljährigkeit'],['confirms_profile_data','Zustimmung zur Übernahme der Profildaten'],['confirms_image_rights','Bestätigung der Bildrechte'],['confirms_sensitive_data','ausdrückliche Zustimmung zu Angaben über das Sexualleben']])if(c[k]!==true)bad.push('Einwilligung unvollständig: '+label+' fehlt.');
+ if(c.revoked_at)bad.push('Die Einwilligung wurde widerrufen.');
+ if(!Number.isFinite(at))bad.push('Einwilligung: Datum fehlt oder ist ungültig.');
+ else if(at>Date.now()+5*MIN)bad.push('Das Datum der Einwilligung liegt in der Zukunft.');
+ else if(at<Date.now()-365*D)bad.push('Die Einwilligung ist älter als zwölf Monate, bitte neu einholen.');
+ if(String(c.provider_name||'').trim().toLowerCase()!==name.toLowerCase())bad.push('Die Einwilligung gehört zu einem anderen Namen als das Profil.');
+ if(bad.length)stop(...bad);
+ return {email:c.contact_email.toLowerCase(),platform:c.source_platform.trim(),at,method:c.method,evidence:c.evidence_ref.trim(),version:c.text_version.trim()};
+}
+function shrink(data,max){
+ return new Promise((ok,no)=>{
+ if(data[0]!==0xff||data[1]!==0xd8){no();return}
+ const fr=new FileReader(),img=new Image();fr.onerror=img.onerror=no;
+ img.onload=()=>{if(Math.min(img.width,img.height)<200||img.width*img.height>60e6){no();return}const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);okImg(url)?ok(url):no()};
+ fr.onload=()=>{img.src=fr.result};fr.readAsDataURL(new Blob([data],{type:'image/jpeg'}));
+ });
+}
+function csvRows(text){
+ const first=text.split('\n',1)[0],sep=[';',',','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0],rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+ if(quoted){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+='"';i++}else quoted=false}
+ else if(c==='"'&&!cell)quoted=true;else if(c===sep){row.push(cell);cell=''}
+ else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()));
+}
+/* CSV nur mit den Bookah-Feldnamen. Fremde Spalten ordnet das Python-Programm zu. */
+function csvRecords(text){
+ const rows=csvRows(text),head=(rows.shift()||[]).map(h=>h.trim());
+ const plain=['name','age','area','langs','bio','tags','services','ero','meeting','hours','h','w','cup','external_id'],foreign=head.filter(h=>!plain.includes(h)&&!slots.includes(h)&&!h.startsWith('consent_'));
+ if(foreign.length)stop('Unbekannte Spalten: '+foreign.join(', ')+'. Bitte die Datei zuerst mit dem Importprogramm in ein ZIP-Paket umwandeln.');
+ return rows.map(r=>{
+ const profile={rates:{},body:{}},consent={};let ext=null;
+ head.forEach((k,i)=>{const x=(r[i]||'').trim();if(!x)return;
+ if(k.startsWith('consent_')){const f=k.slice(8);consent[f]=f.startsWith('confirms_')?/^(ja|true|1)$/i.test(x):x}
+ else if(k==='external_id')ext=x;else if(slots.includes(k))profile.rates[k]=Number(x);else if(k==='age')profile.age=Number(x);
+ else if(k==='h'||k==='w')profile.body[k]=Number(x);else if(k==='cup')profile.body.cup=x;
+ else if(k==='hours')profile.hours=x.split('|').map(t=>t.trim()==='frei'?null:t.trim().split('-'));
+ else profile[k]=['langs','tags','services','ero'].includes(k)?x.split(',').map(t=>t.trim()).filter(Boolean):x});
+ return {profile,consent,external_id:ext};
+ });
+}
+async function readPackage(file){
+ if(file.size>ZIP_MAX)stop('Die Datei ist größer als 100 MB.');
+ const kind=file.name.toLowerCase().split('.').pop();
+ if(kind==='csv')return csvRecords((await file.text()).replace(/^\uFEFF/,''));
+ if(kind==='json'){
+ const o=parseJson((await file.text()).replace(/^\uFEFF/,''),'Die JSON-Datei'),l=Array.isArray(o)?o:Array.isArray(o.profiles)?o.profiles:[o];
+ if(!l.length||!l.every(r=>isObj(r)&&isObj(r.profile)))stop('Die JSON-Datei hat nicht den Bookah-Aufbau mit „profile“ und „consent“. Bitte zuerst mit dem Importprogramm in ein ZIP-Paket umwandeln.');
+ return l;
+ }
+ if(kind!=='zip')stop('Nur ZIP-, JSON- und CSV-Dateien.');
+ const files=await unzip(await file.arrayBuffer()),missing=['profile.json','consent.json','manifest.json'].filter(n=>!files.has(n));
+ if(missing.length)stop('Im Paket fehlt: '+missing.join(', ')+'.');
+ const [profile,consent,m]=['profile.json','consent.json','manifest.json'].map(n=>parseJson(new TextDecoder().decode(files.get(n)),n));
+ if(m.format!=='bookah-import'||m.version!==1||!Array.isArray(m.files)||!Array.isArray(m.images))stop('manifest.json: unbekanntes Format.');
+ const entries=[...m.files,...m.images],names=entries.map(e=>String(e?.path)).sort().join('|');
+ if(names!==[...files.keys()].filter(n=>n!=='manifest.json').sort().join('|'))stop('manifest.json passt nicht zum Inhalt des Pakets.');
+ if(m.images.length>IMG_COUNT)stop('Höchstens '+IMG_COUNT+' Bilder je Profil.');
+ for(const e of entries)if(await sha(files.get(e.path))!==e.sha256)stop('Nach dem Erstellen verändert: '+e.path+'.');
+ return [{profile,consent,external_id:m.external_id,package_id:m.package_id,notes:Array.isArray(m.notes)?m.notes.map(String):[],pictures:m.images.map(e=>({path:e.path,hash:String(e.source_sha256),data:files.get(e.path)}))}];
+}
+function duplicates(r,p,c){
+ const out=[],same=(a,b)=>a.name.toLowerCase()===b.name.toLowerCase()&&a.age===b.age&&a.area===b.area,pics=(r.pictures||[]).map(x=>x.hash);
+ for(const i of db.imports){
+ if(r.package_id&&i.packageId===r.package_id)out.push('Dieses Paket wurde schon importiert.');
+ else if(i.consent.email===c.email)out.push('Zu dieser E-Mail gibt es schon einen Import: '+i.name+'.');
+ else if(r.external_id&&i.externalId===r.external_id&&i.consent.platform.toLowerCase()===c.platform.toLowerCase())out.push('Dieses Profil von '+c.platform+' wurde schon importiert: '+i.name+'.');
+ else if(i.profile&&same(i.profile,p))out.push('Es gibt schon einen Entwurf mit gleichem Namen, Alter und Bezirk.');
+ else if(pics.some(h=>i.hashes.includes(h)))out.push('Mindestens ein Bild gehört schon zu einem anderen Import: '+i.name+'.');
+ }
+ if([...seed,...db.providers].some(x=>same(x,p)))out.push('Es gibt schon ein Profil mit gleichem Namen, Alter und Bezirk.');
+ return [...new Set(out)];
+}
+function newCode(){const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint8Array(10))].map(x=>abc[x%32]).join('');return c.slice(0,5)+'-'+c.slice(5)}
+async function importRecord(r){
+ const p=checkProfile(r.profile),c=checkConsent(r.consent,p.name),notes=[...(r.notes||[])],photos=[];
+ if(db.users.some(u=>u.email===c.email))stop('Zu dieser E-Mail gibt es schon ein Bookah-Konto.');
+ if(imp.dup){const d=duplicates(r,p,c);if(d.length)stop(...d)}
+ for(const x of r.pictures||[]){
+ const main=x.path==='images/profile.jpg';
+ try{photos.push({main,url:await shrink(x.data,main?640:900)})}
+ catch{if(imp.img)stop('Bild nicht verwendbar: '+x.path+'.');notes.push('Bild weggelassen: '+x.path+'.')}
+ }
+ const cover=photos.find(x=>x.main);p.photo=cover?cover.url:null;
+ const rec={id:uid('i'),status:'open',at:Date.now(),name:p.name,packageId:r.package_id||null,externalId:r.external_id||null,hashes:(r.pictures||[]).map(x=>x.hash),profile:p,photos:photos.filter(x=>!x.main).map(x=>x.url),consent:c,notes,code:newCode(),wish:''};
+ db.imports.unshift(rec);save();
+ if(warning){db.imports=db.imports.filter(x=>x!==rec);save();stop('Der Browserspeicher ist voll. Der Entwurf wurde nicht gespeichert.')}
+ return rec;
+}
+async function runImport(){
+ if(role()!=='admin'||imp.busy||!imp.files.length)return;
+ const run=imp;run.busy=true;run.results=[];refresh();
+ for(const f of run.files){
+ try{
+ const records=await readPackage(f);
+ for(const r of records){try{const x=await importRecord(r);run.results.push({ok:true,file:f.name,list:[x.name+' ist als unveröffentlichter Entwurf gespeichert.']})}
+ catch(e){run.results.push({ok:false,file:f.name+(records.length>1&&r.profile?.name?' · '+r.profile.name:''),list:e instanceof ImportError?e.list:['Unerwarteter Fehler beim Import.']})}}
+ }catch(e){run.results.push({ok:false,file:f.name,list:e instanceof ImportError?e.list:['Die Datei konnte nicht gelesen werden.']})}
+ }
+ run.busy=false;run.files=[];if(page==='importer')refresh();
+}
+function pickFiles(list){imp.files=[...list];imp.results=[];refresh()}
+const methodName={signed_form:'Unterschriebenes Formular',email:'E-Mail',online_form:'Online-Formular'};
+function draftView(i){
+ const p=i.profile;
+ return '<div class="duo columns '+(quiet()?'conceal':'')+'"><div class="stack">'+sample(p)+'</div><div class="stack"><p class="quote summary">'+safe(p.bio)+'</p>'+figures(p)+eroSection(p)+(p.tags.length?'<div class="row">'+p.tags.map(t=>'<span class="tag">'+safe(t)+'</span>').join('')+'</div>':'')+'</div></div>'+infoTab({...p,tags:[]})+
+ (i.photos.length&&!quiet()?'<h3>Weitere Bilder</h3><div class="grid">'+i.photos.map((u,n)=>'<span class="tile"><span class="art"><img alt="Bild '+(n+1)+'" src="'+(okImg(u)?u:'')+'"></span></span>').join('')+'</div>':'');
+}
+function importer(){
+ if(role()!=='admin')return gate('Nur für Administratoren','Melde dich mit dem Admin-Zugang an.');
+ const set=(k,title,text,fixed)=>'<div class="toggle"><div><h3>'+title+'</h3><p class="caption">'+text+'</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+(fixed||imp[k])+'" '+(fixed?'disabled':'data-act="impSet:'+k+'"')+' aria-label="'+title+'"></button></div>';
+ const state={open:'Wartet auf Bestätigung',wish:'Änderung gewünscht',confirmed:'Von der Anbieterin bestätigt'};
+ const row=i=>{const on=imp.open===i.id&&i.profile;return '<div class="adminRow">'+(i.profile?avatar(i.profile,44):'')+'<span class="t"><b>'+safe(i.name)+(i.profile?', '+i.profile.age:'')+'</b><small class="caption">'+state[i.status]+' · '+safe(i.consent.platform)+' · '+dateAT(i.at)+'</small></span><span class="acts2">'+(i.profile?btn('impOpen:'+i.id,on?'Schließen':'Ansehen','ghost','',on?'aria-expanded="true"':'aria-expanded="false"')+btn('impDrop:'+i.id,'','control','trash','aria-label="Entwurf von '+safe(i.name)+' löschen"'):'')+'</span></div>'+
+ (on?'<div class="stack impDetail">'+(i.wish?'<p class="notice">Gewünschte Änderung: '+safe(i.wish)+'</p>':'')+'<dl class="kv"><dt>Freigabe-Code</dt><dd><b class="impCode">'+i.code+'</b></dd><dt>E-Mail</dt><dd>'+safe(i.consent.email)+'</dd><dt>Einwilligung</dt><dd>'+dateAT(i.consent.at)+', '+methodName[i.consent.method]+'</dd><dt>Nachweis</dt><dd>'+safe(i.consent.evidence)+'</dd></dl><p class="caption">Gib den Code nur der Anbieterin selbst. Sie bestätigt das Profil abgemeldet unter „Anmelden“ → „Importiertes Profil bestätigen“.</p>'+(i.notes.length?'<div><h3>Hinweise aus dem Import</h3><ul class="impList">'+i.notes.map(n=>'<li>'+safe(n)+'</li>').join('')+'</ul></div>':'')+draftView(i)+'</div>':'')};
+ return '<div class="body section"><span class="over">Administration</span><h1 class="title">Profile Importer</h1><p class="caption" style="margin-bottom:18px">Übernimmt Profile, deren Anbieterin zugestimmt und ihre Daten selbst bereitgestellt hat. Prototyp: Bitte nur erfundene Testdaten verwenden, alles bleibt in diesem Browser.</p>'+
+ '<div class="duo columns"><div class="stack"><label class="drop cursor-interaction" id="drop">'+icon('upload')+'<b>Importpaket hier ablegen</b><span class="caption">ZIP · JSON · CSV</span><input type="file" id="impFile" multiple accept=".zip,.json,.csv" '+(imp.busy?'disabled':'')+'></label>'+
+ (imp.files.length?'<p role="status">'+(imp.busy?'Import läuft: ':'Ausgewählt: ')+imp.files.map(f=>safe(f.name)).join(', ')+'</p>':'')+
+ '<div>'+btn('impRun',imp.busy?'Import läuft …':'Import starten','primary','',imp.files.length&&!imp.busy?'':'disabled')+'</div>'+
+ (imp.results.length?'<div class="stack" role="status">'+imp.results.map(r=>'<div class="'+(r.ok?'ok':'notice')+'"><b>'+(r.ok?'Übernommen':'Nicht übernommen')+' · '+safe(r.file)+'</b>'+r.list.map(t=>'<br>'+safe(t)).join('')+'</div>').join('')+'</div>':'')+'</div>'+
+ '<section class="panel stack"><h2>Importeinstellungen</h2>'+set('dup','Dublettenprüfung','Lehnt Profile ab, die es schon gibt.')+set('img','Bilddateien validieren','Aus: Unbrauchbare Bilder werden weggelassen, statt das Paket abzulehnen.')+set('','Einwilligung überprüfen','Immer aktiv.',true)+set('','Als unveröffentlichten Entwurf speichern','Immer aktiv. Online geht ein Profil erst nach Bestätigung und Zahlung.',true)+'</section></div>'+
+ '<h2 style="margin-top:30px">Importierte Profile</h2>'+(db.imports.length?'<section class="panel adminList" style="margin-top:14px">'+db.imports.map(row).join('')+'</section>':'<p class="caption">Noch keine Importe.</p>')+'</div>';
+}
+function claimPage(){
+ if(me())return gate('Bitte zuerst abmelden','Ein importiertes Profil bestätigt nur die Anbieterin selbst, mit ihrem Freigabe-Code.','logout','Abmelden');
+ const i=claim&&db.imports.find(x=>x.id===claim&&x.profile);
+ if(!i)return '<div class="body auth stack">'+back('login','Zurück')+'<span class="over">Profilübernahme</span><h1 class="title" style="margin:0">Importiertes Profil bestätigen</h1><p class="caption">Du hast Bookah deine Profildaten zur Übernahme gegeben? Mit deinem Freigabe-Code prüfst du den Entwurf.</p><form id="claimForm" class="stack" autocomplete="off" novalidate><label class="smallField">E-Mail<input id="cMail" type="email" maxlength="254" required></label><label class="smallField">Freigabe-Code<input id="cCode" maxlength="11" required placeholder="XXXXX-XXXXX"></label><p class="err" id="cErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Entwurf ansehen</button></form></div>';
+ return '<div class="body section stack"><div><span class="over">Profilübernahme · unveröffentlichter Entwurf</span><h1 class="title">Hallo, '+safe(i.name)+'</h1><p class="caption">So wurde dein Profil von '+safe(i.consent.platform)+' übernommen. Niemand außer dir und der Administration sieht es.</p></div>'+draftView(i)+
+ '<div class="duo columns"><form id="approveForm" class="panel stack" autocomplete="off" novalidate><h2>Alles richtig?</h2><label class="check-line"><input type="checkbox" id="aOk"><span>Ich bin die gezeigte Person, mindestens 18 Jahre alt und habe die Rechte an allen Bildern. Die Angaben stimmen, und ich möchte dieses Profil auf Bookah.</span></label><label class="smallField">Passwort für dein Konto (mind. 8 Zeichen)<input id="aPass" type="password" minlength="8" maxlength="80"></label><p class="err" id="aErr" role="alert"></p><button type="submit" class="primary cursor-interaction">Profil bestätigen und Tarif wählen</button><p class="caption">Online geht es erst nach der Zahlung. Danach kannst du alles selbst bearbeiten.</p></form>'+
+ '<div class="stack"><form id="wishForm" class="panel stack" autocomplete="off" novalidate><h3>Etwas stimmt nicht?</h3><label class="smallField">Was sollen wir ändern?<textarea id="wText" maxlength="400" rows="3">'+safe(i.wish)+'</textarea></label>'+(i.wish?'<p class="caption" role="status">Dein Änderungswunsch ist gespeichert.</p>':'')+'<div><button type="submit" class="ghost cursor-interaction">Änderung anfordern</button></div></form><section class="panel stack"><h3>Doch nicht?</h3><p class="caption">Damit widerrufst du deine Einwilligung. Entwurf, Bilder und Kontaktdaten werden sofort gelöscht.</p><div>'+btn('ask:rejectImport','Ablehnen und löschen','ghost','trash')+'</div></section></div></div></div>';
+}
+async function approve(){
+ const i=db.imports.find(x=>x.id===claim),pass=find('aPass').value,err=find('aErr');
+ if(me()||!i?.profile)return;
+ if(!find('aOk').checked){err.textContent='Bitte bestätige die Angaben.';return}
+ if(pass.length<8){err.textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
+ if(db.users.some(u=>u.email===i.consent.email)){err.textContent='Zu deiner E-Mail gibt es schon ein Konto.';return}
+ const h=await hash(pass);if(!i.profile||me())return;
+ const u=newUser('provider',i.name,i.consent.email,h);
+ u.importId=i.id;u.draft={...i.profile,visible:true,verified:true};u.gallery=i.photos;
+ db.users.push(u);db.session=u.id;draft={...u.draft};
+ i.status='confirmed';i.confirmedAt=Date.now();i.profile=null;i.photos=[];i.code='';i.notes=[];i.wish='';
+ claim=null;save();go('checkout');
+}
+
 /* ---------- Steuerung ---------- */
-const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register,admin};
+const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register,admin,importer,claim:claimPage};
 function render(){
  if(page==='detail'&&(!person(chosen)||(!person(chosen).visible&&person(chosen).id!==mine()?.id)))page='home';
  if(page==='compare'&&match('saved').length<2)page='saved';
@@ -1234,19 +1462,25 @@ function action(a,el){
  case 'quiet':db.quiet=!db.quiet;save();refresh(a);return;
  case 'role':authRole=v;authMsg='';refresh();return;
  case 'method':method=['Karte','SEPA-Lastschrift','eps-Überweisung','Apple Pay / Google Pay'][n];stage.querySelectorAll('[data-act^="method:"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));return;
- case 'quick':if(!draft&&role()==='provider')draft=blankProfile(u.name);go('quick');return;
+ case 'quick':if(!draft&&role()==='provider')draft=savedDraft(u);go('quick');return;
  case 'checkout':plan=mine()?mine().verified:plan;go('checkout');return;
  case 'upgrade':{const p=mine();p.verified=true;save();flash='Verifizierung beantragt (simuliert). Ab der nächsten Abrechnung zahlst du 48,30 €.';refresh();flash='';return}
  case 'cancelSub':{const p=mine();p.paid.cancel=!p.paid.cancel;save();refresh(a);return}
  case 'pin':{if(role()!=='admin')return;toggle(db.pinned,n);save();refresh(a);return}
  case 'pinUp':case 'pinDown':{if(role()!=='admin')return;const p=db.pinned,i=p.indexOf(n),j=i+(k==='pinUp'?-1:1);if(i<0||j<0||j>=p.length)return;[p[i],p[j]]=[p[j],p[i]];save();refresh(a);return}
  case 'delItem':{if(role()!=='admin')return;const [lk,ix]=v.split(':'),arr=LISTS[lk][1],x=arr[Number(ix)];db.custom[lk]=db.custom[lk].filter(y=>y!==x);applyCustom();save();refresh();return}
+ case 'impSet':{if(role()!=='admin'||!['dup','img'].includes(v))return;imp[v]=!imp[v];refresh(a);return}
+ case 'impRun':runImport();return;
+ case 'impOpen':imp.open=imp.open===v?null:v;refresh(a);return;
+ case 'impDrop':if(role()!=='admin')return;imp.drop=v;confirmKind='dropImport';go('confirm');return;
+ case 'backClaim':go('claim');return;
+ case 'claim':claim=null;go('claim');return;
  case 'login':authMsg='';go('login');return;
  case 'register':authMsg='';go('register');return;
  case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'quick')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
  case 'plan':plan=v==='v';if(role()==='provider'&&mine())go('studio');else action('join-provider');return;
  case 'demo':{const {max,sofia}=ensureDemo();let adm=db.users.find(x=>x.demo==='admin');if(!adm){adm={...newUser('admin','Admin','admin@demo.bookah','-'),demo:'admin'};db.users.push(adm)}db.session=(v==='member'?max:v==='admin'?adm:sofia).id;save();signedIn();return}
- case 'logout':db.session=null;thread=null;draft=null;save();go('home');return;
+ case 'logout':imp=freshImp();claim=null;db.session=null;thread=null;draft=null;save();go('home');return;
  case 'ask':confirmKind=v;go('confirm');return;
  case 'confirm':doConfirm();return;
  case 'edit':if(role()!=='provider'){action('join-provider');return}if(!mine()){action('quick');return}draft=JSON.parse(JSON.stringify(mine()));go('edit');return;
@@ -1313,13 +1547,26 @@ stage.addEventListener('change',e=>{
  if(t.name==='role'){authRole=t.value;const keep=['rName','rMail'].map(id=>find(id).value);render();['rName','rMail'].forEach((id,i)=>find(id).value=keep[i]);stage.querySelector('input[name=role]:checked')?.focus();return}
  if(t.dataset.day){const i=t.dataset.day;stage.querySelector('[data-from="'+i+'"]').disabled=!t.checked;stage.querySelector('[data-to="'+i+'"]').disabled=!t.checked;remember();return}
  if((page==='edit'||page==='quick')&&['area','meeting'].includes(t.id)){remember();updatePreview();return}
+ if(t.id==='impFile'){if(t.files.length)pickFiles(t.files);return}
  if(t.id==='photoFile'){readImage(t.files[0],640,url=>{remember();draft.photo=url;refresh()},find('eErr'));return}
  if(t.id==='postFile'){compose.text=find('cText').value;readImage(t.files[0],compose.kind==='story'?1080:1080,url=>{compose.img=url;refresh()},find('cErr'));return}
  if(['district','lang','tag','sort','service'].includes(t.id)){criteria[t.id]=t.value;refresh()}
 });
+for(const type of ['dragover','dragleave','drop'])stage.addEventListener(type,e=>{
+ if(page!=='importer')return;e.preventDefault();
+ const d=find('drop'),on=!!e.target.closest?.('#drop');d?.classList.toggle('over',type==='dragover'&&on);
+ if(type==='drop'&&on&&!imp.busy&&e.dataTransfer.files.length)pickFiles(e.dataTransfer.files);
+});
 stage.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target;
  if(f.id==='browse'){criteria.q=find('searchBox').value.trim();filters=false;go('home','results',false);return}
+ if(f.id==='claimForm'){
+ const mail=find('cMail').value.trim().toLowerCase(),code=find('cCode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),i=db.imports.find(x=>x.profile&&x.consent.email===mail&&x.code.replace('-','')===code);
+ if(!i){find('cErr').textContent='E-Mail und Freigabe-Code passen nicht zusammen.';return}
+ claim=i.id;go('claim');return;
+ }
+ if(f.id==='approveForm'){await approve();return}
+ if(f.id==='wishForm'){const i=db.imports.find(x=>x.id===claim),t=find('wText').value.trim();if(i?.profile&&t){i.wish=t;i.status='wish';save();refresh()}return}
  if(f.id==='sendForm'){send(find('msgText').value);return}
  if(f.id==='enrol'){
  remember();const ok=cleanProfile(draft);
@@ -1331,12 +1578,12 @@ stage.addEventListener('submit',async e=>{
  if(f.id==='quickForm'){
  remember();const ok=cleanProfile(draft);
  if(!ok){find('eErr').textContent=!draft.name.trim()?'Bitte gib einen Anzeigenamen an.':!(Number(draft.age)>=18&&Number(draft.age)<=110)?'Bitte gib dein Alter an (ab 18).':'Bitte schreib ein, zwei Sätze über dich.';return}
- draft=ok;const u=me();u.draft={...ok,photo:null};save();go('checkout');return;
+ draft=ok;const u=me();u.draft={...ok,photo:u.importId?ok.photo:null};save();go('checkout');return;
  }
  if(f.id==='payForm'){
  const u=me(),now=Date.now(),paid={plan:plan?'v':'r',method,since:now,next:nextMonth(now),cancel:false};let p=mine();
  if(p){p.verified=plan;p.paid=paid;p.visible=true}
- else{p={...cleanProfile(draft),verified:plan,id:db.next++,owner:u.id,created:now,visible:true,fans:0,paid};db.providers.push(p);delete u.draft}
+ else{p={...cleanProfile(draft),verified:plan,id:db.next++,owner:u.id,created:now,visible:true,fans:0,paid};db.providers.push(p);(u.gallery||[]).forEach((img,i)=>db.posts.push({id:uid('x'),pid:p.id,motif:p.motif,img,text:'',ts:now-i*MIN,likes0:0}));delete u.gallery;delete u.draft}
  draft=null;save();flash='Zahlung erfolgreich (simuliert). Dein Profil ist jetzt online.'+(plan?' Die Verifizierung läuft, der Rabatt gilt sofort.':'');go('studio');flash='';return;
  }
  if(f.classList.contains('addRow')){

@@ -1,0 +1,2 @@
+Profil-ID;Künstlername;Geburtsdatum;PLZ;Sprachen;Über mich;Interessen;Tarif 1 Std;consent_provider_name;consent_contact_email;consent_source_platform;consent_granted_at;consent_method;consent_evidence_ref;consent_text_version;consent_confirms_adult;consent_confirms_profile_data;consent_confirms_image_rights;consent_confirms_sensitive_data
+demo-2;Testprofil Zwei;14.03.1990;1010;Deutsch, Englisch;Erfundenes Beispielprofil als CSV.;Musik, Theater;180;Testprofil Zwei;testprofil2@example.com;Beispielplattform;20.12.2026;email;Ordner Einwilligungen, Nr. 0002;2026-12;ja;ja;ja;ja

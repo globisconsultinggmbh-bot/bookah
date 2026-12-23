@@ -529,6 +529,13 @@
 #bookah-wien .impDetail{padding:16px 0 22px;border-bottom:1px solid #2a2028}
 #bookah-wien .impCode{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--rose)}
 #bookah-wien .impList{padding-left:20px;font-size:14px;color:var(--ash)}
+#bookah-wien .sig{display:block;width:100%;max-width:600px;aspect-ratio:3/1;background:#fffaf5;border-radius:12px}
+#bookah-wien canvas.sig{touch-action:none;cursor:crosshair}
+#bookah-wien .check-line.big{font-size:16px;color:var(--chalk);padding:8px 0}
+#bookah-wien .check-line.big input{width:24px;height:24px;margin-top:0}
+#bookah-wien .meetPics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:6px}
+#bookah-wien .meetPics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+#bookah-wien .meetPics figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
 </style><div id="bookah-stage"></div><noscript>Bitte aktiviere JavaScript für diese Vorschau.</noscript></div>
 <script>(function bookah(){
 'use strict';
@@ -705,7 +712,7 @@ function sample(p){return '<div class="profile sample"><div class="open">'+conte
 
 /* ---------- Kopf und Fuß ---------- */
 function nav(act,label,symbol,extra=''){
- const cur={detail:last,report:last,compare:'saved',thread:'messages',compose:'studio',edit:'studio',quick:'studio',checkout:'studio',invoice:'studio',receipt:'studio'}[page]||page;
+ const cur={detail:last,report:last,compare:'saved',thread:'messages',compose:'studio',edit:'studio',quick:'studio',checkout:'studio',invoice:'studio',receipt:'studio',meeting:'importer'}[page]||page;
  return btn(act,label+extra,'',symbol,cur===act?'aria-current="page"':'');
 }
 function top(){
@@ -896,7 +903,7 @@ function markRead(){
 function refreshKeep(){
  const typing=find('msgText'),val=typing?.value,focus=document.activeElement===typing;
  if(page==='messages')markRead();
- render();scrollMsgs();
+ keepMeet();render();scrollMsgs();drawSignature();
  if(val&&find('msgText'))find('msgText').value=val;
  if(focus)find('msgText')?.focus();
 }
@@ -1135,7 +1142,7 @@ function doConfirm(){
  }
  if(confirmKind==='dropImport'&&role()==='admin'){db.imports=db.imports.filter(x=>x.id!==imp.drop);save();go('importer');return}
  if(confirmKind==='rejectImport'&&claim){db.imports=db.imports.filter(x=>x.id!==claim);claim=null;save();go('home');return}
- if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();imp=freshImp();claim=null;applyCustom();criteria=blank();go('home');return}
+ if(confirmKind==='reset'){try{localStorage.removeItem(KEY)}catch{}db=blankDb();imp=freshImp();meet=freshMeet();claim=null;applyCustom();criteria=blank();go('home');return}
  go('home');
 }
 
@@ -1310,7 +1317,7 @@ async function importRecord(r){
  catch{if(imp.img)stop('Bild nicht verwendbar: '+x.path+'.');notes.push('Bild weggelassen: '+x.path+'.')}
  }
  const cover=photos.find(x=>x.main);p.photo=cover?cover.url:null;
- const rec={id:uid('i'),status:'open',at:Date.now(),name:p.name,packageId:r.package_id||null,externalId:r.external_id||null,hashes:(r.pictures||[]).map(x=>x.hash),profile:p,photos:photos.filter(x=>!x.main).map(x=>x.url),consent:c,notes,code:newCode(),wish:''};
+ const rec={id:uid('i'),status:'open',at:Date.now(),name:p.name,packageId:r.package_id||null,externalId:r.external_id||null,hashes:(r.pictures||[]).map(x=>x.hash),profile:p,photos:photos.filter(x=>!x.main).map(x=>x.url),consent:c,notes,code:newCode(),wish:'',meeting:r.meeting||null};
  db.imports.unshift(rec);save();
  if(warning){db.imports=db.imports.filter(x=>x!==rec);save();stop('Der Browserspeicher ist voll. Der Entwurf wurde nicht gespeichert.')}
  return rec;
@@ -1339,8 +1346,9 @@ function importer(){
  const set=(k,title,text,fixed)=>'<div class="toggle"><div><h3>'+title+'</h3><p class="caption">'+text+'</p></div><button type="button" class="cursor-interaction switch" role="switch" aria-checked="'+(fixed||imp[k])+'" '+(fixed?'disabled':'data-act="impSet:'+k+'"')+' aria-label="'+title+'"></button></div>';
  const state={open:'Wartet auf Bestätigung',wish:'Änderung gewünscht',confirmed:'Von der Anbieterin bestätigt'};
  const row=i=>{const on=imp.open===i.id&&i.profile;return '<div class="adminRow">'+(i.profile?avatar(i.profile,44):'')+'<span class="t"><b>'+safe(i.name)+(i.profile?', '+i.profile.age:'')+'</b><small class="caption">'+state[i.status]+' · '+safe(i.consent.platform)+' · '+dateAT(i.at)+'</small></span><span class="acts2">'+(i.profile?btn('impOpen:'+i.id,on?'Schließen':'Ansehen','ghost','',on?'aria-expanded="true"':'aria-expanded="false"')+btn('impDrop:'+i.id,'','control','trash','aria-label="Entwurf von '+safe(i.name)+' löschen"'):'')+'</span></div>'+
- (on?'<div class="stack impDetail">'+(i.wish?'<p class="notice">Gewünschte Änderung: '+safe(i.wish)+'</p>':'')+'<dl class="kv"><dt>Freigabe-Code</dt><dd><b class="impCode">'+i.code+'</b></dd><dt>E-Mail</dt><dd>'+safe(i.consent.email)+'</dd><dt>Einwilligung</dt><dd>'+dateAT(i.consent.at)+', '+methodName[i.consent.method]+'</dd><dt>Nachweis</dt><dd>'+safe(i.consent.evidence)+'</dd></dl><p class="caption">Gib den Code nur der Anbieterin selbst. Sie bestätigt das Profil abgemeldet unter „Anmelden“ → „Importiertes Profil bestätigen“.</p>'+(i.notes.length?'<div><h3>Hinweise aus dem Import</h3><ul class="impList">'+i.notes.map(n=>'<li>'+safe(n)+'</li>').join('')+'</ul></div>':'')+draftView(i)+'</div>':'')};
+ (on?'<div class="stack impDetail">'+(i.wish?'<p class="notice">Gewünschte Änderung: '+safe(i.wish)+'</p>':'')+'<dl class="kv"><dt>Freigabe-Code</dt><dd><b class="impCode">'+i.code+'</b></dd><dt>E-Mail</dt><dd>'+safe(i.consent.email)+'</dd><dt>Einwilligung</dt><dd>'+dateAT(i.consent.at)+', '+methodName[i.consent.method]+'</dd><dt>Nachweis</dt><dd>'+safe(i.consent.evidence)+'</dd>'+(i.meeting?'<dt>Persönlich geprüft</dt><dd>'+safe(i.meeting.by)+', '+dateAT(i.meeting.at)+'</dd>':'')+'</dl>'+(i.meeting&&okImg(i.meeting.signature)?'<img class="sig" alt="Unterschrift" src="'+i.meeting.signature+'">':'')+'<p class="caption">Gib den Code nur der Anbieterin selbst. Sie bestätigt das Profil abgemeldet unter „Anmelden“ → „Importiertes Profil bestätigen“.</p>'+(i.notes.length?'<div><h3>Hinweise aus dem Import</h3><ul class="impList">'+i.notes.map(n=>'<li>'+safe(n)+'</li>').join('')+'</ul></div>':'')+draftView(i)+'</div>':'')};
  return '<div class="body section"><span class="over">Administration</span><h1 class="title">Profile Importer</h1><p class="caption" style="margin-bottom:18px">Übernimmt Profile, deren Anbieterin zugestimmt und ihre Daten selbst bereitgestellt hat. Prototyp: Bitte nur erfundene Testdaten verwenden, alles bleibt in diesem Browser.</p>'+
+ '<section class="banner"><div><h2>Persönlicher Termin</h2><p>Gemeinsam prüfen, unterschreiben, Profiltext und Fotos übernehmen, freigeben.</p></div>'+btn('meetStart',meet.check?'Termin fortsetzen':'Termin starten','primary')+'</section>'+
  '<div class="duo columns"><div class="stack"><label class="drop cursor-interaction" id="drop">'+icon('upload')+'<b>Importpaket hier ablegen</b><span class="caption">ZIP · JSON · CSV</span><input type="file" id="impFile" multiple accept=".zip,.json,.csv" '+(imp.busy?'disabled':'')+'></label>'+
  (imp.files.length?'<p role="status">'+(imp.busy?'Import läuft: ':'Ausgewählt: ')+imp.files.map(f=>safe(f.name)).join(', ')+'</p>':'')+
  '<div>'+btn('impRun',imp.busy?'Import läuft …':'Import starten','primary','',imp.files.length&&!imp.busy?'':'disabled')+'</div>'+
@@ -1363,6 +1371,10 @@ async function approve(){
  if(pass.length<8){err.textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
  if(db.users.some(u=>u.email===i.consent.email)){err.textContent='Zu deiner E-Mail gibt es schon ein Konto.';return}
  const h=await hash(pass);if(!i.profile||me())return;
+ release(i,h);
+}
+/* Legt das Konto der Anbieterin an und meldet sie an. Veröffentlicht wird erst nach der Zahlung. */
+function release(i,h){
  const u=newUser('provider',i.name,i.consent.email,h);
  u.importId=i.id;u.draft={...i.profile,visible:true,verified:true};u.gallery=i.photos;
  db.users.push(u);db.session=u.id;draft={...u.draft};
@@ -1370,8 +1382,198 @@ async function approve(){
  claim=null;save();go('checkout');
 }
 
+/* ---------- Persönlicher Termin ----------
+   Geführter Ablauf am Gerät: Prüfung, Einwilligung mit Unterschrift, Profiltext und Fotos, Freigabe.
+   Bis zum Speichern liegt alles nur im Arbeitsspeicher (meet) und ist nach dem Neuladen weg. */
+const CHECKS=[['identity','Identität mit amtlichem Lichtbildausweis geprüft'],['adult','Volljährigkeit am Ausweis geprüft'],['profile','Das bisherige Profil gemeinsam geöffnet, es gehört ihr'],['voluntary','Unter vier Augen gesprochen, sie inseriert freiwillig']];
+const CONSENTS=[['confirms_adult','Ich bin mindestens 18 Jahre alt.'],['confirms_profile_data','Bookah darf die Angaben aus meinem bisherigen Profil für mein Bookah-Profil übernehmen.'],['confirms_image_rights','Die Bilder zeigen mich, und ich habe die Rechte, sie auf Bookah zu verwenden.'],['confirms_sensitive_data','Ich stimme ausdrücklich zu, dass Bookah dabei Angaben zu meinem Sexualleben verarbeitet.']];
+const MEET_TEXT='2026-12-termin',MEET_PHOTOS=12;
+const freshMeet=()=>({step:1,by:'',platform:'',check:null,name:'',email:'',signed:null,sig:'',ink:0,text:'',raw:null,notes:[],photos:[],busy:false});
+let meet=freshMeet();
+
+/* Feldzuordnung: dieselben Bezeichnungen wie in importer/bookah_importer/mapping.py */
+const TEXT_FIELDS={name:'name anzeigename kuenstlername alias nickname pseudonym',age:'age alter',area:'area bezirk district plz postleitzahl stadtteil',langs:'langs languages sprachen language sprache',bio:'bio beschreibung description about aboutme uebermich text profiltext',tags:'tags interessen interests hobbies',services:'services leistungen service angebot',ero:'ero erotics erotik',meeting:'meeting treffen incalloutcall besuchsart',hours:'hours arbeitszeiten oeffnungszeiten openinghours workinghours',h:'h height groesse koerpergroesse',w:'w weight gewicht',cup:'cup koerbchen koerbchengroesse bh cupsize',
+ r0:'30min 30minuten halbestunde tarif30min preis30min',r1:'1std 1stunde 1h 60min 60minuten tarif1std preis1std',r2:'2std 2stunden 2h 120min tarif2std preis2std',r3:'abend evening tarifabend preisabend',r4:'nacht night overnight tarifnacht preisnacht'};
+const TEXT_VALUES={langs:'german=Deutsch de=Deutsch english=Englisch en=Englisch french=Französisch fr=Französisch italian=Italienisch it=Italienisch romanian=Rumänisch ro=Rumänisch russian=Russisch ru=Russisch spanish=Spanisch es=Spanisch ukrainian=Ukrainisch uk=Ukrainisch hungarian=Ungarisch hu=Ungarisch',
+ services:'dinner=Dinner-Begleitung dinnerbegleitung=Dinner-Begleitung hotel=Hotelbesuch outcall=Hausbesuch incall=Empfang overnight=Übernachtung travel=Reisebegleitung weekend=Wochenende couples=Paare_willkommen paare=Paare_willkommen',tags:'',ero:''};
+const MEETING_VALUES={incall:0,empfang:0,outcall:1,hausbesuch:1,hausundhotelbesuch:1,both:2,beides:2,incalloutcall:2,empfangundhausbesuch:2};
+const textKey=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const fieldByName=Object.fromEntries(Object.entries(TEXT_FIELDS).flatMap(([f,l])=>l.split(' ').map(a=>[a,f])));
+const fieldLabel=t=>[t,t.replace(/[\s_]*(?:\(|in\s+)?(?:cm|kg|eur|€)\)?\s*$/i,'')].map(x=>fieldByName[textKey(x)]).find(Boolean)||null;
+const CONTACT=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/|www\.|(?:\+|\b00)\d[\d\s/().-]{6,}|\b0\d{2,4}[\s/.-]?\d[\d\s/.-]{4,}|\b(?:whatsapp|telegram|telefon|handy|instagram|e-?mail)\b/i;
+const DAYNAME='(?:mo|di|mi|do|fr|sa|so)(?:ntag|enstag|ttwoch|nnerstag|eitag|mstag|nntag)?';
+const HOURLINE=new RegExp('^'+DAYNAME+'\\.?(?:\\s*(?:-|–|bis)\\s*'+DAYNAME+'\\.?)?\\s*:?\\s+(?:\\d.*|frei|geschlossen)$','i');
+const RATELINE=/^(30\s*min(?:uten)?|1\s*(?:std|stunde|h)|2\s*(?:std|stunden|h)|abend|nacht)\.?\s*[:=–-]?\s*((?:€|eur)?\s*\d[\d.,]*\s*(?:€|eur|euro)?)$/i;
+const BARELINE=/^(alter|größe|groesse|körpergröße|gewicht|bh|körbchengröße|körbchen)\s+(\d.*|[a-g])$/i;
+const NAMELINE=/^(\p{L}[^\d,(|]{0,23}?)\s*[,(|]\s*(\d{2})\s*(?:jahre)?\s*\)?$/iu;
+const PLACELINE=/^(?:1\d{2}0(?:\s+wien)?|wien\s+1\d{2}0|\d{1,2}\.\s*bezirk)$/i;
+function textFields(text){
+ const got={},notes=[],lists=['langs','tags','services','ero'],add=(k,v)=>(got[k]=got[k]||[]).push(v);let free=[],contact=false,open=null,m;
+ text.split(/\r?\n/).map(l=>l.trim().replace(/\s+/g,' ')).filter(Boolean).forEach((line,n)=>{
+ if(CONTACT.test(line)){contact=true;open=null;return}
+ const at=line.indexOf(':'),head=at<0?line:line.slice(0,at),rest=at<0?'':line.slice(at+1).replace(/^[\s:]+/,''),label=fieldLabel(head);
+ if(label){open=label;if(rest){add(label,rest);if(label!=='bio')open=null}}
+ else if(HOURLINE.test(line))add('hours',line);
+ else if(m=line.match(RATELINE)){add(fieldByName[textKey(m[1])],m[2]);open=null}
+ else if(m=line.match(BARELINE)){add(fieldLabel(m[1]),m[2]);open=null}
+ else if(open){add(open,line);if(open!=='bio'&&open!=='hours'&&!lists.includes(open))open=null}
+ else if(n<3&&!got.name&&(m=line.match(NAMELINE))){got.name=[m[1]];got.age=[m[2]]}
+ else if(!got.area&&PLACELINE.test(line))got.area=[line];
+ else free.push(line);
+ });
+ if(!got.bio){const long=free.filter(x=>x.length>=40);if(long.length){got.bio=long;free=free.filter(x=>x.length<40);notes.push('Beschreibung aus dem freien Text gebildet, bitte prüfen.')}}
+ if(contact)notes.push('Zeilen mit Kontaktdaten weggelassen. Kontakt läuft über Bookah-Nachrichten.');
+ if(free.length)notes.push('Nicht zugeordnete Zeilen: '+free.join(' | '));
+ const raw={};
+ for(const k in got)raw[k]=lists.includes(k)?got[k].join(', '):k==='bio'?got[k].join('\n'):k==='hours'?got[k].join('; '):got[k][0];
+ return {raw,notes};
+}
+function textNumber(v){
+ const m=String(v).trim().match(/^(?:€|eur|ab)?\s*(\d[\d.,]*)\s*(?:cm|m|kg|€|eur|euro|jahre)?$/i);if(!m)return null;
+ let n=m[1].replace(/[.,]+$/,'');
+ if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(n))n=n.replace(/\./g,'');else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(n))n=n.replace(/,/g,'');
+ n=Number(n.replace(',','.'));return Number.isFinite(n)?n:null;
+}
+function textDistrict(v){
+ const t=String(v),m=t.match(/\b1(\d{2})0\b/)||t.match(/^\s*(\d{1,2})\.?(?:\s*bezirk)?\s*$/i);
+ if(m)return districts[Number(m[1])-1]||null;
+ const k=textKey(t.replace(/\bwien\b|\d+\.|\bbezirk\b/gi,''));return districts.find(d=>textKey(d.slice(5))===k)||null;
+}
+function textHours(v,notes){
+ const out=days.map(()=>null),day=t=>{const k=textKey(t);let i=days.findIndex(d=>textKey(d)===k);if(i<0)i=days.findIndex(d=>textKey(d).slice(0,2)===k);return i};
+ const time=t=>{const m=t.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr|h)?$/i);return m&&m[1]<=24&&(m[2]||0)<60?String(m[1]%24).padStart(2,'0')+':'+(m[2]||'00'):null};
+ for(const part of String(v).split(/[;,|\n]/).map(x=>x.trim()).filter(Boolean)){
+ const m=part.match(/^([a-z]+)\.?(?:\s*(?:-|–|bis)\s*([a-z]+)\.?)?:?\s+(.+)$/i),a=m?day(m[1]):-1,b=m?day(m[2]||m[1]):-1;
+ const span=m&&/^(frei|geschlossen)$/i.test(m[3])?null:m?m[3].split(/\s*(?:-|–|bis)\s*/).map(time):[];
+ if(a<0||b<0||(span&&(span.length!==2||span.includes(null)))){notes.push('Arbeitszeiten: „'+part+'“ nicht lesbar.');continue}
+ for(let i=0;i<=(b-a+7)%7;i++)out[(a+i)%7]=span;
+ }
+ return out;
+}
+/* Macht aus den Textfeldern ein Profil. Unklares wird weggelassen und gemeldet, nie geraten. */
+function textProfile(raw){
+ const notes=[],o={name:(raw.name||'').trim(),bio:(raw.bio||'').trim(),rates:{},body:{}};
+ const pick=(k,title,allowed)=>{const map=Object.fromEntries([...allowed.map(a=>[textKey(a),a]),...TEXT_VALUES[k].split(' ').filter(Boolean).map(x=>{const [a,b]=x.split('=');return [a,b.replace('_',' ')]})]),no=[],out=[];
+ (raw[k]||'').split(/[;,|\n]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const hit=Object.hasOwn(map,textKey(x))?map[textKey(x)]:null;if(!hit)no.push(x);else if(!out.includes(hit))out.push(hit)});
+ if(no.length)notes.push(title+': nicht in der Auswahlliste, weggelassen: '+no.join(', ')+'.');return out};
+ if(raw.age)o.age=textNumber(raw.age);
+ o.area=textDistrict(raw.area||'')||undefined;
+ o.langs=pick('langs','Sprachen',languages);o.tags=pick('tags','Interessen',words);o.services=pick('services','Leistungen',services);o.ero=pick('ero','Erotics',eroAll);
+ if(o.tags.length>3){notes.push('Interessen: nur die ersten drei übernommen.');o.tags=o.tags.slice(0,3)}
+ const mt=raw.meeting?MEETING_VALUES[textKey(raw.meeting)]:0;if(mt===undefined)notes.push('Treffen: „'+raw.meeting+'“ unbekannt, „'+meetings[0]+'“ gesetzt.');o.meeting=meetings[mt||0];
+ slots.forEach((s,i)=>{const v=raw['r'+i];if(!v)return;const n=textNumber(v);if(Number.isInteger(n)&&n>0&&n<=99999)o.rates[s]=n;else notes.push('Tarif '+s+': „'+v+'“ nicht lesbar, weggelassen.')});
+ o.hours=textHours(raw.hours||'',notes);
+ for(const [k,title,a,b] of [['h','Größe',140,210],['w','Gewicht',35,150]])if(raw[k]){let n=textNumber(raw[k]);if(k==='h'&&n&&n<3)n*=100;n=n&&Math.round(n);if(n>=a&&n<=b)o.body[k]=n;else notes.push(title+': „'+raw[k]+'“ nicht plausibel, weggelassen.')}
+ if(raw.cup){const c=raw.cup.trim().match(/^(?:\d{2,3})?\s*([a-g])$/i);if(c)o.body.cup=c[1].toUpperCase();else notes.push('Körbchengröße: „'+raw.cup+'“ unbekannt, weggelassen.')}
+ return {profile:o,notes};
+}
+
+const meetSteps=n=>'<ol class="steps" aria-label="Schritt '+n+' von 4">'+['Prüfung','Zustimmung','Profil','Freigabe'].map((t,i)=>'<li class="'+(i+1<n?'done':i+1===n?'now':'')+'" '+(i+1===n?'aria-current="step"':'')+'><b>'+(i+1<n?'✓':i+1)+'</b>'+t+'</li>').join('')+'</ol>';
+function meetingPage(){
+ if(role()!=='admin')return gate('Nur für Administratoren','Melde dich mit dem Admin-Zugang an.');
+ const m=meet,box=(k,t,on)=>'<label class="check-line big"><input type="checkbox" data-check="'+k+'" '+(on?'checked':'')+'><span>'+t+'</span></label>',err='<p class="err" id="mErr" role="alert"></p>';
+ const head=(over,title,text)=>'<div class="body section">'+(m.step===1?back('importer','Zum Importer'):back('meetBack','Zurück'))+meetSteps(m.step)+'<span class="over">'+over+'</span><h1 class="title" style="margin:0 0 6px">'+title+'</h1><p class="caption" style="margin-bottom:18px">'+text+'</p>';
+ if(m.step===1)return head('Schritt 1 · Bookah-Team','Persönliche Prüfung','Hier steht nur, dass geprüft wurde. Bitte keine Ausweisnummern eintragen und keinen Ausweis fotografieren.')+
+ '<form id="meetCheck" class="panel stack" autocomplete="off" novalidate>'+CHECKS.map(([k,t])=>box(k,t,m.check)).join('')+'<div class="form-grid"><label class="smallField">Geprüft von<input id="mBy" maxlength="60" value="'+safe(m.by)+'"></label><label class="smallField">Bisherige Plattform<input id="mPlat" maxlength="60" value="'+safe(m.platform)+'"></label></div>'+err+'<button type="submit" class="primary cursor-interaction">Weiter zur Zustimmung</button></form></div>';
+ if(m.step===2)return head('Schritt 2 · Bitte an die Anbieterin übergeben','Deine Zustimmung','Dein Profil geht erst online, wenn du es am Ende freigibst. Du kannst deine Zustimmung jederzeit widerrufen.')+
+ '<form id="meetConsent" class="panel stack" autocomplete="off" novalidate><div class="form-grid"><label class="smallField">Anzeigename<input id="mName" maxlength="24" value="'+safe(m.name)+'"></label><label class="smallField">E-Mail für dein Konto<input id="mMail" type="email" maxlength="254" value="'+safe(m.email)+'"></label></div>'+CONSENTS.map(([k,t])=>box(k,t,m.signed)).join('')+
+ '<div class="stack compact"><div class="split"><h3 id="sigHead">Unterschrift</h3>'+btn('meetClear','Löschen','link')+'</div><canvas id="sig" class="sig" width="900" height="300" role="img" aria-labelledby="sigHead"></canvas><p class="caption">Mit dem Finger oder Stift unterschreiben.</p></div>'+err+'<button type="submit" class="primary cursor-interaction">Zustimmen und unterschreiben</button></form></div>';
+ if(m.step===3){
+ const r=m.raw,f=(k,t,extra='')=>'<label class="smallField">'+t+'<input data-raw="'+k+'" maxlength="600" value="'+safe(r[k]||'')+'" '+extra+'></label>';
+ return head('Schritt 3 · Bookah-Team','Profil übernehmen','Text aus dem bisherigen Profil einfügen, die Felder füllen sich von selbst.')+'<div class="stack"><form id="meetText" class="panel stack" autocomplete="off" novalidate><label class="smallField">Profiltext<textarea id="mText" rows="'+(r?4:9)+'" maxlength="20000">'+safe(m.text)+'</textarea></label><div><button type="submit" class="'+(r?'ghost':'primary')+' cursor-interaction">'+(r?'Felder neu zuordnen':'Felder zuordnen')+'</button></div>'+(r?'':err)+'</form>'+
+ (r?(m.notes.length?'<div class="notice" role="status"><b>Bitte ansehen</b><ul class="impList">'+m.notes.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul></div>':'')+
+ '<form id="meetFields" class="panel stack" autocomplete="off" novalidate><h2>Zugeordnete Felder</h2><div class="form-grid">'+f('name','Anzeigename (wie unterschrieben)','readonly')+f('age','Alter','inputmode="numeric"')+select('mArea','Bezirk',districts,textDistrict(r.area||''),'Bitte wählen')+select('mMeet','Treffen',meetings,meetings[MEETING_VALUES[textKey(r.meeting||'')]||0])+'</div><label class="smallField">Über mich (höchstens 400 Zeichen)<textarea data-raw="bio" rows="4" maxlength="4000">'+safe(r.bio||'')+'</textarea></label><div class="form-grid">'+f('langs','Sprachen')+f('tags','Interessen (höchstens drei)')+f('services','Leistungen')+f('ero','Erotics')+f('h','Größe in cm')+f('w','Gewicht in kg')+f('cup','Körbchengröße')+f('hours','Arbeitszeiten','placeholder="Mo-Fr 18:00-23:00; Sa 20:00-02:00"')+slots.map((s,i)=>f('r'+i,'Tarif '+s+' in €')).join('')+'</div>'+
+ '<div class="stack compact"><div class="split"><h3>Ihre Fotos</h3><span class="caption">'+m.photos.length+' von höchstens '+MEET_PHOTOS+'</span></div><div><label class="fileBtn cursor-interaction">'+icon('image')+'Fotos hochladen<input type="file" id="meetPhotos" multiple accept="image/jpeg,image/png,image/webp"></label></div>'+(m.photos.length?'<div class="meetPics">'+m.photos.map((x,i)=>'<figure>'+(quiet()?'<span class="tag">Foto '+(i+1)+'</span>':'<img alt="Foto '+(i+1)+'" src="'+(okImg(x.url)?x.url:'')+'">')+'<figcaption>'+(i?btn('meetMain:'+i,'Als Profilbild','link'):'<span class="pill new">Profilbild</span>')+btn('meetDel:'+i,'','control','trash','aria-label="Foto '+(i+1)+' entfernen"')+'</figcaption></figure>').join('')+'</div>':'')+'<p class="err" id="mPhotoErr" role="alert"></p></div>'+err+'<button type="submit" class="primary cursor-interaction">Weiter zur Vorschau</button></form>':'')+'</div></div>';
+ }
+ return head('Schritt 4 · Bitte an die Anbieterin übergeben','Passt alles, '+safe(m.name)+'?','So sieht dein Profil auf Bookah aus. Noch ist es nicht öffentlich.')+draftView({profile:{...m.profile,photo:m.photos[0]?.url||null},photos:m.photos.slice(1).map(x=>x.url)})+
+ (m.notes.length?'<div class="notice" style="margin-top:18px"><b>Nicht übernommen oder geändert</b><ul class="impList">'+m.notes.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul></div>':'')+
+ '<form id="meetRelease" class="panel stack" autocomplete="off" novalidate style="margin-top:22px"><h2>Freigeben</h2><label class="check-line big"><input type="checkbox" id="mOk"><span>Die Angaben und Bilder stimmen, und ich möchte dieses Profil auf Bookah.</span></label><label class="smallField">Passwort für dein Konto (mind. 8 Zeichen)<input id="mPass" type="password" maxlength="80" autocomplete="new-password"></label>'+err+'<div class="row"><button type="submit" class="primary cursor-interaction">Freigeben und Tarif wählen</button>'+btn('meetLater','Später freigeben','ghost')+'</div><p class="caption">Online geht das Profil erst nach der Zahlung. „Später freigeben“ speichert einen Entwurf mit Freigabe-Code.</p></form></div>';
+}
+function drawSignature(){
+ const c=find('sig');if(!c||!meet.sig)return;
+ const i=new Image();i.onload=()=>c.getContext('2d').drawImage(i,0,0);i.src=meet.sig;
+}
+function keepMeet(){
+ if(page!=='meeting')return;
+ const val=id=>find(id)?.value.trim();
+ if(find('mBy')){meet.by=val('mBy');meet.platform=val('mPlat')}
+ if(find('mName')){meet.name=val('mName').replace(/\s+/g,' ');meet.email=val('mMail').toLowerCase()}
+ if(find('mText'))meet.text=find('mText').value;
+ if(meet.raw&&find('meetFields')){stage.querySelectorAll('[data-raw]').forEach(el=>{meet.raw[el.dataset.raw]=el.value});meet.raw.area=find('mArea').value;meet.raw.meeting=find('mMeet').value}
+}
+function meetGo(n){meet.step=n;go('meeting','',false)}
+const allChecked=()=>[...stage.querySelectorAll('[data-check]')].every(x=>x.checked);
+function submitMeet(id){
+ keepMeet();const m=meet,fail=t=>{find('mErr').textContent=t};
+ if(id==='meetCheck'){
+ if(!allChecked())return fail('Ohne alle vier Prüfungen geht es nicht weiter.');
+ if(!m.by||!m.platform)return fail('Bitte eintragen, wer geprüft hat und von welcher Plattform das Profil kommt.');
+ m.check={by:m.by,at:m.check?.at||Date.now()};return meetGo(2);
+ }
+ if(!m.check)return meetGo(1);
+ if(id==='meetConsent'){
+ if(!m.name)return fail('Bitte den Anzeigenamen eintragen.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email))return fail('Bitte eine gültige E-Mail-Adresse eintragen.');
+ if(db.users.some(u=>u.email===m.email))return fail('Zu dieser E-Mail gibt es schon ein Bookah-Konto.');
+ if(!allChecked())return fail('Ohne alle vier Zustimmungen geht es nicht weiter.');
+ if(m.ink<120)return fail('Bitte im Feld unterschreiben.');
+ if(m.signed&&(m.signed.name!==m.name||m.signed.email!==m.email)){action('meetClear');return fail('Name oder E-Mail wurde geändert. Bitte noch einmal unterschreiben.')}
+ m.signed={at:m.signed?.at||Date.now(),name:m.name,email:m.email};if(m.raw)m.raw.name=m.name;return meetGo(3);
+ }
+ if(!m.signed||!m.sig)return meetGo(2);
+ if(id==='meetText'){
+ if(!m.text.trim())return fail('Bitte den Profiltext einfügen.');
+ const {raw,notes}=textFields(m.text),r=textProfile({...raw,name:m.name});
+ if(raw.name&&raw.name.toLowerCase()!==m.name.toLowerCase())notes.unshift('Im Text steht der Name „'+raw.name+'“. Es gilt der unterschriebene Anzeigename.');
+ m.raw={...raw,name:m.name};m.notes=[...notes,...r.notes];return refresh();
+ }
+ if(id==='meetFields'){
+ const r=textProfile(m.raw);
+ if(CONTACT.test(m.raw.bio||''))return fail('Bitte Kontaktdaten aus „Über mich“ entfernen.');
+ try{m.profile=checkProfile(r.profile)}catch(e){if(e instanceof ImportError)return fail(e.list.join(' '));throw e}
+ m.notes=r.notes;return meetGo(4);
+ }
+}
+async function saveMeet(){
+ const m=meet;if(role()!=='admin'||!m.check||!m.signed||!m.sig||!m.profile)stop('Prüfung und Zustimmung fehlen.');
+ const p=m.profile;
+ return importRecord({profile:{name:p.name,age:p.age,area:p.area,bio:p.bio,langs:p.langs,tags:p.tags,services:p.services,ero:p.ero,meeting:p.meeting,rates:p.rates,hours:p.hours,body:p.body},
+ consent:{provider_name:m.signed.name,contact_email:m.signed.email,source_platform:m.platform,granted_at:new Date(m.signed.at).toISOString(),method:'signed_form',evidence_ref:'Unterschrift am Gerät beim persönlichen Termin',text_version:MEET_TEXT,...Object.fromEntries(CONSENTS.map(([k])=>[k,true]))},
+ pictures:m.photos.map((x,i)=>({path:i?'images/image_'+String(i).padStart(3,'0')+'.jpg':'images/profile.jpg',hash:x.hash,data:Uint8Array.from(atob(x.url.split(',')[1]),c=>c.charCodeAt(0))})),
+ notes:m.notes,meeting:{by:m.check.by,at:m.check.at,signature:m.sig}});
+}
+async function finishMeet(later){
+ const err=find('mErr'),pass=find('mPass').value;if(meet.busy)return;
+ if(!later&&!find('mOk').checked){err.textContent='Bitte bestätige die Angaben.';return}
+ if(!later&&pass.length<8){err.textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
+ meet.busy=true;
+ try{
+ const h=later?null:await hash(pass),rec=await saveMeet();
+ if(later){meet=freshMeet();imp.open=rec.id;go('importer');return}
+ meet=freshMeet();imp=freshImp();release(rec,h);
+ }catch(e){meet.busy=false;err.textContent=e instanceof ImportError?e.list.join(' '):'Das Profil konnte nicht gespeichert werden.'}
+}
+async function addMeetPhotos(files){
+ keepMeet();const m=meet,bad=[];
+ for(const file of files){
+ if(m.photos.length>=MEET_PHOTOS){bad.push('Mehr als '+MEET_PHOTOS+' Fotos sind nicht möglich.');break}
+ const slot={textContent:''},h=await sha(await file.arrayBuffer());
+ if(m.photos.some(x=>x.hash===h))continue;
+ const url=await new Promise(ok=>readImage(file,900,ok,{set textContent(t){slot.textContent=t;ok(null)}}));
+ if(url)m.photos.push({url,hash:h});else bad.push(file.name+': '+slot.textContent);
+ }
+ if(meet!==m||page!=='meeting'||m.step!==3)return;
+ keepMeet();refresh();find('mPhotoErr').textContent=bad.join(' ');
+}
+{
+ let last=null;const pos=e=>{const r=e.target.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*300/r.height]};
+ stage.addEventListener('pointerdown',e=>{if(e.target.id!=='sig')return;e.preventDefault();last=pos(e);try{e.target.setPointerCapture(e.pointerId)}catch{}});
+ stage.addEventListener('pointermove',e=>{if(!last||e.target.id!=='sig')return;const p=pos(e),x=e.target.getContext('2d');x.lineWidth=5;x.lineCap='round';x.strokeStyle='#1b161b';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();meet.ink+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p});
+ for(const t of ['pointerup','pointercancel'])stage.addEventListener(t,e=>{if(last&&e.target.id==='sig')meet.sig=e.target.toDataURL('image/png');last=null});
+}
+
 /* ---------- Steuerung ---------- */
-const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register,admin,importer,claim:claimPage};
+const screens={home:listing,saved:listing,feed,detail,compare,messages,account,studio,edit,invoice,receipt:invoice,compose:composePage,quick,checkout,pricing:prices,report:reportScreen,protect:policies,privacy:policies,confirm:confirmPage,login,register,admin,importer,claim:claimPage,meeting:meetingPage};
 function render(){
  if(page==='detail'&&(!person(chosen)||(!person(chosen).visible&&person(chosen).id!==mine()?.id)))page='home';
  if(page==='compare'&&match('saved').length<2)page='saved';
@@ -1387,6 +1589,7 @@ function go(next,anchor='',record=true){
  page=next;render();
  if(record)try{history.pushState({bookah:page,chosen,last,thread,tab},'')}catch{}
  if(next==='messages')scrollMsgs();
+ if(next==='meeting')drawSignature();
  if(anchor==='results')find('results')?.scrollIntoView({block:'start',behavior:'instant'});
  else if(anchor==='card'){const c=stage.querySelector('[data-act="view:'+chosen+'"]');if(c){c.focus({preventScroll:true});c.scrollIntoView({block:'center',behavior:'instant'})}}
  else{find('mainArea')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
@@ -1470,6 +1673,12 @@ function action(a,el){
  case 'pinUp':case 'pinDown':{if(role()!=='admin')return;const p=db.pinned,i=p.indexOf(n),j=i+(k==='pinUp'?-1:1);if(i<0||j<0||j>=p.length)return;[p[i],p[j]]=[p[j],p[i]];save();refresh(a);return}
  case 'delItem':{if(role()!=='admin')return;const [lk,ix]=v.split(':'),arr=LISTS[lk][1],x=arr[Number(ix)];db.custom[lk]=db.custom[lk].filter(y=>y!==x);applyCustom();save();refresh();return}
  case 'impSet':{if(role()!=='admin'||!['dup','img'].includes(v))return;imp[v]=!imp[v];refresh(a);return}
+ case 'meetStart':if(role()!=='admin')return;go('meeting');return;
+ case 'meetBack':keepMeet();meetGo(Math.max(1,meet.step-1));return;
+ case 'meetClear':{meet.sig='';meet.ink=0;meet.signed=null;const c=find('sig');c.getContext('2d').clearRect(0,0,c.width,c.height);return}
+ case 'meetMain':keepMeet();meet.photos.unshift(...meet.photos.splice(n,1));refresh();return;
+ case 'meetDel':keepMeet();meet.photos.splice(n,1);refresh();return;
+ case 'meetLater':finishMeet(true);return;
  case 'impRun':runImport();return;
  case 'impOpen':imp.open=imp.open===v?null:v;refresh(a);return;
  case 'impDrop':if(role()!=='admin')return;imp.drop=v;confirmKind='dropImport';go('confirm');return;
@@ -1480,7 +1689,7 @@ function action(a,el){
  case 'join-provider':authRole='provider';authMsg='';if(role()==='provider'){go(mine()?'studio':'quick')}else if(u){authMsg='Du bist als Nutzer angemeldet. Für ein Inserat brauchst du ein eigenes Anbieterinnen-Konto.';db.session=null;save();go('register')}else go('register');return;
  case 'plan':plan=v==='v';if(role()==='provider'&&mine())go('studio');else action('join-provider');return;
  case 'demo':{const {max,sofia}=ensureDemo();let adm=db.users.find(x=>x.demo==='admin');if(!adm){adm={...newUser('admin','Admin','admin@demo.bookah','-'),demo:'admin'};db.users.push(adm)}db.session=(v==='member'?max:v==='admin'?adm:sofia).id;save();signedIn();return}
- case 'logout':imp=freshImp();claim=null;db.session=null;thread=null;draft=null;save();go('home');return;
+ case 'logout':imp=freshImp();meet=freshMeet();claim=null;db.session=null;thread=null;draft=null;save();go('home');return;
  case 'ask':confirmKind=v;go('confirm');return;
  case 'confirm':doConfirm();return;
  case 'edit':if(role()!=='provider'){action('join-provider');return}if(!mine()){action('quick');return}draft=JSON.parse(JSON.stringify(mine()));go('edit');return;
@@ -1547,6 +1756,7 @@ stage.addEventListener('change',e=>{
  if(t.name==='role'){authRole=t.value;const keep=['rName','rMail'].map(id=>find(id).value);render();['rName','rMail'].forEach((id,i)=>find(id).value=keep[i]);stage.querySelector('input[name=role]:checked')?.focus();return}
  if(t.dataset.day){const i=t.dataset.day;stage.querySelector('[data-from="'+i+'"]').disabled=!t.checked;stage.querySelector('[data-to="'+i+'"]').disabled=!t.checked;remember();return}
  if((page==='edit'||page==='quick')&&['area','meeting'].includes(t.id)){remember();updatePreview();return}
+ if(t.id==='meetPhotos'){addMeetPhotos([...t.files]);return}
  if(t.id==='impFile'){if(t.files.length)pickFiles(t.files);return}
  if(t.id==='photoFile'){readImage(t.files[0],640,url=>{remember();draft.photo=url;refresh()},find('eErr'));return}
  if(t.id==='postFile'){compose.text=find('cText').value;readImage(t.files[0],compose.kind==='story'?1080:1080,url=>{compose.img=url;refresh()},find('cErr'));return}
@@ -1560,6 +1770,8 @@ for(const type of ['dragover','dragleave','drop'])stage.addEventListener(type,e=
 stage.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target;
  if(f.id==='browse'){criteria.q=find('searchBox').value.trim();filters=false;go('home','results',false);return}
+ if(f.id==='meetRelease'){finishMeet(false);return}
+ if(f.id.startsWith('meet')){submitMeet(f.id);return}
  if(f.id==='claimForm'){
  const mail=find('cMail').value.trim().toLowerCase(),code=find('cCode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),i=db.imports.find(x=>x.profile&&x.consent.email===mail&&x.code.replace('-','')===code);
  if(!i){find('cErr').textContent='E-Mail und Freigabe-Code passen nicht zusammen.';return}
